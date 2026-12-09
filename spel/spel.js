@@ -18,6 +18,7 @@
   const MILSTOLPAR = [[300, 'Månen'], [1200, 'Mars'], [2500, 'Saturnus'], [4500, 'Oorts moln'], [7000, 'Proxima Centauri']];
   const MANADER = ['jan', 'feb', 'mar', 'apr', 'maj', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec'];
   const LAGRING = 'ljusar.v1';
+  const VERSION = '9 dec 10:45';   // syns längst ned på startsidan, så att man ser om sidan är uppdaterad
 
   // ---------- Tillstånd ----------
   let fragor = [];            // alla giltiga frågor
@@ -196,6 +197,7 @@
         <div class="nivarad">${NIVAER.map(n => `<span class="nivachip">${Scen.ikon(n, 26)}<span class="${nivaKlass(n)}">${n}</span><b>${POANG[n]}</b></span>`).join('')}</div> Fel svar ger bara "Inte godkänt", och du får försöka igen tills tiden tar slut.
         Svara exakt (t.ex. <code>sqrt(3)/2</code>, inte 0.866). Grader i 1.1–1.3, radianer från 1.4. Formelbladet får du öppna när som helst.
         <br><br>Frågebank: ${fragor.length} frågor i avsnitt ${avsnittIBank.join(', ') || '–'}${anvanderExempel ? ' (exempelfrågor tills de riktiga bankerna är klara)' : ''}.
+        <br>Version ${VERSION}.
       </div>`;
     document.getElementById('dagens').onclick = () => klarIdag ? visaSlut(d.resor[dag], 'dagens') : startaDagens(dag);
     document.getElementById('fri').onclick = visaFriVal;
@@ -641,12 +643,17 @@
     if (!g || !sb) { alertRuta('Uppskjutning kräver en grupp och fungerar bara på spelets webbadress.'); return; }
     stoppaTimer(); pass = null; Scen.visaMatare(false); Scen.satHojd(0);
     liveLamna();
-    live = { kod: g.kod, jag: g.spelareId, namn: g.namn, narvaro: {}, fas: 'lobby', deltagare: [], svar: {}, tankar: {}, ljusar: {}, runda: -1 };
+    live = { status: 'ansluter', kod: g.kod, jag: g.spelareId, namn: g.namn, narvaro: {}, fas: 'lobby', deltagare: [], svar: {}, tankar: {}, ljusar: {}, runda: -1 };
     const kanal = sb.channel('live-' + g.kod, { config: { broadcast: { self: true }, presence: { key: g.spelareId } } });
     live.kanal = kanal;
     kanal.on('presence', { event: 'sync' }, () => { if (!live) return; live.narvaro = {}; Object.entries(kanal.presenceState()).forEach(([id, l]) => { live.narvaro[id] = (l[0] && l[0].namn) || '?'; }); if (live.fas === 'lobby') ritaLobby(); })
       .on('broadcast', { event: 'msg' }, ({ payload }) => liveMeddelande(payload))
-      .subscribe(st => { if (st === 'SUBSCRIBED') kanal.track({ namn: g.namn, t: Date.now() }); else if (st === 'CHANNEL_ERROR' || st === 'TIMED_OUT') { const el = document.getElementById('lobbyfel'); if (el) el.textContent = 'Kunde inte ansluta till live-servern. Försök igen.'; } });
+      .subscribe((st, err) => {
+        if (!live) return;
+        if (st === 'SUBSCRIBED') { live.status = 'ansluten'; kanal.track({ namn: g.namn, t: Date.now() }); }
+        else if (st === 'CHANNEL_ERROR' || st === 'TIMED_OUT' || st === 'CLOSED') { live.status = 'fel'; live.felText = (err && err.message) || st; console.error('Realtime', st, err); }
+        if (live.fas === 'lobby') ritaLobby();
+      });
     ritaLobby();
   }
   function ritaLobby() {
@@ -658,7 +665,7 @@
       <div class="kort"><b>På rampen just nu (${namn.length})</b>
         <ul class="lobby">${namn.map(([id, n]) => `<li>${Scen.raket(14, false)} ${esc(n)}${id === live.jag ? ' <span class="dimmad">(du)</span>' : ''}</li>`).join('') || '<li class="dimmad">Ansluter…</li>'}</ul></div>
       <button class="primar lyft" id="livestart" ${namn.length < 1 ? 'disabled' : ''}>Starta uppskjutning<span>${namn.length < 2 ? 'Vänta på kompisarna, eller testa ensam' : namn.length + ' raketer på rampen'}</span></button>
-      <div class="besked fel" id="lobbyfel"></div>
+      <div class="liten ${live.status === 'fel' ? 'besked fel' : 'dimmad'}" id="lobbyfel">${live.status === 'ansluten' ? '● Ansluten till live-servern' : live.status === 'fel' ? 'Kunde inte ansluta till live-servern (' + esc(live.felText || '') + '). Tryck Tillbaka och försök igen.' : 'Ansluter till live-servern…'}</div>
       <button id="lobbytillbaka">Tillbaka</button>`;
     document.getElementById('lobbytillbaka').onclick = () => { liveLamna(); visaGrupp(); };
     document.getElementById('livestart').onclick = () => {
