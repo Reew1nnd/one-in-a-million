@@ -7,7 +7,7 @@ const path = require('path');
 const ROT = path.join(__dirname, '..');
 const las = f => fs.readFileSync(path.join(ROT, f), 'utf8');
 
-const BANKER = ['trigonometri', 'derivata', 'integraler', 'komplexa-tal'];
+const BANKER = ['berakna', 'trigonometri', 'derivata', 'integraler', 'komplexa-tal'];
 const banker = {};
 for (const b of BANKER) {
   const f = path.join(ROT, 'fragor', b + '.json');

@@ -1,0 +1,4876 @@
+{
+ "formatversion": 1,
+ "kapitel": "Beräkna: frågor med ett bestämt svar (alla kapitel)",
+ "fragor": [
+  {
+   "id": "1.1-B01",
+   "avsnitt": "1.1",
+   "monster": "M-B1",
+   "niva": "E",
+   "enhet": "grader",
+   "uppgiftstyp": "berakna",
+   "fraga": "Bestäm det exakta värdet av $\\sin 150^\\circ$.",
+   "svar": {
+    "typ": "tal",
+    "namn": [
+     "s"
+    ],
+    "etikett": "\\sin 150^\\circ ="
+   },
+   "kontroll": {
+    "typ": "insättning",
+    "villkor": [
+     "s == 1/2"
+    ],
+    "forbjudet": [
+     "sin|cos|tan"
+    ]
+   },
+   "formkrav": null,
+   "klasser": [],
+   "standardniva": "Gatlykta",
+   "allman_losning": "$150^\\circ$ ligger i andra kvadranten: $\\sin 150^\\circ = \\sin 30^\\circ = \\tfrac12$.",
+   "formelblad": "Trigonometri: exakta värden för 30°, 45°, 60°",
+   "test": {
+    "ratt": [
+     {
+      "svar": "1/2",
+      "klass": null
+     },
+     {
+      "svar": "0.5",
+      "klass": null
+     },
+     {
+      "svar": "2/4",
+      "klass": null
+     },
+     {
+      "svar": "(1/2)",
+      "klass": null
+     },
+     {
+      "svar": "1/2 + 0",
+      "klass": null
+     },
+     {
+      "svar": "2*(1/2)/2",
+      "klass": null
+     }
+    ],
+    "fel": [
+     "(1/2)+1",
+     "(1/2)-1",
+     "(1/2)+1/2",
+     "2*(1/2)",
+     "(1/2)/3 + 1",
+     "-(1/2)"
+    ]
+   }
+  },
+  {
+   "id": "1.1-B02",
+   "avsnitt": "1.1",
+   "monster": "M-B1",
+   "niva": "E",
+   "enhet": "grader",
+   "uppgiftstyp": "berakna",
+   "fraga": "Bestäm det exakta värdet av $\\cos 240^\\circ$.",
+   "svar": {
+    "typ": "tal",
+    "namn": [
+     "s"
+    ],
+    "etikett": "\\cos 240^\\circ ="
+   },
+   "kontroll": {
+    "typ": "insättning",
+    "villkor": [
+     "s == -1/2"
+    ],
+    "forbjudet": [
+     "sin|cos|tan"
+    ]
+   },
+   "formkrav": null,
+   "klasser": [],
+   "standardniva": "Gatlykta",
+   "allman_losning": "$240^\\circ = 180^\\circ + 60^\\circ$ i tredje kvadranten: $\\cos 240^\\circ = -\\cos 60^\\circ = -\\tfrac12$.",
+   "formelblad": "Trigonometri: exakta värden",
+   "test": {
+    "ratt": [
+     {
+      "svar": "-1/2",
+      "klass": null
+     },
+     {
+      "svar": "-0.5",
+      "klass": null
+     },
+     {
+      "svar": "(-1/2)",
+      "klass": null
+     },
+     {
+      "svar": "-1/2 + 0",
+      "klass": null
+     },
+     {
+      "svar": "2*(-1/2)/2",
+      "klass": null
+     }
+    ],
+    "fel": [
+     "(-1/2)+1",
+     "(-1/2)-1",
+     "(-1/2)+1/2",
+     "2*(-1/2)",
+     "(-1/2)/3 + 1",
+     "-(-1/2)"
+    ]
+   }
+  },
+  {
+   "id": "1.1-B03",
+   "avsnitt": "1.1",
+   "monster": "M-B1",
+   "niva": "E",
+   "enhet": "grader",
+   "uppgiftstyp": "berakna",
+   "fraga": "Bestäm det exakta värdet av $\\tan 135^\\circ$.",
+   "svar": {
+    "typ": "tal",
+    "namn": [
+     "s"
+    ],
+    "etikett": "\\tan 135^\\circ ="
+   },
+   "kontroll": {
+    "typ": "insättning",
+    "villkor": [
+     "s == -1"
+    ],
+    "forbjudet": [
+     "sin|cos|tan"
+    ]
+   },
+   "formkrav": null,
+   "klasser": [],
+   "standardniva": "Gatlykta",
+   "allman_losning": "$\\tan 135^\\circ = \\dfrac{\\sin 135^\\circ}{\\cos 135^\\circ} = \\dfrac{\\sqrt2/2}{-\\sqrt2/2} = -1$.",
+   "formelblad": "Trigonometri: exakta värden",
+   "test": {
+    "ratt": [
+     {
+      "svar": "-1",
+      "klass": null
+     },
+     {
+      "svar": "-2/2",
+      "klass": null
+     },
+     {
+      "svar": "(-1)",
+      "klass": null
+     },
+     {
+      "svar": "-1 + 0",
+      "klass": null
+     },
+     {
+      "svar": "2*(-1)/2",
+      "klass": null
+     }
+    ],
+    "fel": [
+     "(-1)+1",
+     "(-1)-1",
+     "(-1)+1/2",
+     "2*(-1)",
+     "(-1)/3 + 1",
+     "-(-1)"
+    ]
+   }
+  },
+  {
+   "id": "1.1-B04",
+   "avsnitt": "1.1",
+   "monster": "M-B1",
+   "niva": "C",
+   "enhet": "grader",
+   "uppgiftstyp": "berakna",
+   "fraga": "Lös ekvationen $\\sin v = \\dfrac{\\sqrt{3}}{2}$ för $90^\\circ < v < 180^\\circ$.",
+   "svar": {
+    "typ": "tal",
+    "namn": [
+     "v"
+    ]
+   },
+   "kontroll": {
+    "typ": "insättning",
+    "villkor": [
+     "v == 120"
+    ],
+    "forbjudet": [
+     "sin|cos|tan"
+    ]
+   },
+   "formkrav": null,
+   "klasser": [],
+   "standardniva": "Gatlykta",
+   "allman_losning": "$\\sin v = \\tfrac{\\sqrt3}{2}$ ger $v = 60^\\circ$ eller $v = 180^\\circ - 60^\\circ = 120^\\circ$. Bara $120^\\circ$ ligger i intervallet.",
+   "formelblad": "Trigonometri: exakta värden",
+   "test": {
+    "ratt": [
+     {
+      "svar": "120",
+      "klass": null
+     },
+     {
+      "svar": "180-60",
+      "klass": null
+     },
+     {
+      "svar": "120°",
+      "klass": null
+     },
+     {
+      "svar": "(120)",
+      "klass": null
+     },
+     {
+      "svar": "120 + 0",
+      "klass": null
+     },
+     {
+      "svar": "2*(120)/2",
+      "klass": null
+     }
+    ],
+    "fel": [
+     "(120)+1",
+     "(120)-1",
+     "(120)+1/2",
+     "2*(120)",
+     "(120)/3 + 1",
+     "-(120)"
+    ]
+   }
+  },
+  {
+   "id": "1.1-B05",
+   "avsnitt": "1.1",
+   "monster": "M-B1",
+   "niva": "C",
+   "enhet": "grader",
+   "uppgiftstyp": "berakna",
+   "fraga": "Lös ekvationen $\\cos v = -\\dfrac{\\sqrt{2}}{2}$ för $180^\\circ < v < 270^\\circ$.",
+   "svar": {
+    "typ": "tal",
+    "namn": [
+     "v"
+    ]
+   },
+   "kontroll": {
+    "typ": "insättning",
+    "villkor": [
+     "v == 225"
+    ],
+    "forbjudet": [
+     "sin|cos|tan"
+    ]
+   },
+   "formkrav": null,
+   "klasser": [],
+   "standardniva": "Gatlykta",
+   "allman_losning": "$\\cos v = -\\tfrac{\\sqrt2}{2}$ ger $v = \\pm 135^\\circ + n\\cdot 360^\\circ$. I intervallet: $v = -135^\\circ + 360^\\circ = 225^\\circ$.",
+   "formelblad": "Trigonometri: exakta värden",
+   "test": {
+    "ratt": [
+     {
+      "svar": "225",
+      "klass": null
+     },
+     {
+      "svar": "180+45",
+      "klass": null
+     },
+     {
+      "svar": "225°",
+      "klass": null
+     },
+     {
+      "svar": "(225)",
+      "klass": null
+     },
+     {
+      "svar": "225 + 0",
+      "klass": null
+     },
+     {
+      "svar": "2*(225)/2",
+      "klass": null
+     }
+    ],
+    "fel": [
+     "(225)+1",
+     "(225)-1",
+     "(225)+1/2",
+     "2*(225)",
+     "(225)/3 + 1",
+     "-(225)"
+    ]
+   }
+  },
+  {
+   "id": "1.2-B01",
+   "avsnitt": "1.2",
+   "monster": "M-B1",
+   "niva": "E",
+   "enhet": "grader",
+   "uppgiftstyp": "berakna",
+   "fraga": "$v$ är en spetsig vinkel och $\\sin v = \\dfrac{3}{5}$. Bestäm $\\cos v$ exakt.",
+   "svar": {
+    "typ": "tal",
+    "namn": [
+     "s"
+    ],
+    "etikett": "\\cos v ="
+   },
+   "kontroll": {
+    "typ": "insättning",
+    "villkor": [
+     "s == 4/5"
+    ],
+    "forbjudet": [
+     "sin|cos|tan"
+    ]
+   },
+   "formkrav": null,
+   "klasser": [],
+   "standardniva": "Gatlykta",
+   "allman_losning": "Trigettan: $\\cos^2 v = 1 - \\tfrac{9}{25} = \\tfrac{16}{25}$, och $\\cos v > 0$ eftersom $v$ är spetsig: $\\cos v = \\tfrac45$.",
+   "formelblad": "Trigonometri: trigonometriska ettan",
+   "test": {
+    "ratt": [
+     {
+      "svar": "4/5",
+      "klass": null
+     },
+     {
+      "svar": "0.8",
+      "klass": null
+     },
+     {
+      "svar": "sqrt(16/25)",
+      "klass": null
+     },
+     {
+      "svar": "(4/5)",
+      "klass": null
+     },
+     {
+      "svar": "4/5 + 0",
+      "klass": null
+     },
+     {
+      "svar": "2*(4/5)/2",
+      "klass": null
+     }
+    ],
+    "fel": [
+     "(4/5)+1",
+     "(4/5)-1",
+     "(4/5)+1/2",
+     "2*(4/5)",
+     "(4/5)/3 + 1",
+     "-(4/5)"
+    ]
+   }
+  },
+  {
+   "id": "1.2-B02",
+   "avsnitt": "1.2",
+   "monster": "M-B1",
+   "niva": "C",
+   "enhet": "grader",
+   "uppgiftstyp": "berakna",
+   "fraga": "$\\sin v = \\dfrac{1}{3}$ och $90^\\circ < v < 180^\\circ$. Bestäm $\\cos v$ exakt.",
+   "svar": {
+    "typ": "tal",
+    "namn": [
+     "s"
+    ],
+    "etikett": "\\cos v ="
+   },
+   "kontroll": {
+    "typ": "insättning",
+    "villkor": [
+     "s == -2*sqrt(2)/3"
+    ],
+    "forbjudet": [
+     "sin|cos|tan"
+    ]
+   },
+   "formkrav": null,
+   "klasser": [],
+   "standardniva": "Gatlykta",
+   "allman_losning": "$\\cos^2 v = 1 - \\tfrac19 = \\tfrac89$. I andra kvadranten är $\\cos v < 0$: $\\cos v = -\\tfrac{\\sqrt8}{3} = -\\tfrac{2\\sqrt2}{3}$.",
+   "formelblad": "Trigonometri: trigonometriska ettan",
+   "test": {
+    "ratt": [
+     {
+      "svar": "-2*sqrt(2)/3",
+      "klass": null
+     },
+     {
+      "svar": "-sqrt(8)/3",
+      "klass": null
+     },
+     {
+      "svar": "-sqrt(8/9)",
+      "klass": null
+     },
+     {
+      "svar": "(-2*sqrt(2)/3)",
+      "klass": null
+     },
+     {
+      "svar": "-2*sqrt(2)/3 + 0",
+      "klass": null
+     },
+     {
+      "svar": "2*(-2*sqrt(2)/3)/2",
+      "klass": null
+     }
+    ],
+    "fel": [
+     "(-2*sqrt(2)/3)+1",
+     "(-2*sqrt(2)/3)-1",
+     "(-2*sqrt(2)/3)+1/2",
+     "2*(-2*sqrt(2)/3)",
+     "(-2*sqrt(2)/3)/3 + 1",
+     "-(-2*sqrt(2)/3)",
+     "-0.943"
+    ]
+   }
+  },
+  {
+   "id": "1.2-B03",
+   "avsnitt": "1.2",
+   "monster": "M-B1",
+   "niva": "C",
+   "enhet": "grader",
+   "uppgiftstyp": "berakna",
+   "fraga": "$v$ är spetsig och $\\cos v = \\dfrac{4}{5}$. Bestäm $\\sin 2v$ exakt.",
+   "svar": {
+    "typ": "tal",
+    "namn": [
+     "s"
+    ],
+    "etikett": "\\sin 2v ="
+   },
+   "kontroll": {
+    "typ": "insättning",
+    "villkor": [
+     "s == 24/25"
+    ],
+    "forbjudet": [
+     "sin|cos|tan"
+    ]
+   },
+   "formkrav": null,
+   "klasser": [],
+   "standardniva": "Gatlykta",
+   "allman_losning": "$\\sin v = \\tfrac35$ (trigettan). $\\sin 2v = 2\\sin v\\cos v = 2\\cdot\\tfrac35\\cdot\\tfrac45 = \\tfrac{24}{25}$.",
+   "formelblad": "Trigonometri: dubbla vinkeln",
+   "test": {
+    "ratt": [
+     {
+      "svar": "24/25",
+      "klass": null
+     },
+     {
+      "svar": "0.96",
+      "klass": null
+     },
+     {
+      "svar": "2*3/5*4/5",
+      "klass": null
+     },
+     {
+      "svar": "(24/25)",
+      "klass": null
+     },
+     {
+      "svar": "24/25 + 0",
+      "klass": null
+     },
+     {
+      "svar": "2*(24/25)/2",
+      "klass": null
+     }
+    ],
+    "fel": [
+     "(24/25)+1",
+     "(24/25)-1",
+     "(24/25)+1/2",
+     "2*(24/25)",
+     "(24/25)/3 + 1",
+     "-(24/25)"
+    ]
+   }
+  },
+  {
+   "id": "1.2-B04",
+   "avsnitt": "1.2",
+   "monster": "M-B1",
+   "niva": "C",
+   "enhet": "grader",
+   "uppgiftstyp": "berakna",
+   "fraga": "$\\cos v = \\dfrac{1}{4}$. Bestäm $\\cos 2v$ exakt.",
+   "svar": {
+    "typ": "tal",
+    "namn": [
+     "s"
+    ],
+    "etikett": "\\cos 2v ="
+   },
+   "kontroll": {
+    "typ": "insättning",
+    "villkor": [
+     "s == -7/8"
+    ],
+    "forbjudet": [
+     "sin|cos|tan"
+    ]
+   },
+   "formkrav": null,
+   "klasser": [],
+   "standardniva": "Gatlykta",
+   "allman_losning": "$\\cos 2v = 2\\cos^2 v - 1 = 2\\cdot\\tfrac{1}{16} - 1 = -\\tfrac78$.",
+   "formelblad": "Trigonometri: dubbla vinkeln",
+   "test": {
+    "ratt": [
+     {
+      "svar": "-7/8",
+      "klass": null
+     },
+     {
+      "svar": "-0.875",
+      "klass": null
+     },
+     {
+      "svar": "2/16-1",
+      "klass": null
+     },
+     {
+      "svar": "(-7/8)",
+      "klass": null
+     },
+     {
+      "svar": "-7/8 + 0",
+      "klass": null
+     },
+     {
+      "svar": "2*(-7/8)/2",
+      "klass": null
+     }
+    ],
+    "fel": [
+     "(-7/8)+1",
+     "(-7/8)-1",
+     "(-7/8)+1/2",
+     "2*(-7/8)",
+     "(-7/8)/3 + 1",
+     "-(-7/8)"
+    ]
+   }
+  },
+  {
+   "id": "1.2-B05",
+   "avsnitt": "1.2",
+   "monster": "M-B1",
+   "niva": "A",
+   "enhet": "grader",
+   "uppgiftstyp": "berakna",
+   "fraga": "Bestäm det exakta värdet av $\\sin 75^\\circ$.",
+   "svar": {
+    "typ": "tal",
+    "namn": [
+     "s"
+    ],
+    "etikett": "\\sin 75^\\circ ="
+   },
+   "kontroll": {
+    "typ": "insättning",
+    "villkor": [
+     "s == (sqrt(6)+sqrt(2))/4"
+    ],
+    "forbjudet": [
+     "sin|cos|tan"
+    ]
+   },
+   "formkrav": null,
+   "klasser": [],
+   "standardniva": "Gatlykta",
+   "allman_losning": "$\\sin(45^\\circ + 30^\\circ) = \\sin 45^\\circ\\cos 30^\\circ + \\cos 45^\\circ\\sin 30^\\circ = \\tfrac{\\sqrt2}{2}\\cdot\\tfrac{\\sqrt3}{2} + \\tfrac{\\sqrt2}{2}\\cdot\\tfrac12 = \\tfrac{\\sqrt6 + \\sqrt2}{4}$.",
+   "formelblad": "Trigonometri: additionsformler",
+   "test": {
+    "ratt": [
+     {
+      "svar": "(sqrt(6)+sqrt(2))/4",
+      "klass": null
+     },
+     {
+      "svar": "sqrt(6)/4+sqrt(2)/4",
+      "klass": null
+     },
+     {
+      "svar": "sqrt(2)/2*(sqrt(3)+1)/2",
+      "klass": null
+     },
+     {
+      "svar": "((sqrt(6)+sqrt(2))/4)",
+      "klass": null
+     },
+     {
+      "svar": "(sqrt(6)+sqrt(2))/4 + 0",
+      "klass": null
+     },
+     {
+      "svar": "2*((sqrt(6)+sqrt(2))/4)/2",
+      "klass": null
+     }
+    ],
+    "fel": [
+     "((sqrt(6)+sqrt(2))/4)+1",
+     "((sqrt(6)+sqrt(2))/4)-1",
+     "((sqrt(6)+sqrt(2))/4)+1/2",
+     "2*((sqrt(6)+sqrt(2))/4)",
+     "((sqrt(6)+sqrt(2))/4)/3 + 1",
+     "-((sqrt(6)+sqrt(2))/4)",
+     "0.966"
+    ]
+   }
+  },
+  {
+   "id": "1.2-B06",
+   "avsnitt": "1.2",
+   "monster": "M-B1",
+   "niva": "A",
+   "enhet": "grader",
+   "uppgiftstyp": "berakna",
+   "fraga": "Lös ekvationen $\\sin 2x = \\sin x$ för $0^\\circ < x < 180^\\circ$.",
+   "svar": {
+    "typ": "tal",
+    "namn": [
+     "x"
+    ]
+   },
+   "kontroll": {
+    "typ": "insättning",
+    "villkor": [
+     "x == 60"
+    ],
+    "forbjudet": [
+     "sin|cos|tan"
+    ]
+   },
+   "formkrav": null,
+   "klasser": [],
+   "standardniva": "Gatlykta",
+   "allman_losning": "$2\\sin x\\cos x = \\sin x \\Leftrightarrow \\sin x(2\\cos x - 1) = 0$. I intervallet är $\\sin x \\ne 0$, så $\\cos x = \\tfrac12$ och $x = 60^\\circ$.",
+   "formelblad": "Trigonometri: dubbla vinkeln",
+   "test": {
+    "ratt": [
+     {
+      "svar": "60",
+      "klass": null
+     },
+     {
+      "svar": "180/3",
+      "klass": null
+     },
+     {
+      "svar": "60°",
+      "klass": null
+     },
+     {
+      "svar": "(60)",
+      "klass": null
+     },
+     {
+      "svar": "60 + 0",
+      "klass": null
+     },
+     {
+      "svar": "2*(60)/2",
+      "klass": null
+     }
+    ],
+    "fel": [
+     "(60)+1",
+     "(60)-1",
+     "(60)+1/2",
+     "2*(60)",
+     "(60)/3 + 1",
+     "-(60)"
+    ]
+   }
+  },
+  {
+   "id": "1.3-B01",
+   "avsnitt": "1.3",
+   "monster": "M-B1",
+   "niva": "E",
+   "enhet": "grader",
+   "uppgiftstyp": "berakna",
+   "fraga": "Bestäm perioden i grader för $f(x) = 3\\sin 4x$.",
+   "svar": {
+    "typ": "tal",
+    "namn": [
+     "T"
+    ]
+   },
+   "kontroll": {
+    "typ": "insättning",
+    "villkor": [
+     "T == 90"
+    ],
+    "forbjudet": [
+     "sin|cos|tan"
+    ]
+   },
+   "formkrav": null,
+   "klasser": [],
+   "standardniva": "Gatlykta",
+   "allman_losning": "Perioden för $\\sin kx$ är $\\tfrac{360^\\circ}{k} = \\tfrac{360^\\circ}{4} = 90^\\circ$.",
+   "formelblad": "Står inte på formelbladet",
+   "test": {
+    "ratt": [
+     {
+      "svar": "90",
+      "klass": null
+     },
+     {
+      "svar": "360/4",
+      "klass": null
+     },
+     {
+      "svar": "90°",
+      "klass": null
+     },
+     {
+      "svar": "(90)",
+      "klass": null
+     },
+     {
+      "svar": "90 + 0",
+      "klass": null
+     },
+     {
+      "svar": "2*(90)/2",
+      "klass": null
+     }
+    ],
+    "fel": [
+     "(90)+1",
+     "(90)-1",
+     "(90)+1/2",
+     "2*(90)",
+     "(90)/3 + 1",
+     "-(90)"
+    ]
+   }
+  },
+  {
+   "id": "1.3-B02",
+   "avsnitt": "1.3",
+   "monster": "M-B1",
+   "niva": "E",
+   "enhet": "grader",
+   "uppgiftstyp": "berakna",
+   "fraga": "Bestäm det största värdet av $y = 5\\sin x - 2$.",
+   "svar": {
+    "typ": "tal",
+    "namn": [
+     "y"
+    ],
+    "etikett": "y_{\\max} ="
+   },
+   "kontroll": {
+    "typ": "insättning",
+    "villkor": [
+     "y == 3"
+    ],
+    "forbjudet": [
+     "sin|cos|tan"
+    ]
+   },
+   "formkrav": null,
+   "klasser": [],
+   "standardniva": "Gatlykta",
+   "allman_losning": "Största värdet av $\\sin x$ är $1$: $5\\cdot 1 - 2 = 3$.",
+   "formelblad": "Står inte på formelbladet",
+   "test": {
+    "ratt": [
+     {
+      "svar": "3",
+      "klass": null
+     },
+     {
+      "svar": "5-2",
+      "klass": null
+     },
+     {
+      "svar": "(3)",
+      "klass": null
+     },
+     {
+      "svar": "3 + 0",
+      "klass": null
+     },
+     {
+      "svar": "2*(3)/2",
+      "klass": null
+     }
+    ],
+    "fel": [
+     "(3)+1",
+     "(3)-1",
+     "(3)+1/2",
+     "2*(3)",
+     "(3)/3 + 1",
+     "-(3)"
+    ]
+   }
+  },
+  {
+   "id": "1.3-B03",
+   "avsnitt": "1.3",
+   "monster": "M-B1",
+   "niva": "C",
+   "enhet": "grader",
+   "uppgiftstyp": "berakna",
+   "fraga": "Bestäm amplituden för $y = 3\\sin x + 4\\cos x$.",
+   "svar": {
+    "typ": "tal",
+    "namn": [
+     "A"
+    ]
+   },
+   "kontroll": {
+    "typ": "insättning",
+    "villkor": [
+     "A == 5"
+    ],
+    "forbjudet": [
+     "sin|cos|tan"
+    ]
+   },
+   "formkrav": null,
+   "klasser": [],
+   "standardniva": "Gatlykta",
+   "allman_losning": "$a\\sin x + b\\cos x = c\\sin(x + v)$ med $c = \\sqrt{a^2 + b^2} = \\sqrt{9 + 16} = 5$.",
+   "formelblad": "Står inte på formelbladet",
+   "test": {
+    "ratt": [
+     {
+      "svar": "5",
+      "klass": null
+     },
+     {
+      "svar": "sqrt(25)",
+      "klass": null
+     },
+     {
+      "svar": "sqrt(3^2+4^2)",
+      "klass": null
+     },
+     {
+      "svar": "(5)",
+      "klass": null
+     },
+     {
+      "svar": "5 + 0",
+      "klass": null
+     },
+     {
+      "svar": "2*(5)/2",
+      "klass": null
+     }
+    ],
+    "fel": [
+     "(5)+1",
+     "(5)-1",
+     "(5)+1/2",
+     "2*(5)",
+     "(5)/3 + 1",
+     "-(5)"
+    ]
+   }
+  },
+  {
+   "id": "1.3-B04",
+   "avsnitt": "1.3",
+   "monster": "M-B1",
+   "niva": "C",
+   "enhet": "grader",
+   "uppgiftstyp": "berakna",
+   "fraga": "Funktionen $y = 4\\cos(2x - 60^\\circ)$ har en maximipunkt där $0^\\circ < x < 180^\\circ$. Bestäm $x$.",
+   "svar": {
+    "typ": "tal",
+    "namn": [
+     "x"
+    ]
+   },
+   "kontroll": {
+    "typ": "insättning",
+    "villkor": [
+     "x == 30"
+    ],
+    "forbjudet": [
+     "sin|cos|tan"
+    ]
+   },
+   "formkrav": null,
+   "klasser": [],
+   "standardniva": "Gatlykta",
+   "allman_losning": "Max då $2x - 60^\\circ = n\\cdot 360^\\circ$, alltså $x = 30^\\circ + n\\cdot 180^\\circ$. I intervallet: $x = 30^\\circ$.",
+   "formelblad": "Står inte på formelbladet",
+   "test": {
+    "ratt": [
+     {
+      "svar": "30",
+      "klass": null
+     },
+     {
+      "svar": "60/2",
+      "klass": null
+     },
+     {
+      "svar": "30°",
+      "klass": null
+     },
+     {
+      "svar": "(30)",
+      "klass": null
+     },
+     {
+      "svar": "30 + 0",
+      "klass": null
+     },
+     {
+      "svar": "2*(30)/2",
+      "klass": null
+     }
+    ],
+    "fel": [
+     "(30)+1",
+     "(30)-1",
+     "(30)+1/2",
+     "2*(30)",
+     "(30)/3 + 1",
+     "-(30)"
+    ]
+   }
+  },
+  {
+   "id": "1.3-B05",
+   "avsnitt": "1.3",
+   "monster": "M-B1",
+   "niva": "A",
+   "enhet": "grader",
+   "uppgiftstyp": "berakna",
+   "fraga": "Funktionen $f(x) = \\sin x + \\sqrt{3}\\cos x$ antar sitt största värde för ett $x$ i intervallet $0^\\circ \\le x < 360^\\circ$. Bestäm $x$.",
+   "svar": {
+    "typ": "tal",
+    "namn": [
+     "x"
+    ]
+   },
+   "kontroll": {
+    "typ": "insättning",
+    "villkor": [
+     "x == 30"
+    ],
+    "forbjudet": [
+     "sin|cos|tan"
+    ]
+   },
+   "formkrav": null,
+   "klasser": [],
+   "standardniva": "Gatlykta",
+   "allman_losning": "$f(x) = 2\\sin(x + 60^\\circ)$, eftersom $\\sqrt{1 + 3} = 2$ och $\\tan v = \\sqrt3$. Max då $x + 60^\\circ = 90^\\circ$, alltså $x = 30^\\circ$.",
+   "formelblad": "Står inte på formelbladet",
+   "test": {
+    "ratt": [
+     {
+      "svar": "30",
+      "klass": null
+     },
+     {
+      "svar": "90-60",
+      "klass": null
+     },
+     {
+      "svar": "30°",
+      "klass": null
+     },
+     {
+      "svar": "(30)",
+      "klass": null
+     },
+     {
+      "svar": "30 + 0",
+      "klass": null
+     },
+     {
+      "svar": "2*(30)/2",
+      "klass": null
+     }
+    ],
+    "fel": [
+     "(30)+1",
+     "(30)-1",
+     "(30)+1/2",
+     "2*(30)",
+     "(30)/3 + 1",
+     "-(30)"
+    ]
+   }
+  },
+  {
+   "id": "1.4-B01",
+   "avsnitt": "1.4",
+   "monster": "M-B1",
+   "niva": "E",
+   "enhet": "radianer",
+   "uppgiftstyp": "berakna",
+   "fraga": "Skriv $135^\\circ$ i radianer.",
+   "svar": {
+    "typ": "tal",
+    "namn": [
+     "v"
+    ]
+   },
+   "kontroll": {
+    "typ": "insättning",
+    "villkor": [
+     "v == 3*pi/4"
+    ],
+    "forbjudet": [
+     "sin|cos|tan"
+    ]
+   },
+   "formkrav": null,
+   "klasser": [],
+   "standardniva": "Gatlykta",
+   "allman_losning": "$135^\\circ = 135\\cdot\\tfrac{\\pi}{180} = \\tfrac{3\\pi}{4}$.",
+   "formelblad": "Trigonometri: radianer",
+   "test": {
+    "ratt": [
+     {
+      "svar": "3*pi/4",
+      "klass": null
+     },
+     {
+      "svar": "135*pi/180",
+      "klass": null
+     },
+     {
+      "svar": "0.75*pi",
+      "klass": null
+     },
+     {
+      "svar": "(3*pi/4)",
+      "klass": null
+     },
+     {
+      "svar": "3*pi/4 + 0",
+      "klass": null
+     },
+     {
+      "svar": "2*(3*pi/4)/2",
+      "klass": null
+     }
+    ],
+    "fel": [
+     "(3*pi/4)+1",
+     "(3*pi/4)-1",
+     "(3*pi/4)+1/2",
+     "2*(3*pi/4)",
+     "(3*pi/4)/3 + 1",
+     "-(3*pi/4)",
+     "2.356"
+    ]
+   }
+  },
+  {
+   "id": "1.4-B02",
+   "avsnitt": "1.4",
+   "monster": "M-B1",
+   "niva": "E",
+   "enhet": "ingen",
+   "uppgiftstyp": "berakna",
+   "fraga": "Skriv $\\dfrac{5\\pi}{6}$ radianer i grader.",
+   "svar": {
+    "typ": "tal",
+    "namn": [
+     "v"
+    ]
+   },
+   "kontroll": {
+    "typ": "insättning",
+    "villkor": [
+     "v == 150"
+    ],
+    "forbjudet": [
+     "sin|cos|tan|pi"
+    ]
+   },
+   "formkrav": null,
+   "klasser": [],
+   "standardniva": "Gatlykta",
+   "allman_losning": "$\\tfrac{5\\pi}{6}\\cdot\\tfrac{180^\\circ}{\\pi} = 150^\\circ$.",
+   "formelblad": "Trigonometri: radianer",
+   "test": {
+    "ratt": [
+     {
+      "svar": "150",
+      "klass": null
+     },
+     {
+      "svar": "5*180/6",
+      "klass": null
+     },
+     {
+      "svar": "150°",
+      "klass": null
+     },
+     {
+      "svar": "(150)",
+      "klass": null
+     },
+     {
+      "svar": "150 + 0",
+      "klass": null
+     },
+     {
+      "svar": "2*(150)/2",
+      "klass": null
+     }
+    ],
+    "fel": [
+     "(150)+1",
+     "(150)-1",
+     "(150)+1/2",
+     "2*(150)",
+     "(150)/3 + 1",
+     "-(150)"
+    ]
+   }
+  },
+  {
+   "id": "1.4-B03",
+   "avsnitt": "1.4",
+   "monster": "M-B1",
+   "niva": "C",
+   "enhet": "radianer",
+   "uppgiftstyp": "berakna",
+   "fraga": "Lös ekvationen $\\cos x = \\dfrac{1}{2}$ för $\\pi < x < 2\\pi$.",
+   "svar": {
+    "typ": "tal",
+    "namn": [
+     "x"
+    ]
+   },
+   "kontroll": {
+    "typ": "insättning",
+    "villkor": [
+     "x == 5*pi/3"
+    ],
+    "forbjudet": [
+     "sin|cos|tan"
+    ]
+   },
+   "formkrav": null,
+   "klasser": [],
+   "standardniva": "Gatlykta",
+   "allman_losning": "$\\cos x = \\tfrac12$ ger $x = \\pm\\tfrac{\\pi}{3} + n\\cdot 2\\pi$. I intervallet: $x = 2\\pi - \\tfrac{\\pi}{3} = \\tfrac{5\\pi}{3}$.",
+   "formelblad": "Trigonometri: exakta värden",
+   "test": {
+    "ratt": [
+     {
+      "svar": "5*pi/3",
+      "klass": null
+     },
+     {
+      "svar": "2*pi-pi/3",
+      "klass": null
+     },
+     {
+      "svar": "10pi/6",
+      "klass": null
+     },
+     {
+      "svar": "(5*pi/3)",
+      "klass": null
+     },
+     {
+      "svar": "5*pi/3 + 0",
+      "klass": null
+     },
+     {
+      "svar": "2*(5*pi/3)/2",
+      "klass": null
+     }
+    ],
+    "fel": [
+     "(5*pi/3)+1",
+     "(5*pi/3)-1",
+     "(5*pi/3)+1/2",
+     "2*(5*pi/3)",
+     "(5*pi/3)/3 + 1",
+     "-(5*pi/3)",
+     "5.236"
+    ]
+   }
+  },
+  {
+   "id": "1.4-B04",
+   "avsnitt": "1.4",
+   "monster": "M-B1",
+   "niva": "C",
+   "enhet": "ingen",
+   "uppgiftstyp": "berakna",
+   "fraga": "Vattendjupet i en hamn är $d(t) = 4 + 2\\cos\\dfrac{\\pi t}{6}$ meter, där $t$ är tiden i timmar. Vid vilken tidpunkt $t$, där $0 < t < 12$, är djupet minst?",
+   "svar": {
+    "typ": "tal",
+    "namn": [
+     "t"
+    ]
+   },
+   "kontroll": {
+    "typ": "insättning",
+    "villkor": [
+     "t == 6"
+    ],
+    "forbjudet": [
+     "sin|cos|tan"
+    ]
+   },
+   "formkrav": null,
+   "klasser": [],
+   "standardniva": "Gatlykta",
+   "allman_losning": "Minst när $\\cos\\tfrac{\\pi t}{6} = -1$, alltså $\\tfrac{\\pi t}{6} = \\pi$ och $t = 6$.",
+   "formelblad": "Står inte på formelbladet",
+   "test": {
+    "ratt": [
+     {
+      "svar": "6",
+      "klass": null
+     },
+     {
+      "svar": "12/2",
+      "klass": null
+     },
+     {
+      "svar": "(6)",
+      "klass": null
+     },
+     {
+      "svar": "6 + 0",
+      "klass": null
+     },
+     {
+      "svar": "2*(6)/2",
+      "klass": null
+     }
+    ],
+    "fel": [
+     "(6)+1",
+     "(6)-1",
+     "(6)+1/2",
+     "2*(6)",
+     "(6)/3 + 1",
+     "-(6)"
+    ]
+   }
+  },
+  {
+   "id": "1.4-B05",
+   "avsnitt": "1.4",
+   "monster": "M-B1",
+   "niva": "A",
+   "enhet": "radianer",
+   "uppgiftstyp": "berakna",
+   "fraga": "Lös ekvationen $\\sin 2x = \\cos x$ för $0 < x < \\dfrac{\\pi}{2}$.",
+   "svar": {
+    "typ": "tal",
+    "namn": [
+     "x"
+    ]
+   },
+   "kontroll": {
+    "typ": "insättning",
+    "villkor": [
+     "x == pi/6"
+    ],
+    "forbjudet": [
+     "sin|cos|tan"
+    ]
+   },
+   "formkrav": null,
+   "klasser": [],
+   "standardniva": "Gatlykta",
+   "allman_losning": "$2\\sin x\\cos x = \\cos x \\Leftrightarrow \\cos x(2\\sin x - 1) = 0$. I intervallet är $\\cos x \\ne 0$, så $\\sin x = \\tfrac12$ och $x = \\tfrac{\\pi}{6}$.",
+   "formelblad": "Trigonometri: dubbla vinkeln",
+   "test": {
+    "ratt": [
+     {
+      "svar": "pi/6",
+      "klass": null
+     },
+     {
+      "svar": "30*pi/180",
+      "klass": null
+     },
+     {
+      "svar": "2pi/12",
+      "klass": null
+     },
+     {
+      "svar": "(pi/6)",
+      "klass": null
+     },
+     {
+      "svar": "pi/6 + 0",
+      "klass": null
+     },
+     {
+      "svar": "2*(pi/6)/2",
+      "klass": null
+     }
+    ],
+    "fel": [
+     "(pi/6)+1",
+     "(pi/6)-1",
+     "(pi/6)+1/2",
+     "2*(pi/6)",
+     "(pi/6)/3 + 1",
+     "-(pi/6)",
+     "0.524"
+    ]
+   }
+  },
+  {
+   "id": "2.1-B01",
+   "avsnitt": "2.1",
+   "monster": "M-B2",
+   "niva": "E",
+   "enhet": "ingen",
+   "uppgiftstyp": "berakna",
+   "fraga": "Derivera $f(x) = \\sin 3x$.",
+   "svar": {
+    "typ": "funktion",
+    "namn": "g",
+    "variabel": "x",
+    "etikett": "f'(x) ="
+   },
+   "kontroll": {
+    "typ": "derivata",
+    "for_alla": [
+     {
+      "villkor": "g(x) == 3*cos(3x)",
+      "intervall": [
+       -3,
+       3
+      ]
+     }
+    ]
+   },
+   "formkrav": null,
+   "klasser": [],
+   "standardniva": "Gatlykta",
+   "allman_losning": "Kedjeregeln: $f'(x) = \\cos 3x \\cdot 3 = 3\\cos 3x$.",
+   "formelblad": "Derivator: tabell över derivator",
+   "test": {
+    "ratt": [
+     {
+      "svar": "3*cos(3x)",
+      "klass": null
+     },
+     {
+      "svar": "3cos(3x)",
+      "klass": null
+     },
+     {
+      "svar": "cos(3x)*3",
+      "klass": null
+     },
+     {
+      "svar": "(3*cos(3x))",
+      "klass": null
+     },
+     {
+      "svar": "3*cos(3x) + 0",
+      "klass": null
+     },
+     {
+      "svar": "g(x) = 3*cos(3x)",
+      "klass": null
+     }
+    ],
+    "fel": [
+     "(3*cos(3x))+1",
+     "(3*cos(3x))-1",
+     "(3*cos(3x))+1/2",
+     "2*(3*cos(3x))",
+     "(3*cos(3x))/3 + 1",
+     "(3*cos(3x))*x",
+     "(3*cos(3x))+x",
+     "-(3*cos(3x))"
+    ]
+   }
+  },
+  {
+   "id": "2.1-B02",
+   "avsnitt": "2.1",
+   "monster": "M-B2",
+   "niva": "E",
+   "enhet": "ingen",
+   "uppgiftstyp": "berakna",
+   "fraga": "$f(x) = \\cos x$. Beräkna $f'\\left(\\dfrac{\\pi}{6}\\right)$ exakt.",
+   "svar": {
+    "typ": "tal",
+    "namn": [
+     "s"
+    ],
+    "etikett": "f'(\\pi/6) ="
+   },
+   "kontroll": {
+    "typ": "insättning",
+    "villkor": [
+     "s == -1/2"
+    ],
+    "forbjudet": [
+     "sin|cos|tan"
+    ]
+   },
+   "formkrav": null,
+   "klasser": [],
+   "standardniva": "Gatlykta",
+   "allman_losning": "$f'(x) = -\\sin x$, så $f'(\\tfrac{\\pi}{6}) = -\\tfrac12$.",
+   "formelblad": "Derivator: tabell över derivator",
+   "test": {
+    "ratt": [
+     {
+      "svar": "-1/2",
+      "klass": null
+     },
+     {
+      "svar": "-0.5",
+      "klass": null
+     },
+     {
+      "svar": "(-1/2)",
+      "klass": null
+     },
+     {
+      "svar": "-1/2 + 0",
+      "klass": null
+     },
+     {
+      "svar": "2*(-1/2)/2",
+      "klass": null
+     }
+    ],
+    "fel": [
+     "(-1/2)+1",
+     "(-1/2)-1",
+     "(-1/2)+1/2",
+     "2*(-1/2)",
+     "(-1/2)/3 + 1",
+     "-(-1/2)"
+    ]
+   }
+  },
+  {
+   "id": "2.1-B03",
+   "avsnitt": "2.1",
+   "monster": "M-B2",
+   "niva": "C",
+   "enhet": "ingen",
+   "uppgiftstyp": "berakna",
+   "fraga": "$f(x) = (2x + 1)^5$. Beräkna $f'(0)$.",
+   "svar": {
+    "typ": "tal",
+    "namn": [
+     "s"
+    ],
+    "etikett": "f'(0) ="
+   },
+   "kontroll": {
+    "typ": "insättning",
+    "villkor": [
+     "s == 10"
+    ]
+   },
+   "formkrav": null,
+   "klasser": [],
+   "standardniva": "Gatlykta",
+   "allman_losning": "$f'(x) = 5(2x+1)^4\\cdot 2 = 10(2x+1)^4$, så $f'(0) = 10$.",
+   "formelblad": "Derivator: tabell över derivator",
+   "test": {
+    "ratt": [
+     {
+      "svar": "10",
+      "klass": null
+     },
+     {
+      "svar": "5*2",
+      "klass": null
+     },
+     {
+      "svar": "(10)",
+      "klass": null
+     },
+     {
+      "svar": "10 + 0",
+      "klass": null
+     },
+     {
+      "svar": "2*(10)/2",
+      "klass": null
+     }
+    ],
+    "fel": [
+     "(10)+1",
+     "(10)-1",
+     "(10)+1/2",
+     "2*(10)",
+     "(10)/3 + 1",
+     "-(10)"
+    ]
+   }
+  },
+  {
+   "id": "2.1-B04",
+   "avsnitt": "2.1",
+   "monster": "M-B2",
+   "niva": "C",
+   "enhet": "ingen",
+   "uppgiftstyp": "berakna",
+   "fraga": "$f(x) = \\sin^2 x$. Beräkna $f'\\left(\\dfrac{\\pi}{4}\\right)$.",
+   "svar": {
+    "typ": "tal",
+    "namn": [
+     "s"
+    ],
+    "etikett": "f'(\\pi/4) ="
+   },
+   "kontroll": {
+    "typ": "insättning",
+    "villkor": [
+     "s == 1"
+    ],
+    "forbjudet": [
+     "sin|cos|tan"
+    ]
+   },
+   "formkrav": null,
+   "klasser": [],
+   "standardniva": "Gatlykta",
+   "allman_losning": "$f'(x) = 2\\sin x\\cos x$, så $f'(\\tfrac{\\pi}{4}) = 2\\cdot\\tfrac{\\sqrt2}{2}\\cdot\\tfrac{\\sqrt2}{2} = 1$.",
+   "formelblad": "Derivator: tabell över derivator",
+   "test": {
+    "ratt": [
+     {
+      "svar": "1",
+      "klass": null
+     },
+     {
+      "svar": "2/2",
+      "klass": null
+     },
+     {
+      "svar": "(1)",
+      "klass": null
+     },
+     {
+      "svar": "1 + 0",
+      "klass": null
+     },
+     {
+      "svar": "2*(1)/2",
+      "klass": null
+     }
+    ],
+    "fel": [
+     "(1)+1",
+     "(1)-1",
+     "(1)+1/2",
+     "2*(1)",
+     "(1)/3 + 1",
+     "-(1)"
+    ]
+   }
+  },
+  {
+   "id": "2.1-B05",
+   "avsnitt": "2.1",
+   "monster": "M-B2",
+   "niva": "A",
+   "enhet": "ingen",
+   "uppgiftstyp": "berakna",
+   "fraga": "$f(x) = \\sqrt{x^2 + 9}$. Beräkna $f'(4)$.",
+   "svar": {
+    "typ": "tal",
+    "namn": [
+     "s"
+    ],
+    "etikett": "f'(4) ="
+   },
+   "kontroll": {
+    "typ": "insättning",
+    "villkor": [
+     "s == 4/5"
+    ],
+    "forbjudet": [
+     "sqrt"
+    ]
+   },
+   "formkrav": null,
+   "klasser": [],
+   "standardniva": "Gatlykta",
+   "allman_losning": "$f'(x) = \\dfrac{2x}{2\\sqrt{x^2+9}} = \\dfrac{x}{\\sqrt{x^2+9}}$, så $f'(4) = \\tfrac{4}{5}$.",
+   "formelblad": "Derivator: tabell över derivator",
+   "test": {
+    "ratt": [
+     {
+      "svar": "4/5",
+      "klass": null
+     },
+     {
+      "svar": "0.8",
+      "klass": null
+     },
+     {
+      "svar": "8/10",
+      "klass": null
+     },
+     {
+      "svar": "(4/5)",
+      "klass": null
+     },
+     {
+      "svar": "4/5 + 0",
+      "klass": null
+     },
+     {
+      "svar": "2*(4/5)/2",
+      "klass": null
+     }
+    ],
+    "fel": [
+     "(4/5)+1",
+     "(4/5)-1",
+     "(4/5)+1/2",
+     "2*(4/5)",
+     "(4/5)/3 + 1",
+     "-(4/5)"
+    ]
+   }
+  },
+  {
+   "id": "2.2-B01",
+   "avsnitt": "2.2",
+   "monster": "M-B2",
+   "niva": "E",
+   "enhet": "ingen",
+   "uppgiftstyp": "berakna",
+   "fraga": "$f(x) = 5e^{2x}$. Beräkna $f'(0)$.",
+   "svar": {
+    "typ": "tal",
+    "namn": [
+     "s"
+    ],
+    "etikett": "f'(0) ="
+   },
+   "kontroll": {
+    "typ": "insättning",
+    "villkor": [
+     "s == 10"
+    ],
+    "forbjudet": [
+     "e"
+    ]
+   },
+   "formkrav": null,
+   "klasser": [],
+   "standardniva": "Gatlykta",
+   "allman_losning": "$f'(x) = 10e^{2x}$, så $f'(0) = 10$.",
+   "formelblad": "Derivator: tabell över derivator",
+   "test": {
+    "ratt": [
+     {
+      "svar": "10",
+      "klass": null
+     },
+     {
+      "svar": "2*5",
+      "klass": null
+     },
+     {
+      "svar": "(10)",
+      "klass": null
+     },
+     {
+      "svar": "10 + 0",
+      "klass": null
+     },
+     {
+      "svar": "2*(10)/2",
+      "klass": null
+     }
+    ],
+    "fel": [
+     "(10)+1",
+     "(10)-1",
+     "(10)+1/2",
+     "2*(10)",
+     "(10)/3 + 1",
+     "-(10)"
+    ]
+   }
+  },
+  {
+   "id": "2.2-B02",
+   "avsnitt": "2.2",
+   "monster": "M-B2",
+   "niva": "E",
+   "enhet": "ingen",
+   "uppgiftstyp": "berakna",
+   "fraga": "Derivera $f(x) = \\ln 3x$, där $x > 0$.",
+   "svar": {
+    "typ": "funktion",
+    "namn": "g",
+    "variabel": "x",
+    "etikett": "f'(x) ="
+   },
+   "kontroll": {
+    "typ": "derivata",
+    "for_alla": [
+     {
+      "villkor": "g(x) == 1/x",
+      "intervall": [
+       0.3,
+       4
+      ]
+     }
+    ]
+   },
+   "formkrav": null,
+   "klasser": [],
+   "standardniva": "Gatlykta",
+   "allman_losning": "$f'(x) = \\dfrac{1}{3x}\\cdot 3 = \\dfrac1x$. (Eller: $\\ln 3x = \\ln 3 + \\ln x$.)",
+   "formelblad": "Derivator: tabell över derivator",
+   "test": {
+    "ratt": [
+     {
+      "svar": "1/x",
+      "klass": null
+     },
+     {
+      "svar": "3/(3x)",
+      "klass": null
+     },
+     {
+      "svar": "x^(-1)",
+      "klass": null
+     },
+     {
+      "svar": "(1/x)",
+      "klass": null
+     },
+     {
+      "svar": "1/x + 0",
+      "klass": null
+     },
+     {
+      "svar": "g(x) = 1/x",
+      "klass": null
+     }
+    ],
+    "fel": [
+     "(1/x)+1",
+     "(1/x)-1",
+     "(1/x)+1/2",
+     "2*(1/x)",
+     "(1/x)/3 + 1",
+     "(1/x)*x",
+     "(1/x)+x",
+     "-(1/x)"
+    ]
+   }
+  },
+  {
+   "id": "2.2-B03",
+   "avsnitt": "2.2",
+   "monster": "M-B2",
+   "niva": "C",
+   "enhet": "ingen",
+   "uppgiftstyp": "berakna",
+   "fraga": "$f(x) = x^2\\ln x$. Beräkna $f'(e)$ exakt.",
+   "svar": {
+    "typ": "tal",
+    "namn": [
+     "s"
+    ],
+    "etikett": "f'(e) ="
+   },
+   "kontroll": {
+    "typ": "insättning",
+    "villkor": [
+     "s == 3*e"
+    ]
+   },
+   "formkrav": null,
+   "klasser": [],
+   "standardniva": "Gatlykta",
+   "allman_losning": "Produktregeln: $f'(x) = 2x\\ln x + x^2\\cdot\\tfrac1x = 2x\\ln x + x$. $f'(e) = 2e + e = 3e$.",
+   "formelblad": "Derivator: tabell över derivator",
+   "test": {
+    "ratt": [
+     {
+      "svar": "3*e",
+      "klass": null
+     },
+     {
+      "svar": "3e",
+      "klass": null
+     },
+     {
+      "svar": "2*e+e",
+      "klass": null
+     },
+     {
+      "svar": "(3*e)",
+      "klass": null
+     },
+     {
+      "svar": "3*e + 0",
+      "klass": null
+     },
+     {
+      "svar": "2*(3*e)/2",
+      "klass": null
+     }
+    ],
+    "fel": [
+     "(3*e)+1",
+     "(3*e)-1",
+     "(3*e)+1/2",
+     "2*(3*e)",
+     "(3*e)/3 + 1",
+     "-(3*e)",
+     "8.155"
+    ]
+   }
+  },
+  {
+   "id": "2.2-B04",
+   "avsnitt": "2.2",
+   "monster": "M-B2",
+   "niva": "C",
+   "enhet": "ingen",
+   "uppgiftstyp": "berakna",
+   "fraga": "$f(x) = \\dfrac{x}{x + 1}$. Beräkna $f'(1)$.",
+   "svar": {
+    "typ": "tal",
+    "namn": [
+     "s"
+    ],
+    "etikett": "f'(1) ="
+   },
+   "kontroll": {
+    "typ": "insättning",
+    "villkor": [
+     "s == 1/4"
+    ]
+   },
+   "formkrav": null,
+   "klasser": [],
+   "standardniva": "Gatlykta",
+   "allman_losning": "Kvotregeln: $f'(x) = \\dfrac{(x+1) - x}{(x+1)^2} = \\dfrac{1}{(x+1)^2}$, så $f'(1) = \\tfrac14$.",
+   "formelblad": "Derivator: tabell över derivator",
+   "test": {
+    "ratt": [
+     {
+      "svar": "1/4",
+      "klass": null
+     },
+     {
+      "svar": "0.25",
+      "klass": null
+     },
+     {
+      "svar": "2/8",
+      "klass": null
+     },
+     {
+      "svar": "(1/4)",
+      "klass": null
+     },
+     {
+      "svar": "1/4 + 0",
+      "klass": null
+     },
+     {
+      "svar": "2*(1/4)/2",
+      "klass": null
+     }
+    ],
+    "fel": [
+     "(1/4)+1",
+     "(1/4)-1",
+     "(1/4)+1/2",
+     "2*(1/4)",
+     "(1/4)/3 + 1",
+     "-(1/4)"
+    ]
+   }
+  },
+  {
+   "id": "2.2-B05",
+   "avsnitt": "2.2",
+   "monster": "M-B2",
+   "niva": "C",
+   "enhet": "ingen",
+   "uppgiftstyp": "berakna",
+   "fraga": "$f(x) = 2^x$. Beräkna $f'(0)$ exakt.",
+   "svar": {
+    "typ": "tal",
+    "namn": [
+     "s"
+    ],
+    "etikett": "f'(0) ="
+   },
+   "kontroll": {
+    "typ": "insättning",
+    "villkor": [
+     "s == log(2)"
+    ],
+    "forbjudet": [
+     "\\^x"
+    ]
+   },
+   "formkrav": null,
+   "klasser": [],
+   "standardniva": "Gatlykta",
+   "allman_losning": "$f'(x) = 2^x\\ln 2$, så $f'(0) = \\ln 2$.",
+   "formelblad": "Derivator: tabell över derivator",
+   "test": {
+    "ratt": [
+     {
+      "svar": "log(2)",
+      "klass": null
+     },
+     {
+      "svar": "ln(2)",
+      "klass": null
+     },
+     {
+      "svar": "ln 2",
+      "klass": null
+     },
+     {
+      "svar": "(log(2))",
+      "klass": null
+     },
+     {
+      "svar": "log(2) + 0",
+      "klass": null
+     },
+     {
+      "svar": "2*(log(2))/2",
+      "klass": null
+     }
+    ],
+    "fel": [
+     "(log(2))+1",
+     "(log(2))-1",
+     "(log(2))+1/2",
+     "2*(log(2))",
+     "(log(2))/3 + 1",
+     "-(log(2))",
+     "0.693"
+    ]
+   }
+  },
+  {
+   "id": "2.2-B06",
+   "avsnitt": "2.2",
+   "monster": "M-B2",
+   "niva": "A",
+   "enhet": "ingen",
+   "uppgiftstyp": "berakna",
+   "fraga": "Derivera $f(x) = e^x\\sin x$.",
+   "svar": {
+    "typ": "funktion",
+    "namn": "g",
+    "variabel": "x",
+    "etikett": "f'(x) ="
+   },
+   "kontroll": {
+    "typ": "derivata",
+    "for_alla": [
+     {
+      "villkor": "g(x) == e^x*(sin(x)+cos(x))",
+      "intervall": [
+       -3,
+       3
+      ]
+     }
+    ]
+   },
+   "formkrav": null,
+   "klasser": [],
+   "standardniva": "Gatlykta",
+   "allman_losning": "Produktregeln: $f'(x) = e^x\\sin x + e^x\\cos x = e^x(\\sin x + \\cos x)$.",
+   "formelblad": "Derivator: tabell över derivator",
+   "test": {
+    "ratt": [
+     {
+      "svar": "e^x*(sin(x)+cos(x))",
+      "klass": null
+     },
+     {
+      "svar": "e^x*sin(x)+e^x*cos(x)",
+      "klass": null
+     },
+     {
+      "svar": "exp(x)*(cos(x)+sin(x))",
+      "klass": null
+     },
+     {
+      "svar": "(e^x*(sin(x)+cos(x)))",
+      "klass": null
+     },
+     {
+      "svar": "e^x*(sin(x)+cos(x)) + 0",
+      "klass": null
+     },
+     {
+      "svar": "g(x) = e^x*(sin(x)+cos(x))",
+      "klass": null
+     }
+    ],
+    "fel": [
+     "(e^x*(sin(x)+cos(x)))+1",
+     "(e^x*(sin(x)+cos(x)))-1",
+     "(e^x*(sin(x)+cos(x)))+1/2",
+     "2*(e^x*(sin(x)+cos(x)))",
+     "(e^x*(sin(x)+cos(x)))/3 + 1",
+     "(e^x*(sin(x)+cos(x)))*x",
+     "(e^x*(sin(x)+cos(x)))+x",
+     "-(e^x*(sin(x)+cos(x)))"
+    ]
+   }
+  },
+  {
+   "id": "2.3-B01",
+   "avsnitt": "2.3",
+   "monster": "M-B2",
+   "niva": "E",
+   "enhet": "ingen",
+   "uppgiftstyp": "berakna",
+   "fraga": "$f(x) = x^3 - 12x$. Bestäm $x$-koordinaten för grafens lokala maximipunkt.",
+   "svar": {
+    "typ": "tal",
+    "namn": [
+     "x"
+    ]
+   },
+   "kontroll": {
+    "typ": "insättning",
+    "villkor": [
+     "x == -2"
+    ]
+   },
+   "formkrav": null,
+   "klasser": [],
+   "standardniva": "Gatlykta",
+   "allman_losning": "$f'(x) = 3x^2 - 12 = 0$ ger $x = \\pm 2$. $f''(x) = 6x$ är negativ för $x = -2$: maximipunkt.",
+   "formelblad": "Står inte på formelbladet",
+   "test": {
+    "ratt": [
+     {
+      "svar": "-2",
+      "klass": null
+     },
+     {
+      "svar": "-sqrt(4)",
+      "klass": null
+     },
+     {
+      "svar": "(-2)",
+      "klass": null
+     },
+     {
+      "svar": "-2 + 0",
+      "klass": null
+     },
+     {
+      "svar": "2*(-2)/2",
+      "klass": null
+     }
+    ],
+    "fel": [
+     "(-2)+1",
+     "(-2)-1",
+     "(-2)+1/2",
+     "2*(-2)",
+     "(-2)/3 + 1",
+     "-(-2)"
+    ]
+   }
+  },
+  {
+   "id": "2.3-B02",
+   "avsnitt": "2.3",
+   "monster": "M-B2",
+   "niva": "C",
+   "enhet": "ingen",
+   "uppgiftstyp": "berakna",
+   "fraga": "Bestäm det största värdet av $f(x) = xe^{-x}$ för $x \\ge 0$.",
+   "svar": {
+    "typ": "tal",
+    "namn": [
+     "s"
+    ],
+    "etikett": "f_{\\max} ="
+   },
+   "kontroll": {
+    "typ": "insättning",
+    "villkor": [
+     "s == 1/e"
+    ]
+   },
+   "formkrav": null,
+   "klasser": [],
+   "standardniva": "Gatlykta",
+   "allman_losning": "$f'(x) = e^{-x}(1 - x) = 0$ ger $x = 1$ (teckenväxling $+$ till $-$). $f(1) = e^{-1}$.",
+   "formelblad": "Står inte på formelbladet",
+   "test": {
+    "ratt": [
+     {
+      "svar": "1/e",
+      "klass": null
+     },
+     {
+      "svar": "e^(-1)",
+      "klass": null
+     },
+     {
+      "svar": "exp(-1)",
+      "klass": null
+     },
+     {
+      "svar": "(1/e)",
+      "klass": null
+     },
+     {
+      "svar": "1/e + 0",
+      "klass": null
+     },
+     {
+      "svar": "2*(1/e)/2",
+      "klass": null
+     }
+    ],
+    "fel": [
+     "(1/e)+1",
+     "(1/e)-1",
+     "(1/e)+1/2",
+     "2*(1/e)",
+     "(1/e)/3 + 1",
+     "-(1/e)",
+     "0.368"
+    ]
+   }
+  },
+  {
+   "id": "2.3-B03",
+   "avsnitt": "2.3",
+   "monster": "M-B2",
+   "niva": "C",
+   "enhet": "ingen",
+   "uppgiftstyp": "berakna",
+   "fraga": "En rektangel har omkretsen $20$ cm. Bestäm den största möjliga arean i cm$^2$.",
+   "svar": {
+    "typ": "tal",
+    "namn": [
+     "A"
+    ]
+   },
+   "kontroll": {
+    "typ": "insättning",
+    "villkor": [
+     "A == 25"
+    ]
+   },
+   "formkrav": null,
+   "klasser": [],
+   "standardniva": "Gatlykta",
+   "allman_losning": "Sidorna $x$ och $10 - x$: $A(x) = 10x - x^2$, $A'(x) = 10 - 2x = 0$ ger $x = 5$ och $A = 25$.",
+   "formelblad": "Står inte på formelbladet",
+   "test": {
+    "ratt": [
+     {
+      "svar": "25",
+      "klass": null
+     },
+     {
+      "svar": "5*5",
+      "klass": null
+     },
+     {
+      "svar": "5^2",
+      "klass": null
+     },
+     {
+      "svar": "(25)",
+      "klass": null
+     },
+     {
+      "svar": "25 + 0",
+      "klass": null
+     },
+     {
+      "svar": "2*(25)/2",
+      "klass": null
+     }
+    ],
+    "fel": [
+     "(25)+1",
+     "(25)-1",
+     "(25)+1/2",
+     "2*(25)",
+     "(25)/3 + 1",
+     "-(25)"
+    ]
+   }
+  },
+  {
+   "id": "2.3-B04",
+   "avsnitt": "2.3",
+   "monster": "M-B2",
+   "niva": "A",
+   "enhet": "ingen",
+   "uppgiftstyp": "berakna",
+   "fraga": "Radien i en cirkel växer med $3$ cm/s. Hur snabbt växer arean (i cm$^2$/s) när radien är $5$ cm? Svara exakt.",
+   "svar": {
+    "typ": "tal",
+    "namn": [
+     "s"
+    ],
+    "etikett": "A'(t) ="
+   },
+   "kontroll": {
+    "typ": "insättning",
+    "villkor": [
+     "s == 30*pi"
+    ]
+   },
+   "formkrav": null,
+   "klasser": [],
+   "standardniva": "Gatlykta",
+   "allman_losning": "$\\dfrac{dA}{dt} = 2\\pi r\\cdot\\dfrac{dr}{dt} = 2\\pi\\cdot 5\\cdot 3 = 30\\pi$.",
+   "formelblad": "Står inte på formelbladet",
+   "test": {
+    "ratt": [
+     {
+      "svar": "30*pi",
+      "klass": null
+     },
+     {
+      "svar": "30pi",
+      "klass": null
+     },
+     {
+      "svar": "2*pi*5*3",
+      "klass": null
+     },
+     {
+      "svar": "(30*pi)",
+      "klass": null
+     },
+     {
+      "svar": "30*pi + 0",
+      "klass": null
+     },
+     {
+      "svar": "2*(30*pi)/2",
+      "klass": null
+     }
+    ],
+    "fel": [
+     "(30*pi)+1",
+     "(30*pi)-1",
+     "(30*pi)+1/2",
+     "2*(30*pi)",
+     "(30*pi)/3 + 1",
+     "-(30*pi)",
+     "94.248"
+    ]
+   }
+  },
+  {
+   "id": "2.3-B05",
+   "avsnitt": "2.3",
+   "monster": "M-B2",
+   "niva": "A",
+   "enhet": "ingen",
+   "uppgiftstyp": "berakna",
+   "fraga": "Bestäm det minsta värdet av $f(x) = x + \\dfrac{4}{x}$ för $x > 0$.",
+   "svar": {
+    "typ": "tal",
+    "namn": [
+     "s"
+    ],
+    "etikett": "f_{\\min} ="
+   },
+   "kontroll": {
+    "typ": "insättning",
+    "villkor": [
+     "s == 4"
+    ]
+   },
+   "formkrav": null,
+   "klasser": [],
+   "standardniva": "Gatlykta",
+   "allman_losning": "$f'(x) = 1 - \\tfrac{4}{x^2} = 0$ ger $x = 2$ (minimum). $f(2) = 2 + 2 = 4$.",
+   "formelblad": "Står inte på formelbladet",
+   "test": {
+    "ratt": [
+     {
+      "svar": "4",
+      "klass": null
+     },
+     {
+      "svar": "2+2",
+      "klass": null
+     },
+     {
+      "svar": "8/2",
+      "klass": null
+     },
+     {
+      "svar": "(4)",
+      "klass": null
+     },
+     {
+      "svar": "4 + 0",
+      "klass": null
+     },
+     {
+      "svar": "2*(4)/2",
+      "klass": null
+     }
+    ],
+    "fel": [
+     "(4)+1",
+     "(4)-1",
+     "(4)+1/2",
+     "2*(4)",
+     "(4)/3 + 1",
+     "-(4)"
+    ]
+   }
+  },
+  {
+   "id": "2.4-B01",
+   "avsnitt": "2.4",
+   "monster": "M-B2",
+   "niva": "E",
+   "enhet": "ingen",
+   "uppgiftstyp": "berakna",
+   "fraga": "$f(x) = \\dfrac{3x + 1}{x - 2}$. Grafen har en vågrät asymptot $y = k$. Bestäm $k$.",
+   "svar": {
+    "typ": "tal",
+    "namn": [
+     "k"
+    ]
+   },
+   "kontroll": {
+    "typ": "insättning",
+    "villkor": [
+     "k == 3"
+    ]
+   },
+   "formkrav": null,
+   "klasser": [],
+   "standardniva": "Gatlykta",
+   "allman_losning": "Då $x \\to \\pm\\infty$ dominerar $\\tfrac{3x}{x} = 3$.",
+   "formelblad": "Står inte på formelbladet",
+   "test": {
+    "ratt": [
+     {
+      "svar": "3",
+      "klass": null
+     },
+     {
+      "svar": "3/1",
+      "klass": null
+     },
+     {
+      "svar": "(3)",
+      "klass": null
+     },
+     {
+      "svar": "3 + 0",
+      "klass": null
+     },
+     {
+      "svar": "2*(3)/2",
+      "klass": null
+     }
+    ],
+    "fel": [
+     "(3)+1",
+     "(3)-1",
+     "(3)+1/2",
+     "2*(3)",
+     "(3)/3 + 1",
+     "-(3)"
+    ]
+   }
+  },
+  {
+   "id": "2.4-B02",
+   "avsnitt": "2.4",
+   "monster": "M-B2",
+   "niva": "E",
+   "enhet": "ingen",
+   "uppgiftstyp": "berakna",
+   "fraga": "$f(x) = \\dfrac{5}{x + 4}$. Grafen har en lodrät asymptot $x = a$. Bestäm $a$.",
+   "svar": {
+    "typ": "tal",
+    "namn": [
+     "a"
+    ]
+   },
+   "kontroll": {
+    "typ": "insättning",
+    "villkor": [
+     "a == -4"
+    ]
+   },
+   "formkrav": null,
+   "klasser": [],
+   "standardniva": "Gatlykta",
+   "allman_losning": "Nämnaren är noll för $x = -4$ (täljaren är inte noll där).",
+   "formelblad": "Står inte på formelbladet",
+   "test": {
+    "ratt": [
+     {
+      "svar": "-4",
+      "klass": null
+     },
+     {
+      "svar": "-8/2",
+      "klass": null
+     },
+     {
+      "svar": "(-4)",
+      "klass": null
+     },
+     {
+      "svar": "-4 + 0",
+      "klass": null
+     },
+     {
+      "svar": "2*(-4)/2",
+      "klass": null
+     }
+    ],
+    "fel": [
+     "(-4)+1",
+     "(-4)-1",
+     "(-4)+1/2",
+     "2*(-4)",
+     "(-4)/3 + 1",
+     "-(-4)"
+    ]
+   }
+  },
+  {
+   "id": "2.4-B03",
+   "avsnitt": "2.4",
+   "monster": "M-B2",
+   "niva": "C",
+   "enhet": "ingen",
+   "uppgiftstyp": "berakna",
+   "fraga": "Bestäm den sneda asymptoten till $f(x) = \\dfrac{2x^2 + 3x + 1}{x}$.",
+   "svar": {
+    "typ": "funktion",
+    "namn": "y",
+    "variabel": "x",
+    "etikett": "y ="
+   },
+   "kontroll": {
+    "typ": "derivata",
+    "for_alla": [
+     {
+      "villkor": "y(x) == 2x+3",
+      "intervall": [
+       -3,
+       3
+      ]
+     }
+    ]
+   },
+   "formkrav": null,
+   "klasser": [],
+   "standardniva": "Gatlykta",
+   "allman_losning": "$f(x) = 2x + 3 + \\tfrac1x$ och $\\tfrac1x \\to 0$, så asymptoten är $y = 2x + 3$.",
+   "formelblad": "Står inte på formelbladet",
+   "test": {
+    "ratt": [
+     {
+      "svar": "2x+3",
+      "klass": null
+     },
+     {
+      "svar": "3+2x",
+      "klass": null
+     },
+     {
+      "svar": "2*(x+1.5)",
+      "klass": null
+     },
+     {
+      "svar": "(2x+3)",
+      "klass": null
+     },
+     {
+      "svar": "2x+3 + 0",
+      "klass": null
+     },
+     {
+      "svar": "y(x) = 2x+3",
+      "klass": null
+     }
+    ],
+    "fel": [
+     "(2x+3)+1",
+     "(2x+3)-1",
+     "(2x+3)+1/2",
+     "2*(2x+3)",
+     "(2x+3)/3 + 1",
+     "(2x+3)*x",
+     "(2x+3)+x",
+     "-(2x+3)"
+    ]
+   }
+  },
+  {
+   "id": "2.4-B04",
+   "avsnitt": "2.4",
+   "monster": "M-B2",
+   "niva": "A",
+   "enhet": "ingen",
+   "uppgiftstyp": "berakna",
+   "fraga": "$f(x) = x^2e^{-x}$. Bestäm $x$-koordinaten för grafens lokala maximipunkt.",
+   "svar": {
+    "typ": "tal",
+    "namn": [
+     "x"
+    ]
+   },
+   "kontroll": {
+    "typ": "insättning",
+    "villkor": [
+     "x == 2"
+    ]
+   },
+   "formkrav": null,
+   "klasser": [],
+   "standardniva": "Gatlykta",
+   "allman_losning": "$f'(x) = e^{-x}(2x - x^2) = xe^{-x}(2 - x)$. Teckenväxling $+$ till $-$ vid $x = 2$ (vid $x = 0$ är det minimum).",
+   "formelblad": "Står inte på formelbladet",
+   "test": {
+    "ratt": [
+     {
+      "svar": "2",
+      "klass": null
+     },
+     {
+      "svar": "4/2",
+      "klass": null
+     },
+     {
+      "svar": "(2)",
+      "klass": null
+     },
+     {
+      "svar": "2 + 0",
+      "klass": null
+     },
+     {
+      "svar": "2*(2)/2",
+      "klass": null
+     }
+    ],
+    "fel": [
+     "(2)+1",
+     "(2)-1",
+     "(2)+1/2",
+     "2*(2)",
+     "(2)/3 + 1",
+     "-(2)"
+    ]
+   }
+  },
+  {
+   "id": "3.1-B01",
+   "avsnitt": "3.1",
+   "monster": "M-B3",
+   "niva": "E",
+   "enhet": "ingen",
+   "uppgiftstyp": "berakna",
+   "fraga": "Beräkna $\\displaystyle\\int_0^2 3x^2\\,dx$.",
+   "svar": {
+    "typ": "tal",
+    "namn": [
+     "s"
+    ],
+    "etikett": "\\int ="
+   },
+   "kontroll": {
+    "typ": "insättning",
+    "villkor": [
+     "s == 8"
+    ]
+   },
+   "formkrav": null,
+   "klasser": [],
+   "standardniva": "Gatlykta",
+   "allman_losning": "$\\big[x^3\\big]_0^2 = 8 - 0 = 8$.",
+   "formelblad": "Integraler: primitiva funktioner",
+   "test": {
+    "ratt": [
+     {
+      "svar": "8",
+      "klass": null
+     },
+     {
+      "svar": "2^3",
+      "klass": null
+     },
+     {
+      "svar": "16/2",
+      "klass": null
+     },
+     {
+      "svar": "(8)",
+      "klass": null
+     },
+     {
+      "svar": "8 + 0",
+      "klass": null
+     },
+     {
+      "svar": "2*(8)/2",
+      "klass": null
+     }
+    ],
+    "fel": [
+     "(8)+1",
+     "(8)-1",
+     "(8)+1/2",
+     "2*(8)",
+     "(8)/3 + 1",
+     "-(8)"
+    ]
+   }
+  },
+  {
+   "id": "3.1-B02",
+   "avsnitt": "3.1",
+   "monster": "M-B3",
+   "niva": "E",
+   "enhet": "ingen",
+   "uppgiftstyp": "berakna",
+   "fraga": "Beräkna $\\displaystyle\\int_1^e \\frac{1}{x}\\,dx$.",
+   "svar": {
+    "typ": "tal",
+    "namn": [
+     "s"
+    ],
+    "etikett": "\\int ="
+   },
+   "kontroll": {
+    "typ": "insättning",
+    "villkor": [
+     "s == 1"
+    ]
+   },
+   "formkrav": null,
+   "klasser": [],
+   "standardniva": "Gatlykta",
+   "allman_losning": "$\\big[\\ln x\\big]_1^e = 1 - 0 = 1$.",
+   "formelblad": "Integraler: primitiva funktioner",
+   "test": {
+    "ratt": [
+     {
+      "svar": "1",
+      "klass": null
+     },
+     {
+      "svar": "log(e)",
+      "klass": null
+     },
+     {
+      "svar": "2/2",
+      "klass": null
+     },
+     {
+      "svar": "(1)",
+      "klass": null
+     },
+     {
+      "svar": "1 + 0",
+      "klass": null
+     },
+     {
+      "svar": "2*(1)/2",
+      "klass": null
+     }
+    ],
+    "fel": [
+     "(1)+1",
+     "(1)-1",
+     "(1)+1/2",
+     "2*(1)",
+     "(1)/3 + 1",
+     "-(1)"
+    ]
+   }
+  },
+  {
+   "id": "3.1-B03",
+   "avsnitt": "3.1",
+   "monster": "M-B3",
+   "niva": "E",
+   "enhet": "ingen",
+   "uppgiftstyp": "berakna",
+   "fraga": "Bestäm den primitiva funktion $F$ till $f(x) = 4x^3 + 2$ som uppfyller $F(0) = 5$.",
+   "svar": {
+    "typ": "funktion",
+    "namn": "F",
+    "variabel": "x"
+   },
+   "kontroll": {
+    "typ": "integral",
+    "for_alla": [
+     {
+      "villkor": "F(x) == x^4+2x+5",
+      "intervall": [
+       -3,
+       3
+      ]
+     }
+    ]
+   },
+   "formkrav": null,
+   "klasser": [],
+   "standardniva": "Gatlykta",
+   "allman_losning": "$F(x) = x^4 + 2x + C$ och $F(0) = C = 5$.",
+   "formelblad": "Integraler: primitiva funktioner",
+   "test": {
+    "ratt": [
+     {
+      "svar": "x^4+2x+5",
+      "klass": null
+     },
+     {
+      "svar": "5+2x+x^4",
+      "klass": null
+     },
+     {
+      "svar": "x^4+2*x+5",
+      "klass": null
+     },
+     {
+      "svar": "(x^4+2x+5)",
+      "klass": null
+     },
+     {
+      "svar": "x^4+2x+5 + 0",
+      "klass": null
+     },
+     {
+      "svar": "F(x) = x^4+2x+5",
+      "klass": null
+     }
+    ],
+    "fel": [
+     "(x^4+2x+5)+1",
+     "(x^4+2x+5)-1",
+     "(x^4+2x+5)+1/2",
+     "2*(x^4+2x+5)",
+     "(x^4+2x+5)/3 + 1",
+     "(x^4+2x+5)*x",
+     "(x^4+2x+5)+x",
+     "-(x^4+2x+5)"
+    ]
+   }
+  },
+  {
+   "id": "3.1-B04",
+   "avsnitt": "3.1",
+   "monster": "M-B3",
+   "niva": "E",
+   "enhet": "ingen",
+   "uppgiftstyp": "berakna",
+   "fraga": "Beräkna $\\displaystyle\\int_1^2 \\frac{1}{x^2}\\,dx$.",
+   "svar": {
+    "typ": "tal",
+    "namn": [
+     "s"
+    ],
+    "etikett": "\\int ="
+   },
+   "kontroll": {
+    "typ": "insättning",
+    "villkor": [
+     "s == 1/2"
+    ]
+   },
+   "formkrav": null,
+   "klasser": [],
+   "standardniva": "Gatlykta",
+   "allman_losning": "$\\big[-\\tfrac1x\\big]_1^2 = -\\tfrac12 + 1 = \\tfrac12$.",
+   "formelblad": "Integraler: primitiva funktioner",
+   "test": {
+    "ratt": [
+     {
+      "svar": "1/2",
+      "klass": null
+     },
+     {
+      "svar": "0.5",
+      "klass": null
+     },
+     {
+      "svar": "1-1/2",
+      "klass": null
+     },
+     {
+      "svar": "(1/2)",
+      "klass": null
+     },
+     {
+      "svar": "1/2 + 0",
+      "klass": null
+     },
+     {
+      "svar": "2*(1/2)/2",
+      "klass": null
+     }
+    ],
+    "fel": [
+     "(1/2)+1",
+     "(1/2)-1",
+     "(1/2)+1/2",
+     "2*(1/2)",
+     "(1/2)/3 + 1",
+     "-(1/2)"
+    ]
+   }
+  },
+  {
+   "id": "3.1-B05",
+   "avsnitt": "3.1",
+   "monster": "M-B3",
+   "niva": "C",
+   "enhet": "ingen",
+   "uppgiftstyp": "berakna",
+   "fraga": "Beräkna $\\displaystyle\\int_0^{\\pi/2} \\cos x\\,dx$.",
+   "svar": {
+    "typ": "tal",
+    "namn": [
+     "s"
+    ],
+    "etikett": "\\int ="
+   },
+   "kontroll": {
+    "typ": "insättning",
+    "villkor": [
+     "s == 1"
+    ],
+    "forbjudet": [
+     "sin|cos|tan|pi"
+    ]
+   },
+   "formkrav": null,
+   "klasser": [],
+   "standardniva": "Gatlykta",
+   "allman_losning": "$\\big[\\sin x\\big]_0^{\\pi/2} = 1 - 0 = 1$.",
+   "formelblad": "Integraler: primitiva funktioner",
+   "test": {
+    "ratt": [
+     {
+      "svar": "1",
+      "klass": null
+     },
+     {
+      "svar": "2/2",
+      "klass": null
+     },
+     {
+      "svar": "(1)",
+      "klass": null
+     },
+     {
+      "svar": "1 + 0",
+      "klass": null
+     },
+     {
+      "svar": "2*(1)/2",
+      "klass": null
+     }
+    ],
+    "fel": [
+     "(1)+1",
+     "(1)-1",
+     "(1)+1/2",
+     "2*(1)",
+     "(1)/3 + 1",
+     "-(1)"
+    ]
+   }
+  },
+  {
+   "id": "3.1-B06",
+   "avsnitt": "3.1",
+   "monster": "M-B3",
+   "niva": "C",
+   "enhet": "ingen",
+   "uppgiftstyp": "berakna",
+   "fraga": "Beräkna $\\displaystyle\\int_0^1 e^{2x}\\,dx$ exakt.",
+   "svar": {
+    "typ": "tal",
+    "namn": [
+     "s"
+    ],
+    "etikett": "\\int ="
+   },
+   "kontroll": {
+    "typ": "insättning",
+    "villkor": [
+     "s == (e^2-1)/2"
+    ]
+   },
+   "formkrav": null,
+   "klasser": [],
+   "standardniva": "Gatlykta",
+   "allman_losning": "$\\big[\\tfrac12 e^{2x}\\big]_0^1 = \\tfrac{e^2}{2} - \\tfrac12$.",
+   "formelblad": "Integraler: primitiva funktioner",
+   "test": {
+    "ratt": [
+     {
+      "svar": "(e^2-1)/2",
+      "klass": null
+     },
+     {
+      "svar": "e^2/2-1/2",
+      "klass": null
+     },
+     {
+      "svar": "0.5*(exp(2)-1)",
+      "klass": null
+     },
+     {
+      "svar": "((e^2-1)/2)",
+      "klass": null
+     },
+     {
+      "svar": "(e^2-1)/2 + 0",
+      "klass": null
+     },
+     {
+      "svar": "2*((e^2-1)/2)/2",
+      "klass": null
+     }
+    ],
+    "fel": [
+     "((e^2-1)/2)+1",
+     "((e^2-1)/2)-1",
+     "((e^2-1)/2)+1/2",
+     "2*((e^2-1)/2)",
+     "((e^2-1)/2)/3 + 1",
+     "-((e^2-1)/2)",
+     "3.195"
+    ]
+   }
+  },
+  {
+   "id": "3.1-B07",
+   "avsnitt": "3.1",
+   "monster": "M-B3",
+   "niva": "C",
+   "enhet": "ingen",
+   "uppgiftstyp": "berakna",
+   "fraga": "Beräkna arean av området mellan kurvorna $y = x$ och $y = x^2$.",
+   "svar": {
+    "typ": "tal",
+    "namn": [
+     "A"
+    ]
+   },
+   "kontroll": {
+    "typ": "insättning",
+    "villkor": [
+     "A == 1/6"
+    ]
+   },
+   "formkrav": null,
+   "klasser": [],
+   "standardniva": "Gatlykta",
+   "allman_losning": "Kurvorna skär varandra i $x = 0$ och $x = 1$, och där emellan är $x \\ge x^2$: $\\int_0^1 (x - x^2)\\,dx = \\tfrac12 - \\tfrac13 = \\tfrac16$.",
+   "formelblad": "Integraler: primitiva funktioner",
+   "test": {
+    "ratt": [
+     {
+      "svar": "1/6",
+      "klass": null
+     },
+     {
+      "svar": "1/2-1/3",
+      "klass": null
+     },
+     {
+      "svar": "2/12",
+      "klass": null
+     },
+     {
+      "svar": "(1/6)",
+      "klass": null
+     },
+     {
+      "svar": "1/6 + 0",
+      "klass": null
+     },
+     {
+      "svar": "2*(1/6)/2",
+      "klass": null
+     }
+    ],
+    "fel": [
+     "(1/6)+1",
+     "(1/6)-1",
+     "(1/6)+1/2",
+     "2*(1/6)",
+     "(1/6)/3 + 1",
+     "-(1/6)",
+     "0.167"
+    ]
+   }
+  },
+  {
+   "id": "3.1-B08",
+   "avsnitt": "3.1",
+   "monster": "M-B3",
+   "niva": "C",
+   "enhet": "ingen",
+   "uppgiftstyp": "berakna",
+   "fraga": "Beräkna arean av området som begränsas av $y = 4 - x^2$ och $x$-axeln.",
+   "svar": {
+    "typ": "tal",
+    "namn": [
+     "A"
+    ]
+   },
+   "kontroll": {
+    "typ": "insättning",
+    "villkor": [
+     "A == 32/3"
+    ]
+   },
+   "formkrav": null,
+   "klasser": [],
+   "standardniva": "Gatlykta",
+   "allman_losning": "Nollställen $x = \\pm 2$: $\\int_{-2}^2 (4 - x^2)\\,dx = \\big[4x - \\tfrac{x^3}{3}\\big]_{-2}^2 = \\tfrac{16}{3} + \\tfrac{16}{3} = \\tfrac{32}{3}$.",
+   "formelblad": "Integraler: primitiva funktioner",
+   "test": {
+    "ratt": [
+     {
+      "svar": "32/3",
+      "klass": null
+     },
+     {
+      "svar": "16-16/3",
+      "klass": null
+     },
+     {
+      "svar": "2*16/3",
+      "klass": null
+     },
+     {
+      "svar": "(32/3)",
+      "klass": null
+     },
+     {
+      "svar": "32/3 + 0",
+      "klass": null
+     },
+     {
+      "svar": "2*(32/3)/2",
+      "klass": null
+     }
+    ],
+    "fel": [
+     "(32/3)+1",
+     "(32/3)-1",
+     "(32/3)+1/2",
+     "2*(32/3)",
+     "(32/3)/3 + 1",
+     "-(32/3)",
+     "10.667"
+    ]
+   }
+  },
+  {
+   "id": "3.1-B09",
+   "avsnitt": "3.1",
+   "monster": "M-B3",
+   "niva": "C",
+   "enhet": "ingen",
+   "uppgiftstyp": "berakna",
+   "fraga": "Bestäm talet $a > 0$ så att $\\displaystyle\\int_0^a 2x\\,dx = 9$.",
+   "svar": {
+    "typ": "tal",
+    "namn": [
+     "a"
+    ]
+   },
+   "kontroll": {
+    "typ": "insättning",
+    "villkor": [
+     "a == 3"
+    ]
+   },
+   "formkrav": null,
+   "klasser": [],
+   "standardniva": "Gatlykta",
+   "allman_losning": "$\\big[x^2\\big]_0^a = a^2 = 9$ och $a > 0$ ger $a = 3$.",
+   "formelblad": "Integraler: primitiva funktioner",
+   "test": {
+    "ratt": [
+     {
+      "svar": "3",
+      "klass": null
+     },
+     {
+      "svar": "sqrt(9)",
+      "klass": null
+     },
+     {
+      "svar": "(3)",
+      "klass": null
+     },
+     {
+      "svar": "3 + 0",
+      "klass": null
+     },
+     {
+      "svar": "2*(3)/2",
+      "klass": null
+     }
+    ],
+    "fel": [
+     "(3)+1",
+     "(3)-1",
+     "(3)+1/2",
+     "2*(3)",
+     "(3)/3 + 1",
+     "-(3)"
+    ]
+   }
+  },
+  {
+   "id": "3.1-B10",
+   "avsnitt": "3.1",
+   "monster": "M-B3",
+   "niva": "A",
+   "enhet": "ingen",
+   "uppgiftstyp": "berakna",
+   "fraga": "Beräkna arean mellan kurvorna $y = \\cos x$ och $y = \\sin x$ för $0 \\le x \\le \\dfrac{\\pi}{4}$.",
+   "svar": {
+    "typ": "tal",
+    "namn": [
+     "A"
+    ]
+   },
+   "kontroll": {
+    "typ": "insättning",
+    "villkor": [
+     "A == sqrt(2)-1"
+    ],
+    "forbjudet": [
+     "sin|cos|tan|pi"
+    ]
+   },
+   "formkrav": null,
+   "klasser": [],
+   "standardniva": "Gatlykta",
+   "allman_losning": "$\\int_0^{\\pi/4} (\\cos x - \\sin x)\\,dx = \\big[\\sin x + \\cos x\\big]_0^{\\pi/4} = \\sqrt2 - 1$.",
+   "formelblad": "Integraler: primitiva funktioner",
+   "test": {
+    "ratt": [
+     {
+      "svar": "sqrt(2)-1",
+      "klass": null
+     },
+     {
+      "svar": "-1+sqrt(2)",
+      "klass": null
+     },
+     {
+      "svar": "2/sqrt(2)-1",
+      "klass": null
+     },
+     {
+      "svar": "(sqrt(2)-1)",
+      "klass": null
+     },
+     {
+      "svar": "sqrt(2)-1 + 0",
+      "klass": null
+     },
+     {
+      "svar": "2*(sqrt(2)-1)/2",
+      "klass": null
+     }
+    ],
+    "fel": [
+     "(sqrt(2)-1)+1",
+     "(sqrt(2)-1)-1",
+     "(sqrt(2)-1)+1/2",
+     "2*(sqrt(2)-1)",
+     "(sqrt(2)-1)/3 + 1",
+     "-(sqrt(2)-1)",
+     "0.414"
+    ]
+   }
+  },
+  {
+   "id": "3.1-B11",
+   "avsnitt": "3.1",
+   "monster": "M-B3",
+   "niva": "A",
+   "enhet": "ingen",
+   "uppgiftstyp": "berakna",
+   "fraga": "Beräkna $\\displaystyle\\int_0^1 xe^{x^2}\\,dx$ exakt.",
+   "svar": {
+    "typ": "tal",
+    "namn": [
+     "s"
+    ],
+    "etikett": "\\int ="
+   },
+   "kontroll": {
+    "typ": "insättning",
+    "villkor": [
+     "s == (e-1)/2"
+    ]
+   },
+   "formkrav": null,
+   "klasser": [],
+   "standardniva": "Gatlykta",
+   "allman_losning": "$\\tfrac12 e^{x^2}$ är en primitiv funktion (kontrollera med kedjeregeln): $\\tfrac12(e - 1)$.",
+   "formelblad": "Integraler: primitiva funktioner",
+   "test": {
+    "ratt": [
+     {
+      "svar": "(e-1)/2",
+      "klass": null
+     },
+     {
+      "svar": "e/2-1/2",
+      "klass": null
+     },
+     {
+      "svar": "0.5*(e-1)",
+      "klass": null
+     },
+     {
+      "svar": "((e-1)/2)",
+      "klass": null
+     },
+     {
+      "svar": "(e-1)/2 + 0",
+      "klass": null
+     },
+     {
+      "svar": "2*((e-1)/2)/2",
+      "klass": null
+     }
+    ],
+    "fel": [
+     "((e-1)/2)+1",
+     "((e-1)/2)-1",
+     "((e-1)/2)+1/2",
+     "2*((e-1)/2)",
+     "((e-1)/2)/3 + 1",
+     "-((e-1)/2)",
+     "0.859"
+    ]
+   }
+  },
+  {
+   "id": "3.2-B01",
+   "avsnitt": "3.2",
+   "monster": "M-B3",
+   "niva": "E",
+   "enhet": "ingen",
+   "uppgiftstyp": "berakna",
+   "fraga": "En partikel rör sig med hastigheten $v(t) = 3t^2$ m/s. Hur långt (i meter) rör den sig från $t = 0$ till $t = 2$?",
+   "svar": {
+    "typ": "tal",
+    "namn": [
+     "s"
+    ]
+   },
+   "kontroll": {
+    "typ": "insättning",
+    "villkor": [
+     "s == 8"
+    ]
+   },
+   "formkrav": null,
+   "klasser": [],
+   "standardniva": "Gatlykta",
+   "allman_losning": "$\\int_0^2 3t^2\\,dt = \\big[t^3\\big]_0^2 = 8$.",
+   "formelblad": "Integraler",
+   "test": {
+    "ratt": [
+     {
+      "svar": "8",
+      "klass": null
+     },
+     {
+      "svar": "2^3",
+      "klass": null
+     },
+     {
+      "svar": "(8)",
+      "klass": null
+     },
+     {
+      "svar": "8 + 0",
+      "klass": null
+     },
+     {
+      "svar": "2*(8)/2",
+      "klass": null
+     }
+    ],
+    "fel": [
+     "(8)+1",
+     "(8)-1",
+     "(8)+1/2",
+     "2*(8)",
+     "(8)/3 + 1",
+     "-(8)"
+    ]
+   }
+  },
+  {
+   "id": "3.2-B02",
+   "avsnitt": "3.2",
+   "monster": "M-B3",
+   "niva": "C",
+   "enhet": "ingen",
+   "uppgiftstyp": "berakna",
+   "fraga": "Området under $y = \\sqrt{x}$, $0 \\le x \\le 4$, roterar kring $x$-axeln. Beräkna rotationskroppens volym exakt.",
+   "svar": {
+    "typ": "tal",
+    "namn": [
+     "V"
+    ]
+   },
+   "kontroll": {
+    "typ": "insättning",
+    "villkor": [
+     "V == 8*pi"
+    ]
+   },
+   "formkrav": null,
+   "klasser": [],
+   "standardniva": "Gatlykta",
+   "allman_losning": "$V = \\pi\\int_0^4 x\\,dx = \\pi\\big[\\tfrac{x^2}{2}\\big]_0^4 = 8\\pi$.",
+   "formelblad": "Integraler: rotationsvolym",
+   "test": {
+    "ratt": [
+     {
+      "svar": "8*pi",
+      "klass": null
+     },
+     {
+      "svar": "8pi",
+      "klass": null
+     },
+     {
+      "svar": "pi*16/2",
+      "klass": null
+     },
+     {
+      "svar": "(8*pi)",
+      "klass": null
+     },
+     {
+      "svar": "8*pi + 0",
+      "klass": null
+     },
+     {
+      "svar": "2*(8*pi)/2",
+      "klass": null
+     }
+    ],
+    "fel": [
+     "(8*pi)+1",
+     "(8*pi)-1",
+     "(8*pi)+1/2",
+     "2*(8*pi)",
+     "(8*pi)/3 + 1",
+     "-(8*pi)",
+     "25.133"
+    ]
+   }
+  },
+  {
+   "id": "3.2-B03",
+   "avsnitt": "3.2",
+   "monster": "M-B3",
+   "niva": "C",
+   "enhet": "ingen",
+   "uppgiftstyp": "berakna",
+   "fraga": "Funktionen $f(x) = kx$ för $0 \\le x \\le 2$ (och $0$ annars) är en täthetsfunktion. Bestäm $k$.",
+   "svar": {
+    "typ": "tal",
+    "namn": [
+     "k"
+    ]
+   },
+   "kontroll": {
+    "typ": "insättning",
+    "villkor": [
+     "k == 1/2"
+    ]
+   },
+   "formkrav": null,
+   "klasser": [],
+   "standardniva": "Gatlykta",
+   "allman_losning": "Hela arean ska vara $1$: $\\int_0^2 kx\\,dx = 2k = 1$, så $k = \\tfrac12$.",
+   "formelblad": "Står inte på formelbladet",
+   "test": {
+    "ratt": [
+     {
+      "svar": "1/2",
+      "klass": null
+     },
+     {
+      "svar": "0.5",
+      "klass": null
+     },
+     {
+      "svar": "2/4",
+      "klass": null
+     },
+     {
+      "svar": "(1/2)",
+      "klass": null
+     },
+     {
+      "svar": "1/2 + 0",
+      "klass": null
+     },
+     {
+      "svar": "2*(1/2)/2",
+      "klass": null
+     }
+    ],
+    "fel": [
+     "(1/2)+1",
+     "(1/2)-1",
+     "(1/2)+1/2",
+     "2*(1/2)",
+     "(1/2)/3 + 1",
+     "-(1/2)"
+    ]
+   }
+  },
+  {
+   "id": "3.2-B04",
+   "avsnitt": "3.2",
+   "monster": "M-B3",
+   "niva": "C",
+   "enhet": "ingen",
+   "uppgiftstyp": "berakna",
+   "fraga": "Slumpvariabeln $X$ har täthetsfunktionen $f(x) = \\dfrac{3x^2}{8}$ för $0 \\le x \\le 2$. Beräkna $P(X \\le 1)$.",
+   "svar": {
+    "typ": "tal",
+    "namn": [
+     "P"
+    ]
+   },
+   "kontroll": {
+    "typ": "insättning",
+    "villkor": [
+     "P == 1/8"
+    ]
+   },
+   "formkrav": null,
+   "klasser": [],
+   "standardniva": "Gatlykta",
+   "allman_losning": "$\\int_0^1 \\tfrac{3x^2}{8}\\,dx = \\big[\\tfrac{x^3}{8}\\big]_0^1 = \\tfrac18$.",
+   "formelblad": "Står inte på formelbladet",
+   "test": {
+    "ratt": [
+     {
+      "svar": "1/8",
+      "klass": null
+     },
+     {
+      "svar": "0.125",
+      "klass": null
+     },
+     {
+      "svar": "2/16",
+      "klass": null
+     },
+     {
+      "svar": "(1/8)",
+      "klass": null
+     },
+     {
+      "svar": "1/8 + 0",
+      "klass": null
+     },
+     {
+      "svar": "2*(1/8)/2",
+      "klass": null
+     }
+    ],
+    "fel": [
+     "(1/8)+1",
+     "(1/8)-1",
+     "(1/8)+1/2",
+     "2*(1/8)",
+     "(1/8)/3 + 1",
+     "-(1/8)"
+    ]
+   }
+  },
+  {
+   "id": "3.2-B05",
+   "avsnitt": "3.2",
+   "monster": "M-B3",
+   "niva": "A",
+   "enhet": "ingen",
+   "uppgiftstyp": "berakna",
+   "fraga": "Området under $y = e^x$, $0 \\le x \\le 1$, roterar kring $x$-axeln. Beräkna volymen exakt.",
+   "svar": {
+    "typ": "tal",
+    "namn": [
+     "V"
+    ]
+   },
+   "kontroll": {
+    "typ": "insättning",
+    "villkor": [
+     "V == pi*(e^2-1)/2"
+    ]
+   },
+   "formkrav": null,
+   "klasser": [],
+   "standardniva": "Gatlykta",
+   "allman_losning": "$V = \\pi\\int_0^1 e^{2x}\\,dx = \\pi\\big[\\tfrac12 e^{2x}\\big]_0^1 = \\tfrac{\\pi(e^2 - 1)}{2}$.",
+   "formelblad": "Integraler: rotationsvolym",
+   "test": {
+    "ratt": [
+     {
+      "svar": "pi*(e^2-1)/2",
+      "klass": null
+     },
+     {
+      "svar": "pi/2*(e^2-1)",
+      "klass": null
+     },
+     {
+      "svar": "pi*e^2/2-pi/2",
+      "klass": null
+     },
+     {
+      "svar": "(pi*(e^2-1)/2)",
+      "klass": null
+     },
+     {
+      "svar": "pi*(e^2-1)/2 + 0",
+      "klass": null
+     },
+     {
+      "svar": "2*(pi*(e^2-1)/2)/2",
+      "klass": null
+     }
+    ],
+    "fel": [
+     "(pi*(e^2-1)/2)+1",
+     "(pi*(e^2-1)/2)-1",
+     "(pi*(e^2-1)/2)+1/2",
+     "2*(pi*(e^2-1)/2)",
+     "(pi*(e^2-1)/2)/3 + 1",
+     "-(pi*(e^2-1)/2)",
+     "10.036"
+    ]
+   }
+  },
+  {
+   "id": "3.2-B06",
+   "avsnitt": "3.2",
+   "monster": "M-B3",
+   "niva": "A",
+   "enhet": "ingen",
+   "uppgiftstyp": "berakna",
+   "fraga": "Slumpvariabeln $X$ har täthetsfunktionen $f(x) = \\dfrac{x}{2}$ för $0 \\le x \\le 2$. Bestäm medianen exakt.",
+   "svar": {
+    "typ": "tal",
+    "namn": [
+     "m"
+    ]
+   },
+   "kontroll": {
+    "typ": "insättning",
+    "villkor": [
+     "m == sqrt(2)"
+    ]
+   },
+   "formkrav": null,
+   "klasser": [],
+   "standardniva": "Gatlykta",
+   "allman_losning": "$\\int_0^m \\tfrac{x}{2}\\,dx = \\tfrac{m^2}{4} = \\tfrac12$ ger $m = \\sqrt2$.",
+   "formelblad": "Står inte på formelbladet",
+   "test": {
+    "ratt": [
+     {
+      "svar": "sqrt(2)",
+      "klass": null
+     },
+     {
+      "svar": "2^(1/2)",
+      "klass": null
+     },
+     {
+      "svar": "2/sqrt(2)",
+      "klass": null
+     },
+     {
+      "svar": "(sqrt(2))",
+      "klass": null
+     },
+     {
+      "svar": "sqrt(2) + 0",
+      "klass": null
+     },
+     {
+      "svar": "2*(sqrt(2))/2",
+      "klass": null
+     }
+    ],
+    "fel": [
+     "(sqrt(2))+1",
+     "(sqrt(2))-1",
+     "(sqrt(2))+1/2",
+     "2*(sqrt(2))",
+     "(sqrt(2))/3 + 1",
+     "-(sqrt(2))",
+     "1.414"
+    ]
+   }
+  },
+  {
+   "id": "4.1-B01",
+   "avsnitt": "4.1",
+   "monster": "M-B4",
+   "niva": "E",
+   "enhet": "ingen",
+   "uppgiftstyp": "berakna",
+   "fraga": "Beräkna $(3 + 2i)(1 - i)$. Svara på formen $a + bi$.",
+   "svar": {
+    "typ": "komplext",
+    "namn": [
+     "z"
+    ]
+   },
+   "kontroll": {
+    "typ": "komplext villkor",
+    "villkor": [
+     "z == 5-i"
+    ],
+    "forbjudet": [
+     "\\)\\(|\\)\\*\\("
+    ]
+   },
+   "formkrav": null,
+   "klasser": [],
+   "standardniva": "Gatlykta",
+   "allman_losning": "$3 - 3i + 2i - 2i^2 = 3 - i + 2 = 5 - i$.",
+   "formelblad": "Komplexa tal",
+   "test": {
+    "ratt": [
+     {
+      "svar": "5-i",
+      "klass": null
+     },
+     {
+      "svar": "5-1i",
+      "klass": null
+     },
+     {
+      "svar": "-i+5",
+      "klass": null
+     },
+     {
+      "svar": "(5-i)",
+      "klass": null
+     },
+     {
+      "svar": "5-i + 0",
+      "klass": null
+     },
+     {
+      "svar": "2*(5-i)/2",
+      "klass": null
+     }
+    ],
+    "fel": [
+     "(5-i)+1",
+     "(5-i)-1",
+     "(5-i)+1/2",
+     "2*(5-i)",
+     "(5-i)/3 + 1",
+     "-(5-i)",
+     "conj(5-i)"
+    ]
+   }
+  },
+  {
+   "id": "4.1-B02",
+   "avsnitt": "4.1",
+   "monster": "M-B4",
+   "niva": "E",
+   "enhet": "ingen",
+   "uppgiftstyp": "berakna",
+   "fraga": "Beräkna $|6 - 8i|$.",
+   "svar": {
+    "typ": "tal",
+    "namn": [
+     "s"
+    ],
+    "etikett": "|6 - 8i| ="
+   },
+   "kontroll": {
+    "typ": "insättning",
+    "villkor": [
+     "s == 10"
+    ],
+    "forbjudet": [
+     "i"
+    ]
+   },
+   "formkrav": null,
+   "klasser": [],
+   "standardniva": "Gatlykta",
+   "allman_losning": "$\\sqrt{6^2 + 8^2} = \\sqrt{100} = 10$.",
+   "formelblad": "Komplexa tal",
+   "test": {
+    "ratt": [
+     {
+      "svar": "10",
+      "klass": null
+     },
+     {
+      "svar": "sqrt(100)",
+      "klass": null
+     },
+     {
+      "svar": "(10)",
+      "klass": null
+     },
+     {
+      "svar": "10 + 0",
+      "klass": null
+     },
+     {
+      "svar": "2*(10)/2",
+      "klass": null
+     }
+    ],
+    "fel": [
+     "(10)+1",
+     "(10)-1",
+     "(10)+1/2",
+     "2*(10)",
+     "(10)/3 + 1",
+     "-(10)"
+    ]
+   }
+  },
+  {
+   "id": "4.1-B03",
+   "avsnitt": "4.1",
+   "monster": "M-B4",
+   "niva": "E",
+   "enhet": "ingen",
+   "uppgiftstyp": "berakna",
+   "fraga": "Beräkna $\\dfrac{4 + 2i}{1 + i}$. Svara på formen $a + bi$.",
+   "svar": {
+    "typ": "komplext",
+    "namn": [
+     "z"
+    ]
+   },
+   "kontroll": {
+    "typ": "komplext villkor",
+    "villkor": [
+     "z == 3-i"
+    ],
+    "forbjudet": [
+     "/\\(1\\+i\\)"
+    ]
+   },
+   "formkrav": null,
+   "klasser": [],
+   "standardniva": "Gatlykta",
+   "allman_losning": "Förläng med konjugatet: $\\dfrac{(4+2i)(1-i)}{2} = \\dfrac{6 - 2i}{2} = 3 - i$.",
+   "formelblad": "Komplexa tal",
+   "test": {
+    "ratt": [
+     {
+      "svar": "3-i",
+      "klass": null
+     },
+     {
+      "svar": "-i+3",
+      "klass": null
+     },
+     {
+      "svar": "(6-2i)/2",
+      "klass": null
+     },
+     {
+      "svar": "(3-i)",
+      "klass": null
+     },
+     {
+      "svar": "3-i + 0",
+      "klass": null
+     },
+     {
+      "svar": "2*(3-i)/2",
+      "klass": null
+     }
+    ],
+    "fel": [
+     "(3-i)+1",
+     "(3-i)-1",
+     "(3-i)+1/2",
+     "2*(3-i)",
+     "(3-i)/3 + 1",
+     "-(3-i)",
+     "conj(3-i)"
+    ]
+   }
+  },
+  {
+   "id": "4.1-B04",
+   "avsnitt": "4.1",
+   "monster": "M-B4",
+   "niva": "C",
+   "enhet": "ingen",
+   "uppgiftstyp": "berakna",
+   "fraga": "Lös ekvationen $z + 2\\bar{z} = 6 - 2i$.",
+   "svar": {
+    "typ": "komplext",
+    "namn": [
+     "z"
+    ]
+   },
+   "kontroll": {
+    "typ": "komplext villkor",
+    "villkor": [
+     "z == 2+2i"
+    ]
+   },
+   "formkrav": null,
+   "klasser": [],
+   "standardniva": "Gatlykta",
+   "allman_losning": "Med $z = a + bi$: $3a - bi = 6 - 2i$, så $a = 2$ och $b = 2$.",
+   "formelblad": "Komplexa tal",
+   "test": {
+    "ratt": [
+     {
+      "svar": "2+2i",
+      "klass": null
+     },
+     {
+      "svar": "2(1+i)",
+      "klass": null
+     },
+     {
+      "svar": "2i+2",
+      "klass": null
+     },
+     {
+      "svar": "(2+2i)",
+      "klass": null
+     },
+     {
+      "svar": "2+2i + 0",
+      "klass": null
+     },
+     {
+      "svar": "2*(2+2i)/2",
+      "klass": null
+     }
+    ],
+    "fel": [
+     "(2+2i)+1",
+     "(2+2i)-1",
+     "(2+2i)+1/2",
+     "2*(2+2i)",
+     "(2+2i)/3 + 1",
+     "-(2+2i)",
+     "conj(2+2i)"
+    ]
+   }
+  },
+  {
+   "id": "4.1-B05",
+   "avsnitt": "4.1",
+   "monster": "M-B4",
+   "niva": "C",
+   "enhet": "ingen",
+   "uppgiftstyp": "berakna",
+   "fraga": "Beräkna $i^{23}$.",
+   "svar": {
+    "typ": "komplext",
+    "namn": [
+     "z"
+    ]
+   },
+   "kontroll": {
+    "typ": "komplext villkor",
+    "villkor": [
+     "z == -i"
+    ],
+    "forbjudet": [
+     "\\^"
+    ]
+   },
+   "formkrav": null,
+   "klasser": [],
+   "standardniva": "Gatlykta",
+   "allman_losning": "$i^{23} = (i^4)^5\\cdot i^3 = -i$.",
+   "formelblad": "Komplexa tal",
+   "test": {
+    "ratt": [
+     {
+      "svar": "-i",
+      "klass": null
+     },
+     {
+      "svar": "-1i",
+      "klass": null
+     },
+     {
+      "svar": "0-i",
+      "klass": null
+     },
+     {
+      "svar": "(-i)",
+      "klass": null
+     },
+     {
+      "svar": "-i + 0",
+      "klass": null
+     },
+     {
+      "svar": "2*(-i)/2",
+      "klass": null
+     }
+    ],
+    "fel": [
+     "(-i)+1",
+     "(-i)-1",
+     "(-i)+1/2",
+     "2*(-i)",
+     "(-i)/3 + 1",
+     "-(-i)",
+     "conj(-i)"
+    ]
+   }
+  },
+  {
+   "id": "4.1-B06",
+   "avsnitt": "4.1",
+   "monster": "M-B4",
+   "niva": "C",
+   "enhet": "ingen",
+   "uppgiftstyp": "berakna",
+   "fraga": "Beräkna avståndet mellan $1 + 2i$ och $4 - 2i$ i det komplexa talplanet.",
+   "svar": {
+    "typ": "tal",
+    "namn": [
+     "d"
+    ]
+   },
+   "kontroll": {
+    "typ": "insättning",
+    "villkor": [
+     "d == 5"
+    ]
+   },
+   "formkrav": null,
+   "klasser": [],
+   "standardniva": "Gatlykta",
+   "allman_losning": "$|(4 - 2i) - (1 + 2i)| = |3 - 4i| = 5$.",
+   "formelblad": "Komplexa tal",
+   "test": {
+    "ratt": [
+     {
+      "svar": "5",
+      "klass": null
+     },
+     {
+      "svar": "sqrt(25)",
+      "klass": null
+     },
+     {
+      "svar": "sqrt(9+16)",
+      "klass": null
+     },
+     {
+      "svar": "(5)",
+      "klass": null
+     },
+     {
+      "svar": "5 + 0",
+      "klass": null
+     },
+     {
+      "svar": "2*(5)/2",
+      "klass": null
+     }
+    ],
+    "fel": [
+     "(5)+1",
+     "(5)-1",
+     "(5)+1/2",
+     "2*(5)",
+     "(5)/3 + 1",
+     "-(5)"
+    ]
+   }
+  },
+  {
+   "id": "4.2-B01",
+   "avsnitt": "4.2",
+   "monster": "M-B4",
+   "niva": "E",
+   "enhet": "ingen",
+   "uppgiftstyp": "berakna",
+   "fraga": "Bestäm $\\arg(1 + i)$ i radianer, i intervallet $0 \\le \\arg z < 2\\pi$.",
+   "svar": {
+    "typ": "tal",
+    "namn": [
+     "v"
+    ],
+    "etikett": "\\arg(1+i) ="
+   },
+   "kontroll": {
+    "typ": "insättning",
+    "villkor": [
+     "v == pi/4"
+    ],
+    "forbjudet": [
+     "arg|atan"
+    ]
+   },
+   "formkrav": null,
+   "klasser": [],
+   "standardniva": "Gatlykta",
+   "allman_losning": "Punkten $(1, 1)$ ligger på linjen $y = x$ i första kvadranten: $\\tfrac{\\pi}{4}$.",
+   "formelblad": "Komplexa tal",
+   "test": {
+    "ratt": [
+     {
+      "svar": "pi/4",
+      "klass": null
+     },
+     {
+      "svar": "0.25pi",
+      "klass": null
+     },
+     {
+      "svar": "45*pi/180",
+      "klass": null
+     },
+     {
+      "svar": "(pi/4)",
+      "klass": null
+     },
+     {
+      "svar": "pi/4 + 0",
+      "klass": null
+     },
+     {
+      "svar": "2*(pi/4)/2",
+      "klass": null
+     }
+    ],
+    "fel": [
+     "(pi/4)+1",
+     "(pi/4)-1",
+     "(pi/4)+1/2",
+     "2*(pi/4)",
+     "(pi/4)/3 + 1",
+     "-(pi/4)",
+     "0.785"
+    ]
+   }
+  },
+  {
+   "id": "4.2-B02",
+   "avsnitt": "4.2",
+   "monster": "M-B4",
+   "niva": "E",
+   "enhet": "ingen",
+   "uppgiftstyp": "berakna",
+   "fraga": "Skriv $z = 2\\left(\\cos\\dfrac{\\pi}{3} + i\\sin\\dfrac{\\pi}{3}\\right)$ på formen $a + bi$.",
+   "svar": {
+    "typ": "komplext",
+    "namn": [
+     "z"
+    ]
+   },
+   "kontroll": {
+    "typ": "komplext villkor",
+    "villkor": [
+     "z == 1+sqrt(3)*i"
+    ],
+    "forbjudet": [
+     "cos|sin|e\\^|exp"
+    ]
+   },
+   "formkrav": null,
+   "klasser": [],
+   "standardniva": "Gatlykta",
+   "allman_losning": "$2\\cdot\\tfrac12 + 2\\cdot\\tfrac{\\sqrt3}{2}i = 1 + \\sqrt3\\,i$.",
+   "formelblad": "Komplexa tal",
+   "test": {
+    "ratt": [
+     {
+      "svar": "1+sqrt(3)*i",
+      "klass": null
+     },
+     {
+      "svar": "1+sqrt(3)i",
+      "klass": null
+     },
+     {
+      "svar": "sqrt(3)i+1",
+      "klass": null
+     },
+     {
+      "svar": "(1+sqrt(3)*i)",
+      "klass": null
+     },
+     {
+      "svar": "1+sqrt(3)*i + 0",
+      "klass": null
+     },
+     {
+      "svar": "2*(1+sqrt(3)*i)/2",
+      "klass": null
+     }
+    ],
+    "fel": [
+     "(1+sqrt(3)*i)+1",
+     "(1+sqrt(3)*i)-1",
+     "(1+sqrt(3)*i)+1/2",
+     "2*(1+sqrt(3)*i)",
+     "(1+sqrt(3)*i)/3 + 1",
+     "-(1+sqrt(3)*i)",
+     "conj(1+sqrt(3)*i)",
+     "1+1.732i"
+    ]
+   }
+  },
+  {
+   "id": "4.2-B03",
+   "avsnitt": "4.2",
+   "monster": "M-B4",
+   "niva": "C",
+   "enhet": "grader",
+   "uppgiftstyp": "berakna",
+   "fraga": "$z = 3(\\cos 40^\\circ + i\\sin 40^\\circ)$ och $w = 2(\\cos 20^\\circ + i\\sin 20^\\circ)$. Beräkna $zw$ på formen $a + bi$.",
+   "svar": {
+    "typ": "komplext",
+    "namn": [
+     "z"
+    ],
+    "etikett": "zw ="
+   },
+   "kontroll": {
+    "typ": "komplext villkor",
+    "villkor": [
+     "z == 3+3*sqrt(3)*i"
+    ],
+    "forbjudet": [
+     "cos|sin|e\\^|exp"
+    ]
+   },
+   "formkrav": null,
+   "klasser": [],
+   "standardniva": "Gatlykta",
+   "allman_losning": "$zw = 6(\\cos 60^\\circ + i\\sin 60^\\circ) = 3 + 3\\sqrt3\\,i$.",
+   "formelblad": "Komplexa tal",
+   "test": {
+    "ratt": [
+     {
+      "svar": "3+3*sqrt(3)*i",
+      "klass": null
+     },
+     {
+      "svar": "3+3sqrt(3)i",
+      "klass": null
+     },
+     {
+      "svar": "3(1+sqrt(3)i)",
+      "klass": null
+     },
+     {
+      "svar": "(3+3*sqrt(3)*i)",
+      "klass": null
+     },
+     {
+      "svar": "3+3*sqrt(3)*i + 0",
+      "klass": null
+     },
+     {
+      "svar": "2*(3+3*sqrt(3)*i)/2",
+      "klass": null
+     }
+    ],
+    "fel": [
+     "(3+3*sqrt(3)*i)+1",
+     "(3+3*sqrt(3)*i)-1",
+     "(3+3*sqrt(3)*i)+1/2",
+     "2*(3+3*sqrt(3)*i)",
+     "(3+3*sqrt(3)*i)/3 + 1",
+     "-(3+3*sqrt(3)*i)",
+     "conj(3+3*sqrt(3)*i)",
+     "3+5.196i"
+    ]
+   }
+  },
+  {
+   "id": "4.2-B04",
+   "avsnitt": "4.2",
+   "monster": "M-B4",
+   "niva": "C",
+   "enhet": "ingen",
+   "uppgiftstyp": "berakna",
+   "fraga": "$|z| = 4$ och $\\arg z = \\dfrac{5\\pi}{6}$. Skriv $z$ på formen $a + bi$.",
+   "svar": {
+    "typ": "komplext",
+    "namn": [
+     "z"
+    ]
+   },
+   "kontroll": {
+    "typ": "komplext villkor",
+    "villkor": [
+     "z == -2*sqrt(3)+2*i"
+    ],
+    "forbjudet": [
+     "cos|sin|e\\^|exp"
+    ]
+   },
+   "formkrav": null,
+   "klasser": [],
+   "standardniva": "Gatlykta",
+   "allman_losning": "$4\\left(-\\tfrac{\\sqrt3}{2} + \\tfrac12 i\\right) = -2\\sqrt3 + 2i$.",
+   "formelblad": "Komplexa tal",
+   "test": {
+    "ratt": [
+     {
+      "svar": "-2*sqrt(3)+2*i",
+      "klass": null
+     },
+     {
+      "svar": "-2sqrt(3)+2i",
+      "klass": null
+     },
+     {
+      "svar": "2i-sqrt(12)",
+      "klass": null
+     },
+     {
+      "svar": "(-2*sqrt(3)+2*i)",
+      "klass": null
+     },
+     {
+      "svar": "-2*sqrt(3)+2*i + 0",
+      "klass": null
+     },
+     {
+      "svar": "2*(-2*sqrt(3)+2*i)/2",
+      "klass": null
+     }
+    ],
+    "fel": [
+     "(-2*sqrt(3)+2*i)+1",
+     "(-2*sqrt(3)+2*i)-1",
+     "(-2*sqrt(3)+2*i)+1/2",
+     "2*(-2*sqrt(3)+2*i)",
+     "(-2*sqrt(3)+2*i)/3 + 1",
+     "-(-2*sqrt(3)+2*i)",
+     "conj(-2*sqrt(3)+2*i)",
+     "-3.464+2i"
+    ]
+   }
+  },
+  {
+   "id": "4.3-B01",
+   "avsnitt": "4.3",
+   "monster": "M-B4",
+   "niva": "E",
+   "enhet": "ingen",
+   "uppgiftstyp": "berakna",
+   "fraga": "Beräkna $(1 + i)^4$.",
+   "svar": {
+    "typ": "komplext",
+    "namn": [
+     "z"
+    ]
+   },
+   "kontroll": {
+    "typ": "komplext villkor",
+    "villkor": [
+     "z == -4"
+    ],
+    "forbjudet": [
+     "\\(1\\+i\\)\\^"
+    ]
+   },
+   "formkrav": null,
+   "klasser": [],
+   "standardniva": "Gatlykta",
+   "allman_losning": "$(1 + i)^2 = 2i$, så $(1 + i)^4 = (2i)^2 = -4$.",
+   "formelblad": "Komplexa tal",
+   "test": {
+    "ratt": [
+     {
+      "svar": "-4",
+      "klass": null
+     },
+     {
+      "svar": "-4+0i",
+      "klass": null
+     },
+     {
+      "svar": "(2i)^2",
+      "klass": null
+     },
+     {
+      "svar": "(-4)",
+      "klass": null
+     },
+     {
+      "svar": "-4 + 0",
+      "klass": null
+     },
+     {
+      "svar": "2*(-4)/2",
+      "klass": null
+     }
+    ],
+    "fel": [
+     "(-4)+1",
+     "(-4)-1",
+     "(-4)+1/2",
+     "2*(-4)",
+     "(-4)/3 + 1",
+     "-(-4)"
+    ]
+   }
+  },
+  {
+   "id": "4.3-B02",
+   "avsnitt": "4.3",
+   "monster": "M-B4",
+   "niva": "C",
+   "enhet": "ingen",
+   "uppgiftstyp": "berakna",
+   "fraga": "Beräkna $(\\sqrt{3} + i)^6$.",
+   "svar": {
+    "typ": "komplext",
+    "namn": [
+     "z"
+    ]
+   },
+   "kontroll": {
+    "typ": "komplext villkor",
+    "villkor": [
+     "z == -64"
+    ],
+    "forbjudet": [
+     "\\)\\^6"
+    ]
+   },
+   "formkrav": null,
+   "klasser": [],
+   "standardniva": "Gatlykta",
+   "allman_losning": "$\\sqrt3 + i = 2e^{i\\pi/6}$, så $(\\sqrt3 + i)^6 = 64e^{i\\pi} = -64$.",
+   "formelblad": "Komplexa tal",
+   "test": {
+    "ratt": [
+     {
+      "svar": "-64",
+      "klass": null
+     },
+     {
+      "svar": "-2^6",
+      "klass": null
+     },
+     {
+      "svar": "64*(-1)",
+      "klass": null
+     },
+     {
+      "svar": "(-64)",
+      "klass": null
+     },
+     {
+      "svar": "-64 + 0",
+      "klass": null
+     },
+     {
+      "svar": "2*(-64)/2",
+      "klass": null
+     }
+    ],
+    "fel": [
+     "(-64)+1",
+     "(-64)-1",
+     "(-64)+1/2",
+     "2*(-64)",
+     "(-64)/3 + 1",
+     "-(-64)"
+    ]
+   }
+  },
+  {
+   "id": "4.3-B03",
+   "avsnitt": "4.3",
+   "monster": "M-B4",
+   "niva": "C",
+   "enhet": "ingen",
+   "uppgiftstyp": "berakna",
+   "fraga": "Skriv $2e^{i\\pi/6}$ på formen $a + bi$.",
+   "svar": {
+    "typ": "komplext",
+    "namn": [
+     "z"
+    ]
+   },
+   "kontroll": {
+    "typ": "komplext villkor",
+    "villkor": [
+     "z == sqrt(3)+i"
+    ],
+    "forbjudet": [
+     "cos|sin|e\\^|exp"
+    ]
+   },
+   "formkrav": null,
+   "klasser": [],
+   "standardniva": "Gatlykta",
+   "allman_losning": "$2\\left(\\cos\\tfrac{\\pi}{6} + i\\sin\\tfrac{\\pi}{6}\\right) = \\sqrt3 + i$.",
+   "formelblad": "Komplexa tal",
+   "test": {
+    "ratt": [
+     {
+      "svar": "sqrt(3)+i",
+      "klass": null
+     },
+     {
+      "svar": "i+sqrt(3)",
+      "klass": null
+     },
+     {
+      "svar": "2*(sqrt(3)/2+i/2)",
+      "klass": null
+     },
+     {
+      "svar": "(sqrt(3)+i)",
+      "klass": null
+     },
+     {
+      "svar": "sqrt(3)+i + 0",
+      "klass": null
+     },
+     {
+      "svar": "2*(sqrt(3)+i)/2",
+      "klass": null
+     }
+    ],
+    "fel": [
+     "(sqrt(3)+i)+1",
+     "(sqrt(3)+i)-1",
+     "(sqrt(3)+i)+1/2",
+     "2*(sqrt(3)+i)",
+     "(sqrt(3)+i)/3 + 1",
+     "-(sqrt(3)+i)",
+     "conj(sqrt(3)+i)",
+     "1.732+1i"
+    ]
+   }
+  },
+  {
+   "id": "4.3-B04",
+   "avsnitt": "4.3",
+   "monster": "M-B4",
+   "niva": "A",
+   "enhet": "ingen",
+   "uppgiftstyp": "berakna",
+   "fraga": "Ekvationen $z^3 = -8i$ har exakt en lösning med positiv realdel. Bestäm den på formen $a + bi$.",
+   "svar": {
+    "typ": "komplext",
+    "namn": [
+     "z"
+    ]
+   },
+   "kontroll": {
+    "typ": "komplext villkor",
+    "villkor": [
+     "z == sqrt(3)-i"
+    ],
+    "forbjudet": [
+     "cos|sin|e\\^|exp"
+    ]
+   },
+   "formkrav": null,
+   "klasser": [],
+   "standardniva": "Gatlykta",
+   "allman_losning": "$-8i = 8e^{-i\\pi/2}$ ger $z = 2e^{i(-\\pi/6 + k\\cdot 2\\pi/3)}$: $\\sqrt3 - i$, $2i$ och $-\\sqrt3 - i$. Bara $\\sqrt3 - i$ har positiv realdel.",
+   "formelblad": "Komplexa tal",
+   "test": {
+    "ratt": [
+     {
+      "svar": "sqrt(3)-i",
+      "klass": null
+     },
+     {
+      "svar": "-i+sqrt(3)",
+      "klass": null
+     },
+     {
+      "svar": "2*(sqrt(3)/2-i/2)",
+      "klass": null
+     },
+     {
+      "svar": "(sqrt(3)-i)",
+      "klass": null
+     },
+     {
+      "svar": "sqrt(3)-i + 0",
+      "klass": null
+     },
+     {
+      "svar": "2*(sqrt(3)-i)/2",
+      "klass": null
+     }
+    ],
+    "fel": [
+     "(sqrt(3)-i)+1",
+     "(sqrt(3)-i)-1",
+     "(sqrt(3)-i)+1/2",
+     "2*(sqrt(3)-i)",
+     "(sqrt(3)-i)/3 + 1",
+     "-(sqrt(3)-i)",
+     "conj(sqrt(3)-i)",
+     "1.732+-1i"
+    ]
+   }
+  },
+  {
+   "id": "4.4-B01",
+   "avsnitt": "4.4",
+   "monster": "M-B4",
+   "niva": "E",
+   "enhet": "ingen",
+   "uppgiftstyp": "berakna",
+   "fraga": "Lös $z^2 + 2z + 5 = 0$. Ange lösningen med positiv imaginärdel.",
+   "svar": {
+    "typ": "komplext",
+    "namn": [
+     "z"
+    ]
+   },
+   "kontroll": {
+    "typ": "komplext villkor",
+    "villkor": [
+     "z == -1+2*i"
+    ]
+   },
+   "formkrav": null,
+   "klasser": [],
+   "standardniva": "Gatlykta",
+   "allman_losning": "$z = -1 \\pm\\sqrt{1 - 5} = -1 \\pm 2i$.",
+   "formelblad": "Algebra: andragradsekvationer",
+   "test": {
+    "ratt": [
+     {
+      "svar": "-1+2*i",
+      "klass": null
+     },
+     {
+      "svar": "-1+2i",
+      "klass": null
+     },
+     {
+      "svar": "2i-1",
+      "klass": null
+     },
+     {
+      "svar": "(-1+2*i)",
+      "klass": null
+     },
+     {
+      "svar": "-1+2*i + 0",
+      "klass": null
+     },
+     {
+      "svar": "2*(-1+2*i)/2",
+      "klass": null
+     }
+    ],
+    "fel": [
+     "(-1+2*i)+1",
+     "(-1+2*i)-1",
+     "(-1+2*i)+1/2",
+     "2*(-1+2*i)",
+     "(-1+2*i)/3 + 1",
+     "-(-1+2*i)",
+     "conj(-1+2*i)"
+    ]
+   }
+  },
+  {
+   "id": "4.4-B02",
+   "avsnitt": "4.4",
+   "monster": "M-B4",
+   "niva": "C",
+   "enhet": "ingen",
+   "uppgiftstyp": "berakna",
+   "fraga": "Lös $z^2 - 4z + 13 = 0$. Ange lösningen med positiv imaginärdel.",
+   "svar": {
+    "typ": "komplext",
+    "namn": [
+     "z"
+    ]
+   },
+   "kontroll": {
+    "typ": "komplext villkor",
+    "villkor": [
+     "z == 2+3*i"
+    ]
+   },
+   "formkrav": null,
+   "klasser": [],
+   "standardniva": "Gatlykta",
+   "allman_losning": "$z = 2 \\pm\\sqrt{4 - 13} = 2 \\pm 3i$.",
+   "formelblad": "Algebra: andragradsekvationer",
+   "test": {
+    "ratt": [
+     {
+      "svar": "2+3*i",
+      "klass": null
+     },
+     {
+      "svar": "2+3i",
+      "klass": null
+     },
+     {
+      "svar": "3i+2",
+      "klass": null
+     },
+     {
+      "svar": "(2+3*i)",
+      "klass": null
+     },
+     {
+      "svar": "2+3*i + 0",
+      "klass": null
+     },
+     {
+      "svar": "2*(2+3*i)/2",
+      "klass": null
+     }
+    ],
+    "fel": [
+     "(2+3*i)+1",
+     "(2+3*i)-1",
+     "(2+3*i)+1/2",
+     "2*(2+3*i)",
+     "(2+3*i)/3 + 1",
+     "-(2+3*i)",
+     "conj(2+3*i)"
+    ]
+   }
+  },
+  {
+   "id": "4.4-B03",
+   "avsnitt": "4.4",
+   "monster": "M-B4",
+   "niva": "C",
+   "enhet": "ingen",
+   "uppgiftstyp": "berakna",
+   "fraga": "$p(z) = z^3 - z^2 + 4z - 4$ har roten $z = 1$. Bestäm roten med negativ imaginärdel.",
+   "svar": {
+    "typ": "komplext",
+    "namn": [
+     "z"
+    ]
+   },
+   "kontroll": {
+    "typ": "komplext villkor",
+    "villkor": [
+     "z == -2*i"
+    ]
+   },
+   "formkrav": null,
+   "klasser": [],
+   "standardniva": "Gatlykta",
+   "allman_losning": "$p(z) = (z - 1)(z^2 + 4)$, så de andra rötterna är $\\pm 2i$.",
+   "formelblad": "Står inte på formelbladet",
+   "test": {
+    "ratt": [
+     {
+      "svar": "-2*i",
+      "klass": null
+     },
+     {
+      "svar": "-2i",
+      "klass": null
+     },
+     {
+      "svar": "0-2i",
+      "klass": null
+     },
+     {
+      "svar": "(-2*i)",
+      "klass": null
+     },
+     {
+      "svar": "-2*i + 0",
+      "klass": null
+     },
+     {
+      "svar": "2*(-2*i)/2",
+      "klass": null
+     }
+    ],
+    "fel": [
+     "(-2*i)+1",
+     "(-2*i)-1",
+     "(-2*i)+1/2",
+     "2*(-2*i)",
+     "(-2*i)/3 + 1",
+     "-(-2*i)",
+     "conj(-2*i)"
+    ]
+   }
+  },
+  {
+   "id": "4.4-B04",
+   "avsnitt": "4.4",
+   "monster": "M-B4",
+   "niva": "A",
+   "enhet": "ingen",
+   "uppgiftstyp": "berakna",
+   "fraga": "Polynomet $p(z) = z^3 + az + 10$, där $a$ är reellt, har roten $z = 1 + 2i$. Bestäm polynomets reella rot.",
+   "svar": {
+    "typ": "tal",
+    "namn": [
+     "z"
+    ]
+   },
+   "kontroll": {
+    "typ": "insättning",
+    "villkor": [
+     "z == -2"
+    ],
+    "forbjudet": [
+     "i"
+    ]
+   },
+   "formkrav": null,
+   "klasser": [],
+   "standardniva": "Gatlykta",
+   "allman_losning": "Även $1 - 2i$ är en rot. Rötternas summa är $0$ (ingen $z^2$-term): $2 + r = 0$, så $r = -2$. (Kontroll: produkten $5\\cdot(-2) = -10$.)",
+   "formelblad": "Står inte på formelbladet",
+   "test": {
+    "ratt": [
+     {
+      "svar": "-2",
+      "klass": null
+     },
+     {
+      "svar": "-10/5",
+      "klass": null
+     },
+     {
+      "svar": "(-2)",
+      "klass": null
+     },
+     {
+      "svar": "-2 + 0",
+      "klass": null
+     },
+     {
+      "svar": "2*(-2)/2",
+      "klass": null
+     }
+    ],
+    "fel": [
+     "(-2)+1",
+     "(-2)-1",
+     "(-2)+1/2",
+     "2*(-2)",
+     "(-2)/3 + 1",
+     "-(-2)"
+    ]
+   }
+  }
+ ]
+}

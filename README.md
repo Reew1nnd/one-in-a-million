@@ -26,6 +26,7 @@ Efter att en frågebank ändrats: kör `node fragor/test.js fragor/<bank>.json`,
 - Fri flygning: välj kapitel eller avsnitt, 7 frågor, E 30 s, C 60 s, A 90 s.
 - Loggboken: de senaste 14 dagarnas resor.
 - Rättning via `kontroll.js`: "Inte godkänt" eller "Ange ett exakt värde", nya försök tills tiden tar slut. Nivå och poäng, ljusår = poäng × 10.
+- fragor/berakna.json (76 frågor med ett bestämt svar, alla kapitel) byggs av `node verktyg/berakna-gen.js` (redigera skriptet, testa med `node test.js berakna.json`). Dagens resa, fri flygning och Uppskjutning väljer dessa först (uppgiftstyp "berakna"); de äldre "ge ett exempel"-frågorna fyller bara luckor.
 - Poäng efter snabbhet (Tage 9 dec): andel av frågans tid när rätt svar skickas, ≤20 % En på miljonen, ≤35 % Pulsar, ≤50 % Nebulosa, ≤65 % Stjärnbild, ≤80 % Rymdskrot, annars Gatlykta (TIDSSTEG i spel.js). Bankernas klasser och nivåer påverkar inte längre poängen.
 - Slutskärm med resan, delbar rad med symboler, genomgång (tid per fråga, rätta svarsformer som godtas, stjärnkarta för vinklar och komplexa tal, allmän lösning, formelbladsrad).
 - Formelblad med sökning (knapp eller F2).

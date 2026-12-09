@@ -3,7 +3,7 @@
   'use strict';
 
   // ---------- Konstanter ----------
-  const BANKER = ['trigonometri', 'derivata', 'integraler', 'komplexa-tal'];
+  const BANKER = ['berakna', 'trigonometri', 'derivata', 'integraler', 'komplexa-tal'];
   const DAGENS_NIVAER = ['E', 'E', 'E', 'C', 'C', 'C', 'A'];
   // Svarstid (Tage 9 dec: mer tid, särskilt för derivata och integraler).
   const DAGENS_TIDER = [60, 60, 75, 90, 100, 110, 150];
@@ -22,7 +22,7 @@
   const MILSTOLPAR = [[300, 'Månen'], [1200, 'Mars'], [2500, 'Saturnus'], [4500, 'Oorts moln'], [7000, 'Proxima Centauri']];
   const MANADER = ['jan', 'feb', 'mar', 'apr', 'maj', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec'];
   const LAGRING = 'ljusar.v1';
-  const VERSION = '9 dec 11:40';   // syns längst ned på startsidan, så att man ser om sidan är uppdaterad
+  const VERSION = '9 dec 12:00';   // syns längst ned på startsidan, så att man ser om sidan är uppdaterad
 
   // ---------- Tillstånd ----------
   let fragor = [];            // alla giltiga frågor
@@ -71,7 +71,9 @@
     return s.replace(/\\sqrt/g, 'sqrt').replace(/\{/g, '(').replace(/\}/g, ')').replace(/\\/g, ' ');
   }
   function normalisera(s, variabel) {
-    s = franLatex(String(s).trim()).trim()
+    s = franLatex(String(s).trim()).trim();
+    if (!/,\s*[a-zA-Z]\s*=/.test(s)) s = s.replace(/^[a-zA-Z]'*\s*(\([^()=]*\))?\s*=(?!=)\s*/, '');
+    s = s
       .replace(/[−–]/g, '-').replace(/[·×⋅]/g, '*').replace(/÷/g, '/')
       .replace(/π/g, ' pi ').replace(/√/g, 'sqrt').replace(/²/g, '^2').replace(/³/g, '^3')
       .replace(/(\d),(\d)/g, '$1.$2')
@@ -177,16 +179,24 @@
     const r = slump(hash(seedStr));
     const pool = fragor.filter(q => !filter || filter(q));
     const valda = [], avsnitt = new Set();
+    // Tage 9 dec: frågor med ett bestämt svar (uppgiftstyp "berakna") går först; "ge ett exempel"-frågor fyller bara luckor.
+    const berakna = pool.filter(q => q.uppgiftstyp === 'berakna');
     for (const niva of DAGENS_NIVAER) {
       const ej = q => !valda.includes(q);
+      let kb = berakna.filter(q => ej(q) && q.niva === niva && !avsnitt.has(q.avsnitt));
+      if (!kb.length) kb = berakna.filter(q => ej(q) && q.niva === niva);
+      if (kb.length) { valda.push(viktat(kb)); avsnitt.add(valda[valda.length - 1].avsnitt); continue; }
       let kand = pool.filter(q => ej(q) && q.niva === niva && !avsnitt.has(q.avsnitt));
       if (!kand.length) kand = pool.filter(q => ej(q) && q.niva === niva);
       if (!kand.length) kand = pool.filter(ej);
       if (!kand.length) break;
+      valda.push(viktat(kand)); avsnitt.add(valda[valda.length - 1].avsnitt);
+    }
+    function viktat(kand) {
       const vikter = kand.map(q => VIKT[q.avsnitt] || 3);
       let t = r() * vikter.reduce((a, b) => a + b, 0), k = 0;
       while (t >= vikter[k] && k < kand.length - 1) { t -= vikter[k]; k++; }
-      valda.push(kand[k]); avsnitt.add(kand[k].avsnitt);
+      return kand[k];
     }
     // Sortera E -> C -> A så att svårigheten växer.
     const ordning = { E: 0, C: 1, A: 2 };
@@ -295,7 +305,7 @@
     setStrecka(tusen(totalLjusar()) + ' ljusår');
     Scen.visaMatare(false); Scen.satHojd(totalLjusar());
     const namn = namnLista(q);
-    const etikett = n => q.svar.typ === 'funktion' ? (q.svar.namn || 'f') + '(' + (q.svar.variabel || 'x') + ') =' : n + ' =';
+    const etikett = n => q.svar.etikett ? q.svar.etikett + (/=\s*$/.test(q.svar.etikett) ? '' : ' =') : q.svar.typ === 'funktion' ? (q.svar.namn || 'f') + '(' + (q.svar.variabel || 'x') + ') =' : n + ' =';
     const ttyp = q.svar.typ;
     const knappar = ['π', '√(', '^', '(', ')', '/', ...(ttyp === 'komplext' ? ['i', 'e^(', 'cos(', 'sin(', 'arg'] : []),
       ...(ttyp === 'funktion' ? [q.svar.variabel || 'x', 'e^(', 'sin(', 'cos(', 'ln('] : []),
@@ -652,7 +662,10 @@
     for (let k = 0; k < n; k++) {
       const niva = ordning[Math.min(k, ordning.length - 1)] || 'A';
       const ej = q => !valda.includes(q);
-      let kand = fragor.filter(q => ej(q) && q.niva === niva && !senaste.includes(q.avsnitt));
+      const bf = fragor.filter(q => q.uppgiftstyp === 'berakna');
+      let kand = bf.filter(q => ej(q) && q.niva === niva && !senaste.includes(q.avsnitt));
+      if (!kand.length) kand = bf.filter(q => ej(q) && q.niva === niva);
+      if (!kand.length) kand = fragor.filter(q => ej(q) && q.niva === niva && !senaste.includes(q.avsnitt));
       if (!kand.length) kand = fragor.filter(q => ej(q) && q.niva === niva);
       if (!kand.length) kand = fragor.filter(ej);
       if (!kand.length) break;
