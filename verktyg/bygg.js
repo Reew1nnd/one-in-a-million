@@ -31,6 +31,7 @@ html = html
   .replace('<script defer src="spel/vendor/math.js"></script>', () => skript(las('spel/vendor/math.js')))
   .replace('<script defer src="fragor/kontroll.js"></script>', () => skript(las('fragor/kontroll.js')))
   .replace('<script defer src="spel/formelblad.js"></script>', () => skript(las('spel/formelblad.js')))
+  .replace('<script defer src="spel/scen.js"></script>', () => skript(las('spel/scen.js')))
   .replace('<script defer src="spel/spel.js"></script>', () => skript('window.LJUSAR_BANKER = ' + JSON.stringify(banker) + ';') + skript(las('spel/spel.js')));
 if (/src="(spel|fragor)\//.test(html) || /href="spel\//.test(html)) throw new Error('Någon fil bakades inte in');
 fs.mkdirSync(path.join(ROT, 'dist'), { recursive: true });

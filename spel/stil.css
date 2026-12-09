@@ -4,20 +4,14 @@
   --gatlykta: #ffd27a; --rymdskrot: #9aa3b5; --stjarnbild: #7ab8ff; --nebulosa: #c58cff; --pulsar: #5cf0ff; --miljon: #ff8ae2;
 }
 * { box-sizing: border-box; }
-html, body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+html, body { margin: 0; background: transparent; color: var(--text); font: 17px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
 body { min-height: 100vh; padding-bottom: env(safe-area-inset-bottom); }
-#stjarnor { position: fixed; inset: 0; z-index: -1; background:
-  radial-gradient(1px 1px at 12% 18%, #fff8 50%, transparent 51%), radial-gradient(1px 1px at 72% 9%, #fff9 50%, transparent 51%),
-  radial-gradient(1.5px 1.5px at 33% 64%, #fff7 50%, transparent 51%), radial-gradient(1px 1px at 88% 47%, #fff8 50%, transparent 51%),
-  radial-gradient(1px 1px at 51% 33%, #fff6 50%, transparent 51%), radial-gradient(1.5px 1.5px at 8% 84%, #fff7 50%, transparent 51%),
-  radial-gradient(1px 1px at 63% 88%, #fff6 50%, transparent 51%), radial-gradient(1px 1px at 94% 76%, #fff8 50%, transparent 51%),
-  radial-gradient(ellipse at 80% 0%, #2a1f6655, transparent 60%), radial-gradient(ellipse at 0% 100%, #0f3a5a55, transparent 60%), var(--bg); }
-header#topp { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 14px; position: sticky; top: 0; background: #0b0f2ae6; backdrop-filter: blur(6px); z-index: 5; border-bottom: 1px solid var(--linje); }
-.lank { background: none; border: 0; color: var(--accent); font-weight: 700; font-size: 18px; cursor: pointer; padding: 4px; }
+header#topp { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 14px; position: sticky; top: 0; background: #070a1fcc; backdrop-filter: blur(6px); z-index: 5; border-bottom: 1px solid var(--linje); }
+.lank { background: none; border: 0; color: var(--accent); font: 700 19px/1.2 'KaTeX_Main', Georgia, serif; cursor: pointer; padding: 4px; }
 .strecka { color: var(--dim); font-variant-numeric: tabular-nums; font-size: 15px; }
 main { max-width: 680px; margin: 0 auto; padding: 16px 14px 40px; }
-h1 { font-size: 30px; margin: 8px 0 4px; letter-spacing: .5px; }
-h2 { font-size: 21px; margin: 18px 0 8px; }
+h1 { font: 700 clamp(38px, 10vw, 56px)/1.05 'KaTeX_Main', Georgia, serif; margin: 6px 0 10px; text-wrap: balance; }
+h2 { font: 700 23px/1.2 'KaTeX_Main', Georgia, serif; margin: 20px 0 8px; }
 .dimmad { color: var(--dim); }
 .liten { font-size: 14px; }
 button { font: inherit; color: var(--text); background: var(--kort); border: 1px solid var(--linje); border-radius: 12px; padding: 10px 14px; cursor: pointer; }
@@ -64,14 +58,8 @@ button.primar { background: var(--accent); color: #1a1530; border: 0; font-weigh
 .n-Nebulosa { color: var(--nebulosa); } .n-Pulsar { color: var(--pulsar); } .n-En-på-miljonen { color: var(--miljon); } .n-miss { color: var(--fel); }
 
 /* Slutskärm */
-.resa { position: relative; height: 64px; margin: 18px 4px 34px; }
-.resa .bana { position: absolute; left: 0; right: 0; top: 30px; height: 2px; background: linear-gradient(90deg, var(--accent), var(--linje)); }
-.resa .milsten { position: absolute; top: 38px; transform: translateX(-50%); font-size: 11px; color: var(--dim); white-space: nowrap; }
-.resa .milsten::before { content: ""; position: absolute; left: 50%; top: -12px; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: var(--dim); }
-.resa .milsten.sist { transform: translateX(-100%); text-align: right; }
-.resa .milsten.sist::before { left: auto; right: 0; }
-.resa .skepp { position: absolute; top: 14px; transform: translateX(-50%); font-size: 22px; }
-.totalt { font-size: 40px; font-weight: 800; color: var(--accent); }
+.totalt { font: 700 clamp(48px, 13vw, 64px)/1.05 'KaTeX_Main', Georgia, serif; color: var(--accent); margin: 4px 0; }
+.totalt span { font-size: 24px; color: var(--text); }
 table.resultat { width: 100%; border-collapse: collapse; }
 table.resultat td { padding: 8px 4px; border-bottom: 1px solid var(--linje); vertical-align: top; }
 table.resultat td:last-child { text-align: right; white-space: nowrap; }
@@ -96,3 +84,77 @@ table.resultat td:last-child { text-align: right; white-space: nowrap; }
 @media (max-width: 560px) { .fbrad { grid-template-columns: 1fr; gap: 2px; } .knappar { grid-template-columns: repeat(5, 1fr); } }
 .katex { font-size: 1.08em; }
 @media (max-width: 420px) { .lank { font-size: 16px; } .strecka { font-size: 13px; } }
+
+/* ---------- Scenen: himmel, rutat papper, mark ---------- */
+html { background: #0b0f2a; }
+#himmel { position: fixed; inset: 0; z-index: -1; background: linear-gradient(to bottom, var(--himmel-topp, #2b4a8c), var(--himmel-botten, #e88c60)); }
+#himmel .stjarnfalt { position: absolute; inset: 0; opacity: var(--stjarnor, .25); transition: opacity 1.2s; background:
+  radial-gradient(1px 1px at 12% 18%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 72% 9%, #fff 50%, transparent 51%),
+  radial-gradient(1.5px 1.5px at 33% 64%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 88% 47%, #fff 50%, transparent 51%),
+  radial-gradient(1px 1px at 51% 33%, #fff 50%, transparent 51%), radial-gradient(1.5px 1.5px at 8% 84%, #fff 50%, transparent 51%),
+  radial-gradient(1px 1px at 63% 88%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 94% 76%, #fff 50%, transparent 51%),
+  radial-gradient(1px 1px at 23% 41%, #fff 50%, transparent 51%), radial-gradient(1.5px 1.5px at 79% 28%, #fff 50%, transparent 51%),
+  radial-gradient(1px 1px at 42% 7%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 57% 58%, #fff 50%, transparent 51%); }
+#himmel .rutor { position: absolute; inset: 0; background-image:
+  linear-gradient(#ffffff0b 1px, transparent 1px), linear-gradient(90deg, #ffffff0b 1px, transparent 1px),
+  linear-gradient(#ffffff15 1px, transparent 1px), linear-gradient(90deg, #ffffff15 1px, transparent 1px);
+  background-size: 24px 24px, 24px 24px, 120px 120px, 120px 120px; }
+#himmel .mark { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 90px; opacity: var(--mark, 1); transition: opacity 1.2s; }
+
+/* ---------- Start ---------- */
+.overrad { color: var(--accent); font-size: 15px; font-weight: 600; }
+.hjalte { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: end; margin: 8px 0 14px; }
+.hjalte p { color: #dfe3ff; margin: 0; max-width: 32em; }
+.ramp { position: relative; width: 70px; display: flex; flex-direction: column; align-items: center; }
+.ramp .raket { animation: gunga 3s ease-in-out infinite; }
+.rampfot { width: 64px; height: 10px; background: linear-gradient(#c9cde0, #8088a8); clip-path: polygon(12% 0, 88% 0, 100% 100%, 0 100%); }
+@keyframes gunga { 50% { transform: translateY(-5px); } }
+button.lyft { display: block; width: 100%; text-align: left; padding: 16px 18px; font-size: 21px; border-radius: 16px; margin: 6px 0 8px; box-shadow: 0 8px 24px #ffcf5c33; }
+button.lyft span { display: block; font-size: 15px; font-weight: 500; opacity: .8; }
+.nivarad { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 10px 0; }
+.nivachip { display: flex; align-items: center; gap: 6px; background: #0b0f2a88; border: 1px solid var(--linje); border-radius: 10px; padding: 4px 8px; font-size: 13px; }
+.nivachip b { margin-left: auto; color: var(--text); }
+@media (max-width: 480px) { .nivarad { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.kort, .lage { background: #141a40e0; }
+
+/* ---------- Höjdmätaren ---------- */
+#matare { position: fixed; left: 6px; top: 104px; bottom: 26px; width: 46px; z-index: 4; pointer-events: none; }
+#matare[hidden] { display: none; }
+#matare .axel { position: absolute; left: 32px; top: 0; bottom: 0; width: 2px; background: #ffffff66; }
+#matare .pil { position: absolute; left: 27px; top: -8px; border: 6px solid transparent; border-bottom: 9px solid #ffffff99; border-top: 0; }
+#matare .ylabel { position: absolute; left: 0; top: -22px; font: italic 12px 'KaTeX_Main', Georgia, serif; color: var(--dim); }
+#matare .tick { position: absolute; left: 28px; width: 10px; height: 1.5px; background: #ffffff88; }
+#matare .tick span { position: absolute; right: 14px; top: -7px; font: 11px 'KaTeX_Main', Georgia, serif; color: var(--dim); }
+#matare .milsten-y { position: absolute; left: 29px; width: 8px; height: 8px; margin-bottom: -4px; border-radius: 50%; border: 1.5px solid var(--accent); background: var(--bg); }
+#matare .spar { position: absolute; left: 32px; bottom: 0; width: 2px; height: 0; background: linear-gradient(to top, #ffcf5c00, var(--accent)); }
+#matare .raketpos { position: absolute; left: 33px; bottom: 0; transform: translate(-50%, 30%); }
+.raket .eld { display: none; }
+.raket.brinner .eld, .stiger .raket .eld { display: block; animation: flamma .12s infinite alternate; transform-origin: 20px 50px; }
+@keyframes flamma { to { transform: scaleY(1.25); } }
+body.med-matare main { padding-left: 64px; }
+@media (min-width: 900px) { body.med-matare main { padding-left: 14px; } #matare { left: max(10px, calc(50% - 420px)); } }
+
+/* ---------- Fråga ---------- */
+.prickar { display: flex; gap: 7px; margin: 2px 0 10px; }
+.prick { width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid #ffffff55; }
+.prick.nu { border-color: var(--accent); box-shadow: 0 0 0 3px #ffcf5c33; }
+.prick.miss { background: #ff7a8a66; border-color: #ff7a8a; }
+.stor-ikon { display: inline-block; animation: in .45s cubic-bezier(.2, 1.4, .4, 1); filter: drop-shadow(0 0 18px #ffffff33); }
+.stor-ikon.miss { font-size: 90px; line-height: 110px; color: var(--fel); }
+.nivabesked .namn { font-family: 'KaTeX_Main', Georgia, serif; }
+.snurra { animation: snurra 1.6s linear infinite; transform-origin: 20px 20px; }
+@keyframes snurra { to { transform: rotate(360deg); } }
+.radikon { display: inline-block; vertical-align: middle; margin-right: 6px; }
+.radikon svg { display: block; }
+
+/* ---------- Resultat ---------- */
+.grafkort { background: #0b0f2acc; border: 1px solid var(--linje); border-radius: 16px; padding: 10px 6px 4px; margin: 14px 0; }
+.graf { display: block; width: 100%; height: auto; }
+.graf .g-rut { stroke: #ffffff14; }
+.graf .g-tal { fill: var(--dim); font: 10px 'KaTeX_Main', Georgia, serif; }
+.graf .g-mil { stroke: #ffcf5c66; stroke-dasharray: 3 3; }
+.graf .g-miltext { fill: var(--accent); font-size: 9.5px; }
+.graf .g-axel { stroke: #ffffffaa; stroke-width: 1.2; }
+.graf .g-linje { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linejoin: round; }
+.graf .g-miss { stroke: var(--fel); stroke-width: 2; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

@@ -13,10 +13,12 @@
 <script defer src="spel/vendor/math.js"></script>
 <script defer src="fragor/kontroll.js"></script>
 <script defer src="spel/formelblad.js"></script>
+<script defer src="spel/scen.js"></script>
 <script defer src="spel/spel.js"></script>
 </head>
 <body>
-<div id="stjarnor" aria-hidden="true"></div>
+<div id="himmel" aria-hidden="true"><div class="stjarnfalt"></div><div class="rutor"></div>
+  <svg class="mark" viewBox="0 0 400 90" preserveAspectRatio="none"><path d="M0 60 Q60 40 120 55 T240 50 T400 48 L400 90 L0 90 Z" fill="#141b3f"/><path d="M0 72 Q90 58 200 68 T400 64 L400 90 L0 90 Z" fill="#0c1230"/><line x1="0" y1="78" x2="400" y2="78" stroke="#ffffff22"/></svg></div>
 <header id="topp">
   <button id="hem" class="lank" aria-label="Till start">✦ One in a million</button>
   <span id="sträcka" class="strecka"></span>
