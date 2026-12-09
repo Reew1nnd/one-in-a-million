@@ -126,28 +126,39 @@
   // Himlen glider nedåt medan raketen står kvar i mitten; 1 ljusår = 0,6 px.
   const PX = 0.6;
   function nastaMilsten(h) { return MILSTOLPAR.find(([v]) => v > h); }
-  function band(h, stor) {
+  const NIVAORDNING = ['En på miljonen', 'Pulsar', 'Nebulosa', 'Stjärnbild', 'Rymdskrot', 'Gatlykta'];
+  const POANG = { 'Gatlykta': 10, 'Rymdskrot': 15, 'Stjärnbild': 30, 'Nebulosa': 60, 'Pulsar': 85, 'En på miljonen': 100 };
+  // Stegen till höger i bandet: vilken nivå ett rätt svar ger just nu. Sjunker medan klockan går.
+  function stege() {
+    return `<div class="band-stege" id="stege">${NIVAORDNING.map(n => `<div class="steg" data-n="${n}" style="--f:${FARG[n]}">${ikon(n, 18)}<span class="stegnamn">${n}</span><b>+${POANG[n] * 10}</b></div>`).join('')}</div>`;
+  }
+  function tandSteg(n) {
+    const st = document.getElementById('stege'); if (!st) return;
+    st.querySelectorAll('.steg').forEach(e => { const p = e.dataset.n === n; e.classList.toggle('lit', p); e.classList.toggle('borta', NIVAORDNING.indexOf(e.dataset.n) < NIVAORDNING.indexOf(n)); });
+  }
+  function band(h, stor, medStege) {
     const nm = nastaMilsten(h);
-    return `<div class="band${stor ? ' stor' : ''}" id="band" style="--y:${(h * PX).toFixed(0)}px">
-      <div class="band-stjarnor"></div><div class="band-stjarnor2"></div>
+    return `<div class="band${stor ? ' stor' : ''}${medStege ? ' med-stege' : ''}" id="band" style="--y:${(h * PX).toFixed(0)}px">
+      <div class="band-stjarnor"></div><div class="band-stjarnor2"></div><div class="band-fart"></div>
+      ${medStege ? stege() : ''}
       <div class="band-moln" style="opacity:${Math.max(0, 1 - h / 600)}"></div>
       <div class="band-mil" id="bandmil"></div>
-      <div class="band-raket" id="bandraket">${raket(stor ? 44 : 34, false)}</div>
+      <div class="band-raket" id="bandraket"><div class="glod"></div>${raket(stor ? 52 : 40, false)}</div>
       <div class="band-hojd"><b id="bandtal">${h.toLocaleString('sv-SE')}</b> ljusår${nm ? `<span> · ${(nm[0] - h).toLocaleString('sv-SE')} kvar till ${nm[1]}</span>` : ''}</div>
     </div>`;
   }
   function lyft(fran, till) {
     const b = document.getElementById('band'); if (!b) return;
     const r = document.getElementById('bandraket'), tal = document.getElementById('bandtal'), mil = document.getElementById('bandmil');
-    r.querySelector('.raket').classList.add('brinner');
+    r.querySelector('.raket').classList.add('brinner'); if (till > fran) b.classList.add('flyger');
     requestAnimationFrame(() => { b.style.setProperty('--y', (till * PX).toFixed(0) + 'px'); });
     const t0 = performance.now(), T = 1300;
-    const steg = t => { const k = Math.min(1, (t - t0) / T), e = 1 - Math.pow(1 - k, 3); tal.textContent = Math.round(fran + (till - fran) * e).toLocaleString('sv-SE'); if (k < 1) requestAnimationFrame(steg); else r.querySelector('.raket').classList.remove('brinner'); };
+    const steg = t => { const k = Math.min(1, (t - t0) / T), e = 1 - Math.pow(1 - k, 3); tal.textContent = Math.round(fran + (till - fran) * e).toLocaleString('sv-SE'); if (k < 1) requestAnimationFrame(steg); else { r.querySelector('.raket').classList.remove('brinner'); b.classList.remove('flyger'); } };
     requestAnimationFrame(steg);
     const forbi = MILSTOLPAR.filter(([v]) => v > fran && v <= till).pop();
     if (forbi && mil) { mil.textContent = 'Förbi ' + forbi[1] + '!'; mil.classList.add('syns'); }
     satHojd(till);
   }
 
-  window.Scen = { band, lyft, satHojd, raket, ikon, visaMatare, flyttaRaket, resultatgraf, FARG, MAX };
+  window.Scen = { band, lyft, tandSteg, satHojd, raket, ikon, visaMatare, flyttaRaket, resultatgraf, FARG, MAX };
 })();

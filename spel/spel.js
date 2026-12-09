@@ -11,6 +11,10 @@
   const EXTRA_TID = 30;   // extra sekunder för funktionssvar och kapitel 2 och 3
   const NIVAER = ['Gatlykta', 'Rymdskrot', 'Stjärnbild', 'Nebulosa', 'Pulsar', 'En på miljonen'];
   const POANG = { 'Gatlykta': 10, 'Rymdskrot': 15, 'Stjärnbild': 30, 'Nebulosa': 60, 'Pulsar': 85, 'En på miljonen': 100 };
+  // Poäng efter snabbhet (Tage 9 dec): andel av tiden som gått när rätt svar skickas.
+  const TIDSSTEG = [[0.20, 'En på miljonen'], [0.35, 'Pulsar'], [0.50, 'Nebulosa'], [0.65, 'Stjärnbild'], [0.80, 'Rymdskrot'], [Infinity, 'Gatlykta']];
+  function nivaForTid(sek, tid) { const a = sek / tid; return TIDSSTEG.find(([g]) => a <= g)[1]; }
+  function tidsgrans(n, tid) { const k = TIDSSTEG.findIndex(x => x[1] === n); return k < 0 || !isFinite(TIDSSTEG[k][0]) ? null : Math.floor(TIDSSTEG[k][0] * tid); }
   const SYMBOL = { 'Gatlykta': '🟡', 'Rymdskrot': '⚪', 'Stjärnbild': '🔵', 'Nebulosa': '🟣', 'Pulsar': '🟢', 'En på miljonen': '🌟' };
   // Andel av NP-poängen per avsnitt (12 prov, utan fördjupning), från speldesignen.
   const VIKT = { '3.1': 15, '3.2': 12, '2.3': 11, '1.2': 9, '4.1': 9, '1.3': 7, '2.1': 7, '2.2': 6, '4.4': 6, '1.4': 5, '1.1': 4, '2.4': 4, '4.3': 4, '4.2': 3 };
@@ -18,7 +22,7 @@
   const MILSTOLPAR = [[300, 'Månen'], [1200, 'Mars'], [2500, 'Saturnus'], [4500, 'Oorts moln'], [7000, 'Proxima Centauri']];
   const MANADER = ['jan', 'feb', 'mar', 'apr', 'maj', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec'];
   const LAGRING = 'ljusar.v1';
-  const VERSION = '9 dec 10:45';   // syns längst ned på startsidan, så att man ser om sidan är uppdaterad
+  const VERSION = '9 dec 11:30';   // syns längst ned på startsidan, så att man ser om sidan är uppdaterad
 
   // ---------- Tillstånd ----------
   let fragor = [];            // alla giltiga frågor
@@ -178,23 +182,24 @@
     Scen.visaMatare(false); Scen.satHojd(0);
     app().innerHTML = `
       <section class="hjalte">
-        <div class="hjalte-text">
-          <div class="overrad">Matte 4 · nationella provet</div>
-          <h1>One in a million</h1>
-          <p>Varje fråga har oändligt många rätta svar. Ju ovanligare ditt rätta svar är, desto högre stiger raketen.</p>
-        </div>
-        <div class="ramp">${Scen.raket(46, false)}<div class="rampfot"></div></div>
+        <div class="overrad">Matte 4 · nationella provet</div>
+        <h1>One in a million</h1>
+        <p>Sju frågor om dagen. Ju snabbare du svarar rätt, desto högre stiger raketen.</p>
+        <div class="ramp"><div class="glod"></div>${Scen.raket(64, false)}<div class="rampfot"></div><div class="rok"></div></div>
       </section>
-      <button class="primar lyft" id="dagens">${klarIdag ? `Dagens resa klar: ${tusen(resa.ljusar)} ljusår` : 'Lyft! Dagens resa'}
-        <span>${klarIdag ? 'Se resultat och genomgång' : snyggtDatum(dag) + ' · 7 frågor · samma för alla i dag'}</span></button>
-      <button class="lage" id="fri"><b>Fri flygning</b><span>Obegränsat. Välj kapitel eller avsnitt och träna det du läser just nu.</span></button>
-      <button class="lage" id="logg"><b>Loggboken</b><span>Spela resor från tidigare dagar som du missat.</span></button>
-      <button class="lage" id="stat"><b>Min statistik</b><span>Snittpoäng per avsnitt, så att du ser vilka avsnitt som är svaga.</span></button>
-      <button class="lage" id="grupp"><b>${window.Grupp && Grupp.las() ? 'Grupp: ' + esc(Grupp.las().gruppnamn) : 'Grupp och topplista'}</b><span>${window.Grupp && Grupp.las() ? 'Kod ' + esc(Grupp.las().kod) + ' · dagens och veckans topplista' : 'Skapa en grupp eller gå med med en sexteckenskod. Upp till 6 spelare.'}</span></button>
-      <button class="lage" id="startlive"><b>Uppskjutning</b><span>Spela live med gruppen: samma frågor samtidigt, tre bränsletankar var.</span></button>
+      <button class="primar lyft" id="dagens">${klarIdag ? `Dagens resa klar: ${tusen(resa.ljusar)} ljusår` : 'Lyft!'}
+        <span>${klarIdag ? 'Se resultat och genomgång' : 'Dagens resa · ' + snyggtDatum(dag) + ' · samma 7 frågor för alla'}</span></button>
+      <div class="lagen">
+        <button class="lage" id="fri"><b>Fri flygning</b><span>Välj kapitel eller avsnitt.</span></button>
+        <button class="lage" id="startlive"><b>Uppskjutning</b><span>Live med gruppen, tre tankar var.</span></button>
+        <button class="lage" id="grupp"><b>${window.Grupp && Grupp.las() ? esc(Grupp.las().gruppnamn) : 'Grupp'}</b><span>${window.Grupp && Grupp.las() ? 'Kod ' + esc(Grupp.las().kod) + ' · topplistor' : 'Skapa eller gå med, upp till 6.'}</span></button>
+        <button class="lage" id="logg"><b>Loggboken</b><span>Missade dagar.</span></button>
+        <button class="lage" id="stat"><b>Min statistik</b><span>Svaga avsnitt.</span></button>
+        <button class="lage" id="fbstart"><b>Formelbladet</b><span>Skolverkets, sökbart.</span></button>
+      </div>
       <div class="kort liten dimmad">
-        <b>Så funkar det.</b> Skriv ett svar och tryck Enter. Ett godkänt svar ger en nivå, och poäng × 10 blir ljusår:
-        <div class="nivarad">${NIVAER.map(n => `<span class="nivachip">${Scen.ikon(n, 26)}<span class="${nivaKlass(n)}">${n}</span><b>${POANG[n]}</b></span>`).join('')}</div> Fel svar ger bara "Inte godkänt", och du får försöka igen tills tiden tar slut.
+        <b>Så funkar det.</b> Skriv ett svar och tryck Enter. Hur snabbt du svarar rätt avgör nivån (andel av frågans tid: under 20 %, 35 %, 50 %, 65 %, 80 %, resten), och poäng × 10 blir ljusår:
+        <div class="nivarad">${NIVAER.map(n => `<span class="nivachip">${Scen.ikon(n, 26)}<span class="${nivaKlass(n)}">${n}</span><b>${POANG[n]}</b></span>`).join('')}</div> Fel svar ger bara "Inte godkänt", och du får försöka igen tills tiden tar slut. Fastnar du trycker du Ge upp.
         Svara exakt (t.ex. <code>sqrt(3)/2</code>, inte 0.866). Grader i 1.1–1.3, radianer från 1.4. Formelbladet får du öppna när som helst.
         <br><br>Frågebank: ${fragor.length} frågor i avsnitt ${avsnittIBank.join(', ') || '–'}${anvanderExempel ? ' (exempelfrågor tills de riktiga bankerna är klara)' : ''}.
         <br>Version ${VERSION}.
@@ -203,6 +208,7 @@
     document.getElementById('fri').onclick = visaFriVal;
     document.getElementById('logg').onclick = visaLoggbok;
     document.getElementById('stat').onclick = visaStatistik;
+    document.getElementById('fbstart').onclick = oppnaFormelblad;
     document.getElementById('grupp').onclick = visaGrupp;
     document.getElementById('startlive').onclick = () => Grupp.las() ? visaLobby() : visaGrupp();
     if (window.Grupp && Grupp.las()) Grupp.tomKo().catch(() => {});
@@ -272,14 +278,14 @@
       ...(ttyp === 'funktion' ? [q.svar.variabel || 'x', 'e^(', 'sin(', 'cos(', 'ln('] : []),
       ...(ttyp === 'tal' && q.enhet === 'grader' ? ['°', '-'] : []), ...(ttyp === 'tal' && q.enhet !== 'grader' ? ['-', 'e', 'ln('] : []), '⌫'];
     app().innerHTML = `
-      ${Scen.band(totalLjusar(), false)}
+      ${Scen.band(totalLjusar(), false, true)}
       ${pass.typ === 'live' ? liveStatusrad() : ''}
       <div class="prickar"${pass.typ === 'live' ? ' hidden' : ''}>${pass.fragor.map((x, k) => { const sv = pass.svar[k]; return `<span class="prick${k === i ? ' nu' : ''}${sv ? (sv.godkand ? '' : ' miss') : ''}" style="${sv && sv.godkand ? 'background:' + Scen.FARG[sv.niva] : ''}"></span>`; }).join('')}</div>
       <div class="fragehuvud"><span><span class="avsnitt">${esc(q.avsnitt)}</span> ${pass.typ === 'live' ? 'Runda ' + (i + 1) : 'Fråga ' + (i + 1) + ' av ' + pass.fragor.length} · ${esc(q.niva)}-nivå${q.enhet === 'grader' ? ' · grader' : q.enhet === 'radianer' ? ' · radianer' : ''}</span>
       <span class="klocka" id="klocka">${tid}</span></div>
       <div class="tidsstapel"><div id="stapel" style="width:100%"></div></div>
-      <div class="fragetext" id="fragetext">${esc(q.fraga)}</div>
-      ${q.formkrav ? `<div class="formkrav">Svara i ${esc(q.formkrav)}.</div>` : ''}
+      <div class="fragekort"><div class="fragetext" id="fragetext">${esc(q.fraga)}</div>
+      ${q.formkrav ? `<div class="formkrav">Svara i ${esc(q.formkrav)}.</div>` : ''}</div>
       <form id="svarform" autocomplete="off">
         ${namn.map((n, k) => `<div class="falt"><label for="f${k}">${tex(etikett(n).replace('=', '='))}</label><input id="f${k}" inputmode="text" autocapitalize="off" spellcheck="false" enterkeyhint="send"></div>`).join('')}
         <div class="forhandsvisning" id="forhand"></div>
@@ -304,12 +310,15 @@
     if (window.matchMedia('(pointer:fine)').matches) falt[0].focus();
     // Klocka
     const slut = Date.now() + tid * 1000;
-    pass.slut = slut; pass.tid = tid; pass.lastFraga = false;
+    pass.slut = slut; pass.tid = tid; pass.lastFraga = false; pass.nuNiva = null;
+    Scen.tandSteg('En på miljonen'); pass.nuNiva = 'En på miljonen'; document.getElementById('stapel').style.background = Scen.FARG['En på miljonen'];
     timer = setInterval(() => {
       const kvar = Math.max(0, (slut - Date.now()) / 1000);
       const kl = document.getElementById('klocka'); if (!kl) return;
       kl.textContent = Math.ceil(kvar);
       kl.classList.toggle('bradskande', kvar <= 10);
+      const nv = nivaForTid(tid - kvar, tid);
+      if (nv !== pass.nuNiva) { pass.nuNiva = nv; Scen.tandSteg(nv); document.getElementById('stapel').style.background = Scen.FARG[nv]; }
       document.getElementById('stapel').style.width = (100 * kvar / tid) + '%';
       if (kvar <= 0) { stoppaTimer(); registrera(q, { godkand: false, poang: 0, niva: null, text: falt.map(f => f.value).join(' | '), tidKvar: 0, slutTid: true }); }
     }, 200);
@@ -337,8 +346,9 @@
     catch (e) { console.error(e); r = { godkand: false, meddelande: 'Inte godkänt' }; }
     if (r && r.godkand) {
       stoppaTimer();
-      const niva = r.niva || q.standardniva || 'Gatlykta';
-      registrera(q, { godkand: true, klass: r.klass || null, niva, poang: r.poang ?? POANG[niva] ?? 0, text, tidKvar: Math.round((pass.slut - Date.now()) / 1000) });
+      const sek = Math.max(0, (Date.now() - (pass.slut - pass.tid * 1000)) / 1000);
+      const niva = nivaForTid(sek, pass.tid);
+      registrera(q, { godkand: true, klass: r.klass || null, niva, poang: POANG[niva], text, sek: Math.round(sek), tid: pass.tid, tidKvar: Math.round((pass.slut - Date.now()) / 1000) });
     } else {
       visaBesked((r && (r.meddelande || r.besked)) || 'Inte godkänt');
       const form = document.getElementById('svarform');
@@ -367,7 +377,7 @@
     setStrecka(tusen(totalLjusar()) + ' ljusår');
     const fore = totalLjusar() - (svar.poang || 0) * 10;
     app().innerHTML = Scen.band(fore, true) + (svar.godkand
-      ? `<div class="nivabesked"><div class="stor-ikon">${Scen.ikon(svar.niva, 96)}</div><div class="namn ${nivaKlass(svar.niva)}">${esc(svar.niva)}</div><div class="poang">+${tusen(svar.poang * 10)} ljusår</div></div>`
+      ? `<div class="nivabesked"><div class="stor-ikon">${Scen.ikon(svar.niva, 96)}</div><div class="namn ${nivaKlass(svar.niva)}">${esc(svar.niva)}</div><div class="poang">+${tusen(svar.poang * 10)} ljusår · ${svar.sek} s</div></div>`
       : `<div class="nivabesked"><div class="stor-ikon miss">×</div><div class="namn n-miss">${svar.gavUpp ? 'Du gav upp' : 'Tiden är slut'}</div><div class="poang">Raketen står still</div></div>`);
     setTimeout(() => Scen.lyft(fore, totalLjusar()), 150);
     if (pass.typ === 'live') { live.beskedTill = Date.now() + 1800; liveRapportera(svar); setTimeout(liveVanta, 1800); return; }
@@ -389,7 +399,7 @@
     const max = res.ids.length * 1000;
     const pos = v => Math.min(100, 100 * v / 7000);
     const symboler = res.svar.map(s => s.godkand ? SYMBOL[s.niva] || '🟡' : '⬛').join('');
-    const rubrik = typ === 'fri' ? 'Fri flygning' : typ === 'logg' ? 'Loggboken ' + snyggtDatum(res.datum) : 'Dagens resa';
+    const rubrik = typ === 'fri' ? 'Fri flygning' : typ === 'logg' ? 'Loggboken' : 'Dagens resa';
     const delaText = `One in a million ${snyggtDatum(res.datum)}${typ === 'fri' ? ' (fri flygning)' : ''}: ${tusen(res.ljusar)} ljusår\n${symboler}`;
     Scen.visaMatare(false); Scen.satHojd(res.ljusar);
     const nastaMil = MILSTOLPAR.find(([v]) => v > res.ljusar);
@@ -402,8 +412,8 @@
       <table class="resultat">${frs.map((q, i) => {
         const s = res.svar[i] || {};
         return `<tr><td><span class="avsnitt">${esc(q ? q.avsnitt : '?')}</span> ${q ? esc(q.niva) : ''}</td>
-          <td class="${s.godkand ? nivaKlass(s.niva) : 'n-miss'}"><span class="radikon">${s.godkand ? Scen.ikon(s.niva, 22) : ''}</span>${s.godkand ? esc(s.niva) : 'Missad'}</td>
-          <td>${s.godkand ? '+' + tusen(s.poang * 10) : '0'}</td></tr>`;
+          <td class="${s.godkand ? nivaKlass(s.niva) : 'n-miss'}"><span class="radikon">${s.godkand ? Scen.ikon(s.niva, 22) : ''}</span>${s.godkand ? esc(s.niva) : s.gavUpp ? 'Gav upp' : 'Missad'}</td>
+          <td>${s.godkand && s.sek != null ? s.sek + ' s' : ''}</td><td>${s.godkand ? '+' + tusen(s.poang * 10) : '0'}</td></tr>`;
       }).join('')}</table>
       ${typ !== 'fri' && window.Grupp && Grupp.las() ? `<h2>${esc(Grupp.las().gruppnamn)}, ${snyggtDatum(res.datum)}</h2><div class="kort" id="grupplista"><span class="dimmad">Hämtar topplistan…</span></div>` : ''}
       <h2>Dela med gruppen</h2>
@@ -507,7 +517,7 @@
     (q.klasser || []).forEach(k => { const ex = Array.isArray(k.exempel) ? k.exempel[0] : k.exempel; const v = ex != null && varde(ex, q); if (v) pkt.push({ v, niva: k.niva, mitt: false }); });
     if (s && s.godkand) { const v = varde(s.text, q); if (v) pkt.push({ v, niva: s.niva, mitt: true }); }
     if (!pkt.length) return '';
-    const farg = n => getComputedStyle(document.documentElement).getPropertyValue({ 'Gatlykta': '--gatlykta', 'Rymdskrot': '--rymdskrot', 'Stjärnbild': '--stjarnbild', 'Nebulosa': '--nebulosa', 'Pulsar': '--pulsar', 'En på miljonen': '--miljon' }[n] || '--dim');
+    const farg0 = n => getComputedStyle(document.documentElement).getPropertyValue({ 'Gatlykta': '--gatlykta', 'Rymdskrot': '--rymdskrot', 'Stjärnbild': '--stjarnbild', 'Nebulosa': '--nebulosa', 'Pulsar': '--pulsar', 'En på miljonen': '--miljon' }[n] || '--dim');
     let inner = '';
     if (q.svar.typ === 'tal') {
       // Enhetscirkeln: vinkeln som punkt, varvantal syns i radien (fler varv = längre ut).
@@ -517,15 +527,15 @@
         const varv = Math.min(4, Math.abs(Math.floor(rad / (2 * Math.PI) + 1e-9)));
         const r = 80 + varv * 4;
         const x = r * Math.cos(rad), y = -r * Math.sin(rad);
-        inner += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${p.mitt ? 7 : 5}" fill="${p.mitt ? 'none' : farg(p.niva)}" stroke="${p.mitt ? '#fff' : 'none'}" stroke-width="2.5"/>`;
+        inner += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${p.mitt ? 7 : 5}" fill="${p.mitt ? 'none' : '#7ab8ff'}" stroke="${p.mitt ? '#fff' : 'none'}" stroke-width="2.5"/>`;
       });
     } else {
       const m = Math.max(1, ...pkt.map(p => Math.max(Math.abs(p.v.re), Math.abs(p.v.im)))) * 1.15;
       const sk = 90 / m;
       inner += '<line x1="-100" y1="0" x2="100" y2="0" stroke="#2c3570"/><line x1="0" y1="-100" x2="0" y2="100" stroke="#2c3570"/><text x="92" y="-4" fill="#a3a9d6" font-size="10">Re</text><text x="4" y="-92" fill="#a3a9d6" font-size="10">Im</text>';
-      pkt.forEach(p => { inner += `<circle cx="${(p.v.re * sk).toFixed(1)}" cy="${(-p.v.im * sk).toFixed(1)}" r="${p.mitt ? 7 : 5}" fill="${p.mitt ? 'none' : farg(p.niva)}" stroke="${p.mitt ? '#fff' : 'none'}" stroke-width="2.5"/>`; });
+      pkt.forEach(p => { inner += `<circle cx="${(p.v.re * sk).toFixed(1)}" cy="${(-p.v.im * sk).toFixed(1)}" r="${p.mitt ? 7 : 5}" fill="${p.mitt ? 'none' : '#7ab8ff'}" stroke="${p.mitt ? '#fff' : 'none'}" stroke-width="2.5"/>`; });
     }
-    return `<svg class="karta" viewBox="-110 -110 220 220">${inner}</svg><div class="liten dimmad" style="text-align:center">Prickarna är exempel på varje svarsklass i nivåns färg. Ringen är ditt svar.</div>`;
+    return `<svg class="karta" viewBox="-110 -110 220 220">${inner}</svg><div class="liten dimmad" style="text-align:center">Prickarna är exempel på rätta svar. Ringen är ditt svar.</div>`;
   }
   function visaGenomgang(res, typ, i) {
     const q = fragor.find(x => x.id === res.ids[i]);
@@ -535,11 +545,10 @@
     app().innerHTML = `
       <div class="fragehuvud"><span><span class="avsnitt">${esc(q.avsnitt)}</span> Genomgång ${i + 1} av ${res.ids.length} · ${esc(q.niva)}-nivå</span></div>
       <div class="fragetext" id="gt">${esc(q.fraga)}</div>
-      <div class="kort">Ditt svar: ${s.godkand ? `<b>${tex(safeTex(s.text))}</b> → <span class="${nivaKlass(s.niva)}">${esc(s.niva)}</span> (+${s.poang * 10} ljusår)` : '<span class="n-miss">inget godkänt svar</span>'}</div>
+      <div class="kort">Ditt svar: ${s.godkand ? `<b>${tex(safeTex(s.text))}</b> på ${s.sek != null ? s.sek + ' s' : '?'}${s.tid ? ' av ' + s.tid + ' s' : ''} → <span class="${nivaKlass(s.niva)}">${esc(s.niva)}</span> (+${s.poang * 10} ljusår)` : '<span class="n-miss">' + (s.gavUpp ? 'du gav upp' : 'inget godkänt svar') + '</span>'}</div>
       ${stjarnkarta(q, s)}
-      <h2>Stjärnkartan: alla svarsklasser</h2>
-      <ul class="klasslista">${(q.klasser || []).slice().sort((a, b) => (POANG[a.niva] || 0) - (POANG[b.niva] || 0)).map(k => `<li class="${s.godkand && s.klass === k.nyckel ? 'traff' : ''}"><span>${esc(k.beskrivning || k.nyckel)}${ex(k).length ? '<br><span class="dimmad liten">t.ex. ' + ex(k).map(e => tex(safeTex(e))).join(', ') + '</span>' : ''}</span><span class="${nivaKlass(k.niva)}">${esc(k.niva)}</span></li>`).join('')}
-        <li class="${s.godkand && !s.klass ? 'traff' : ''}"><span>Andra rätta svar</span><span class="${nivaKlass(q.standardniva)}">${esc(q.standardniva || '')}</span></li></ul>
+      ${(q.klasser || []).length ? `<h2>Rätta svar som godtas</h2>
+      <ul class="klasslista">${q.klasser.map(k => `<li class="${s.godkand && s.klass === k.nyckel ? 'traff' : ''}"><span>${esc(k.beskrivning || k.nyckel)}${ex(k).length ? '<br><span class="dimmad liten">t.ex. ' + ex(k).map(e => tex(safeTex(e))).join(', ') + '</span>' : ''}</span>${s.godkand && s.klass === k.nyckel ? '<span class="dimmad liten">ditt svar</span>' : ''}</li>`).join('')}</ul>` : ''}
       <h2>Allmän lösning</h2><div class="kort" id="al">${esc(q.allman_losning || '–')}</div>
       <h2>Formelbladet</h2><div class="kort fbtext">${esc(q.formelblad || '–')}</div>
       <div class="rad">
