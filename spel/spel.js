@@ -189,7 +189,7 @@
       <button class="lage" id="fri"><b>Fri flygning</b><span>Obegränsat. Välj kapitel eller avsnitt och träna det du läser just nu.</span></button>
       <button class="lage" id="logg"><b>Loggboken</b><span>Spela resor från tidigare dagar som du missat.</span></button>
       <button class="lage" id="stat"><b>Min statistik</b><span>Snittpoäng per avsnitt, så att du ser vilka avsnitt som är svaga.</span></button>
-      <button class="lage" disabled><b>Grupp och topplista</b><span>Kommer snart: gå med i kompisgruppen med en sexteckenskod.</span></button>
+      <button class="lage" id="grupp"><b>${window.Grupp && Grupp.las() ? 'Grupp: ' + esc(Grupp.las().gruppnamn) : 'Grupp och topplista'}</b><span>${window.Grupp && Grupp.las() ? 'Kod ' + esc(Grupp.las().kod) + ' · dagens och veckans topplista' : 'Skapa en grupp eller gå med med en sexteckenskod. Upp till 6 spelare.'}</span></button>
       <button class="lage" disabled><b>Uppskjutning</b><span>Kommer senare: gruppen spelar live med tre bränsletankar var.</span></button>
       <div class="kort liten dimmad">
         <b>Så funkar det.</b> Skriv ett svar och tryck Enter. Ett godkänt svar ger en nivå, och poäng × 10 blir ljusår:
@@ -201,6 +201,8 @@
     document.getElementById('fri').onclick = visaFriVal;
     document.getElementById('logg').onclick = visaLoggbok;
     document.getElementById('stat').onclick = visaStatistik;
+    document.getElementById('grupp').onclick = visaGrupp;
+    if (window.Grupp && Grupp.las()) Grupp.tomKo().catch(() => {});
   }
 
   // ---------- Starta pass ----------
@@ -369,6 +371,7 @@
     const res = { datum: pass.datum, lage: pass.typ, ids: pass.fragor.map(q => q.id), svar: pass.svar, ljusar: totalLjusar(), klar: true, filter: pass.filter };
     if (pass.typ !== 'fri') sparaResa(null);
     visaSlut(res, pass.typ);
+    if (pass.typ !== 'fri' && window.Grupp && Grupp.las()) Grupp.skickaResultat(res).then(() => laddaGrupplista(res.datum)).catch(() => {});
   }
 
   function visaSlut(res, typ) {
@@ -393,6 +396,7 @@
           <td class="${s.godkand ? nivaKlass(s.niva) : 'n-miss'}"><span class="radikon">${s.godkand ? Scen.ikon(s.niva, 22) : ''}</span>${s.godkand ? esc(s.niva) : 'Missad'}</td>
           <td>${s.godkand ? '+' + tusen(s.poang * 10) : '0'}</td></tr>`;
       }).join('')}</table>
+      ${typ !== 'fri' && window.Grupp && Grupp.las() ? `<h2>${esc(Grupp.las().gruppnamn)}, ${snyggtDatum(res.datum)}</h2><div class="kort" id="grupplista"><span class="dimmad">Hämtar topplistan…</span></div>` : ''}
       <h2>Dela med gruppen</h2>
       <div class="dela" id="delatext">${esc(delaText)}</div>
       <div class="rad" style="margin-top:8px">
@@ -409,6 +413,63 @@
     document.getElementById('genomga').onclick = () => visaGenomgang(res, typ, 0);
     document.getElementById('tillstart').onclick = visaStart;
     const ig = document.getElementById('igen'); if (ig) ig.onclick = () => startaFri(res.filter || []);
+    if (document.getElementById('grupplista')) Grupp.tomKo().catch(() => {}).then(() => laddaGrupplista(res.datum));
+  }
+
+  // ---------- Grupp och topplista ----------
+  function listaHtml(rader, vecka) {
+    if (!rader.length) return '<p class="dimmad">Inga resultat än.</p>';
+    return `<ol class="topplista">${rader.map((r, k) => `<li class="${r.jag ? 'jag' : ''}"><span class="plats">${k + 1}</span><span class="tnamn">${esc(r.namn)}</span>
+      ${vecka ? `<span class="dimmad liten">${r.dagar} ${r.dagar === 1 ? 'resa' : 'resor'}</span>` : `<span class="tikoner">${(r.nivaer || []).map(n => n ? Scen.ikon(n, 16) : '<span class="tmiss">×</span>').join('')}</span>`}
+      <b>${tusen(r.ljusar)}</b></li>`).join('')}</ol>`;
+  }
+  async function laddaGrupplista(datum) {
+    const el = document.getElementById('grupplista'); if (!el) return;
+    try {
+      const t = await Grupp.topplista(datum);
+      if (!document.getElementById('grupplista')) return;
+      el.innerHTML = listaHtml(t.idag, false) + (t.idag.length < t.medlemmar.length ? `<p class="dimmad liten">Väntar på ${t.medlemmar.length - t.idag.length} till.</p>` : '');
+    } catch (e) { el.innerHTML = `<span class="dimmad">${esc(Grupp.natfel(e))}</span>`; }
+  }
+  function visaGrupp() {
+    if (!window.Grupp) return;
+    const g = Grupp.las();
+    if (!Grupp.konf()) { app().innerHTML = `<h2>Grupp och topplista</h2><div class="kort">Gruppen är inte inställd än (Supabase saknas i spel/config.js).</div><button id="tillstart">Till start</button>`; document.getElementById('tillstart').onclick = visaStart; return; }
+    if (!g) {
+      app().innerHTML = `<h2>Grupp och topplista</h2>
+        <p class="dimmad">Spela Dagens resa och jämför med kompisarna. Upp till 6 spelare. Ingen inloggning, gruppen sparas i den här webbläsaren.</p>
+        <form class="kort" id="gamed"><b>Gå med i en grupp</b>
+          <div class="falt"><label for="gkod">Kod</label><input id="gkod" maxlength="6" autocapitalize="characters" placeholder="ABC123" required></div>
+          <div class="falt"><label for="gnamn1">Ditt namn</label><input id="gnamn1" maxlength="24" required></div>
+          <button class="primar skicka" type="submit">Gå med</button></form>
+        <form class="kort" id="skapa"><b>Skapa en ny grupp</b>
+          <div class="falt"><label for="ggrupp">Gruppnamn</label><input id="ggrupp" maxlength="40" placeholder="Matte 4-gänget"></div>
+          <div class="falt"><label for="gnamn2">Ditt namn</label><input id="gnamn2" maxlength="24" required></div>
+          <button class="skicka" type="submit">Skapa grupp</button></form>
+        <div class="besked fel" id="gfel"></div>
+        <button id="tillstart">Till start</button>`;
+      const fel = t => { document.getElementById('gfel').textContent = t; };
+      const kor = async (f) => { fel(''); try { await f(); const d = las(); const r = d.resor[idag()]; if (r && r.klar) await Grupp.skickaResultat(r).catch(() => {}); visaGrupp(); } catch (e) { fel(Grupp.natfel(e)); } };
+      document.getElementById('gamed').onsubmit = e => { e.preventDefault(); kor(() => Grupp.gaMed(document.getElementById('gkod').value, document.getElementById('gnamn1').value)); };
+      document.getElementById('skapa').onsubmit = e => { e.preventDefault(); kor(() => Grupp.skapaGrupp(document.getElementById('ggrupp').value, document.getElementById('gnamn2').value)); };
+      document.getElementById('tillstart').onclick = visaStart;
+      return;
+    }
+    const delaKod = `Gå med i ${g.gruppnamn} i One in a million! Koden är ${g.kod}.`;
+    app().innerHTML = `<div class="overrad">Grupp</div><h2 style="margin-top:2px">${esc(g.gruppnamn)}</h2>
+      <div class="kort gruppkod"><span class="dimmad liten">Gruppkod</span><div class="kod">${esc(g.kod)}</div><button id="kopkod" class="liten">Kopiera inbjudan</button>
+        <div class="dimmad liten" id="medl">Du heter ${esc(g.namn)}.</div></div>
+      <h2>I dag, ${snyggtDatum(idag())}</h2><div class="kort" id="tidag"><span class="dimmad">Hämtar…</span></div>
+      <h2>Veckan</h2><div class="kort" id="tvecka"><span class="dimmad">Hämtar…</span></div>
+      <div class="rad"><button id="tillstart">Till start</button><button id="lamna">Lämna gruppen på den här enheten</button></div>`;
+    document.getElementById('tillstart').onclick = visaStart;
+    document.getElementById('lamna').onclick = () => { const b = document.getElementById('lamna'); if (b.dataset.saker) { Grupp.lamna(); visaGrupp(); } else { b.dataset.saker = '1'; b.textContent = 'Tryck igen för att lämna'; } };
+    document.getElementById('kopkod').onclick = async () => { const b = document.getElementById('kopkod'); try { await navigator.clipboard.writeText(delaKod); b.textContent = 'Kopierat ✓'; } catch (e) { b.textContent = delaKod; } };
+    Grupp.tomKo().catch(() => {}).then(() => Grupp.topplista(idag())).then(t => {
+      document.getElementById('tidag').innerHTML = listaHtml(t.idag, false);
+      document.getElementById('tvecka').innerHTML = listaHtml(t.vecka, true);
+      document.getElementById('medl').textContent = `Du heter ${g.namn}. Medlemmar: ${t.medlemmar.join(', ')} (${t.medlemmar.length} av 6).`;
+    }).catch(e => { document.getElementById('tidag').textContent = Grupp.natfel(e); document.getElementById('tvecka').textContent = ''; });
   }
 
   // ---------- Genomgång ----------
