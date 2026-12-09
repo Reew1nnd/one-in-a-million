@@ -5,8 +5,10 @@
   // ---------- Konstanter ----------
   const BANKER = ['trigonometri', 'derivata', 'integraler', 'komplexa-tal'];
   const DAGENS_NIVAER = ['E', 'E', 'E', 'C', 'C', 'C', 'A'];
-  const DAGENS_TIDER = [30, 30, 40, 50, 60, 75, 90];
-  const FRI_TID = { E: 30, C: 60, A: 90 };
+  // Svarstid (Tage 9 dec: mer tid, särskilt för derivata och integraler).
+  const DAGENS_TIDER = [60, 60, 75, 90, 100, 110, 150];
+  const FRI_TID = { E: 60, C: 90, A: 150 };
+  const EXTRA_TID = 30;   // extra sekunder för funktionssvar och kapitel 2 och 3
   const NIVAER = ['Gatlykta', 'Rymdskrot', 'Stjärnbild', 'Nebulosa', 'Pulsar', 'En på miljonen'];
   const POANG = { 'Gatlykta': 10, 'Rymdskrot': 15, 'Stjärnbild': 30, 'Nebulosa': 60, 'Pulsar': 85, 'En på miljonen': 100 };
   const SYMBOL = { 'Gatlykta': '🟡', 'Rymdskrot': '⚪', 'Stjärnbild': '🔵', 'Nebulosa': '🟣', 'Pulsar': '🟢', 'En på miljonen': '🌟' };
@@ -240,7 +242,11 @@
   }
 
   // ---------- Frågeskärm ----------
-  function tidFor(q, i) { return pass.typ === 'fri' ? (FRI_TID[q.niva] || 60) : (DAGENS_TIDER[i] || FRI_TID[q.niva] || 60); }
+  function tidFor(q, i) {
+    const bas = pass.typ === 'fri' ? (FRI_TID[q.niva] || 90) : (DAGENS_TIDER[i] || FRI_TID[q.niva] || 90);
+    const tungt = q.svar.typ === 'funktion' || /^[23]\./.test(q.avsnitt);
+    return bas + (tungt ? EXTRA_TID : 0);
+  }
   function setStrecka(t) { document.getElementById('sträcka').textContent = t; }
   function totalLjusar() { return pass.svar.reduce((s, x) => s + (x.poang || 0), 0) * 10; }
 
@@ -476,7 +482,7 @@
     const valda = new Set();
     app().innerHTML = `
       <h2>Fri flygning</h2>
-      <p class="dimmad">Välj vad du vill träna. Inget val = allt. Tid: E 30 s, C 60 s, A 90 s.</p>
+      <p class="dimmad">Välj vad du vill träna. Inget val = allt. Tid: E 60 s, C 90 s, A 150 s, plus 30 s för derivata, integraler och funktionssvar.</p>
       ${kap.map(k => `<div class="kort"><div class="rad"><button class="chip" data-v="${k}">${k} ${esc(KAPITEL[k] || '')}</button></div>
         <div class="rad" style="margin-top:8px">${avsnitt.filter(a => a.split('.')[0] === k).map(a => `<button class="chip" data-v="${a}">${a} <span class="dimmad">(${fragor.filter(q => q.avsnitt === a).length})</span></button>`).join('')}</div></div>`).join('')}
       <button class="primar skicka" id="startafri">Starta 7 frågor</button>`;
