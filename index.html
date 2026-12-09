@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One in a million</title>
+<meta name="claude:search" content="One in a million är ett lärospel i Matematik 4 inför nationella provet, med trigonometri, derivata, integraler och komplexa tal. Varje fråga har många rätta svar och ovanligare rätta svar ger fler ljusår. Mörkt rymdtema med nedräkning, matteknappar, formelblad och genomgång efter passet. Ett dagligt frågespel i stil med quiz där sällsynta svar belönas.">
+<meta name="theme-color" content="#0b0f2a"><link rel="icon" href="data:,">
+<link rel="stylesheet" href="spel/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="spel/stil.css">
+<script defer src="spel/vendor/katex/katex.min.js"></script>
+<script defer src="spel/vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="spel/vendor/math.js"></script>
+<script defer src="fragor/kontroll.js"></script>
+<script defer src="spel/formelblad.js"></script>
+<script defer src="spel/spel.js"></script>
+</head>
+<body>
+<div id="stjarnor" aria-hidden="true"></div>
+<header id="topp">
+  <button id="hem" class="lank" aria-label="Till start">✦ One in a million</button>
+  <span id="sträcka" class="strecka"></span>
+  <button id="oppnaFormelblad" class="liten" title="Formelblad (F2)">Formelblad</button>
+</header>
+<main id="app"></main>
+
+<div id="formelblad" class="modal" hidden>
+  <div class="modalkort">
+    <div class="modaltopp"><h2>Formelblad Matematik 4</h2><button id="stangFormelblad" class="liten" aria-label="Stäng">Stäng ✕</button></div>
+    <p class="dimmad">Samma innehåll som Skolverkets formelblad (2021-10-26). Det får användas på NP, och här under passet.</p>
+    <input id="fbSok" type="search" placeholder="Sök, t.ex. derivator, cos 2v, polär" autocomplete="off">
+    <div id="fbInnehall"></div>
+  </div>
+</div>
+</body>
+</html>

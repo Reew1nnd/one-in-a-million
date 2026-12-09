@@ -1,0 +1,2419 @@
+{
+  "formatversion": 1,
+  "kapitel": "1 Trigonometri",
+  "fragor": [
+    {
+      "id": "1.1-01",
+      "avsnitt": "1.1",
+      "monster": "M11",
+      "niva": "E",
+      "enhet": "grader",
+      "fraga": "Ge en vinkel $v$ i grader sådan att $\\sin v = -\\dfrac{\\sqrt{2}}{2}$.",
+      "svar": {
+        "typ": "tal",
+        "namn": [
+          "v"
+        ]
+      },
+      "kontroll": {
+        "typ": "insättning",
+        "villkor": [
+          "sin(v) == -sqrt(2)/2"
+        ]
+      },
+      "klasser": [
+        {
+          "nyckel": "rymdskrot",
+          "beskrivning": "Mer än fyra varv bort",
+          "villkor": "abs(v) > 1620",
+          "exempel": [
+            "225+3600"
+          ],
+          "niva": "Rymdskrot"
+        },
+        {
+          "nyckel": "tredje-kvadranten",
+          "beskrivning": "Lösningen i tredje kvadranten, 225°",
+          "villkor": "v == 225",
+          "exempel": [
+            "225"
+          ],
+          "niva": "Gatlykta"
+        },
+        {
+          "nyckel": "fjarde-kvadranten",
+          "beskrivning": "Lösningen i fjärde kvadranten, 315°",
+          "villkor": "v == 315",
+          "exempel": [
+            "315"
+          ],
+          "niva": "Stjärnbild"
+        },
+        {
+          "nyckel": "negativ",
+          "beskrivning": "Negativ vinkel inom ett varv",
+          "villkor": "v == -45 or v == -135",
+          "exempel": [
+            "-45",
+            "-135"
+          ],
+          "niva": "Nebulosa"
+        },
+        {
+          "nyckel": "ett-varv",
+          "beskrivning": "Ett varv bort",
+          "villkor": "v == 585 or v == 675 or v == -405 or v == -495",
+          "exempel": [
+            "585",
+            "675",
+            "-405",
+            "-495"
+          ],
+          "niva": "Pulsar"
+        }
+      ],
+      "standardniva": "En på miljonen",
+      "allman_losning": "$v = 225^\\circ + n\\cdot 360^\\circ$ eller $v = 315^\\circ + n\\cdot 360^\\circ$ (samma sak som $v = -135^\\circ + n\\cdot 360^\\circ$ eller $v = -45^\\circ + n\\cdot 360^\\circ$)",
+      "formelblad": "Trigonometriska funktionsvärden ger $\\sin 45^\\circ = \\frac{1}{\\sqrt{2}}$; vinklar utanför 0°–180° står inte på formelbladet",
+      "test": {
+        "ratt": [
+          {
+            "svar": "225",
+            "klass": "tredje-kvadranten"
+          },
+          {
+            "svar": "315°",
+            "klass": "fjarde-kvadranten"
+          },
+          {
+            "svar": "arcsin(-sqrt(2)/2)",
+            "klass": "negativ"
+          },
+          {
+            "svar": "-135",
+            "klass": "negativ"
+          },
+          {
+            "svar": "585",
+            "klass": "ett-varv"
+          },
+          {
+            "svar": "225+720",
+            "klass": null
+          },
+          {
+            "svar": "-45-1080",
+            "klass": null
+          },
+          {
+            "svar": "315+360*10",
+            "klass": "rymdskrot"
+          }
+        ],
+        "fel": [
+          "45",
+          "135",
+          "-225",
+          "5*pi/4",
+          "224.99",
+          "-0.7071",
+          "225.001"
+        ]
+      },
+      "formkrav": null
+    },
+    {
+      "id": "1.1-02",
+      "avsnitt": "1.1",
+      "monster": "M11",
+      "niva": "E",
+      "enhet": "grader",
+      "fraga": "Ge en vinkel $v$ i grader sådan att $\\cos v = -\\dfrac{1}{2}$.",
+      "svar": {
+        "typ": "tal",
+        "namn": [
+          "v"
+        ]
+      },
+      "kontroll": {
+        "typ": "insättning",
+        "villkor": [
+          "cos(v) == -1/2"
+        ]
+      },
+      "klasser": [
+        {
+          "nyckel": "rymdskrot",
+          "beskrivning": "Mer än fyra varv bort",
+          "villkor": "abs(v) > 1620",
+          "exempel": [
+            "120+36000"
+          ],
+          "niva": "Rymdskrot"
+        },
+        {
+          "nyckel": "andra-kvadranten",
+          "beskrivning": "Tabellvärdet 120°",
+          "villkor": "v == 120",
+          "exempel": [
+            "120"
+          ],
+          "niva": "Gatlykta"
+        },
+        {
+          "nyckel": "tredje-kvadranten",
+          "beskrivning": "Spegelbilden 240°",
+          "villkor": "v == 240",
+          "exempel": [
+            "240"
+          ],
+          "niva": "Stjärnbild"
+        },
+        {
+          "nyckel": "negativ",
+          "beskrivning": "Negativ vinkel inom ett varv",
+          "villkor": "v == -120 or v == -240",
+          "exempel": [
+            "-120",
+            "-240"
+          ],
+          "niva": "Nebulosa"
+        },
+        {
+          "nyckel": "ett-varv",
+          "beskrivning": "Ett varv bort",
+          "villkor": "v == 480 or v == 600 or v == -480 or v == -600",
+          "exempel": [
+            "480",
+            "600",
+            "-480",
+            "-600"
+          ],
+          "niva": "Pulsar"
+        }
+      ],
+      "standardniva": "En på miljonen",
+      "allman_losning": "$v = \\pm 120^\\circ + n\\cdot 360^\\circ$",
+      "formelblad": "Trigonometriska funktionsvärden: $\\cos 120^\\circ = -\\frac{1}{2}$ (de andra lösningarna får du med symmetri, det står inte på formelbladet)",
+      "test": {
+        "ratt": [
+          {
+            "svar": "120",
+            "klass": "andra-kvadranten"
+          },
+          {
+            "svar": "240",
+            "klass": "tredje-kvadranten"
+          },
+          {
+            "svar": "-120°",
+            "klass": "negativ"
+          },
+          {
+            "svar": "acos(-1/2)",
+            "klass": "andra-kvadranten"
+          },
+          {
+            "svar": "600",
+            "klass": "ett-varv"
+          },
+          {
+            "svar": "120+3*360",
+            "klass": null
+          },
+          {
+            "svar": "-240-720",
+            "klass": null
+          },
+          {
+            "svar": "240+360*50",
+            "klass": "rymdskrot"
+          }
+        ],
+        "fel": [
+          "60",
+          "-60",
+          "150",
+          "300",
+          "2*pi/3",
+          "119.99",
+          "0,5"
+        ]
+      },
+      "formkrav": null
+    },
+    {
+      "id": "1.1-03",
+      "avsnitt": "1.1",
+      "monster": "M11",
+      "niva": "E",
+      "enhet": "grader",
+      "fraga": "Ge en vinkel $v$ i grader sådan att $\\tan v = -1$.",
+      "svar": {
+        "typ": "tal",
+        "namn": [
+          "v"
+        ]
+      },
+      "kontroll": {
+        "typ": "insättning",
+        "villkor": [
+          "tan(v) == -1"
+        ]
+      },
+      "klasser": [
+        {
+          "nyckel": "rymdskrot",
+          "beskrivning": "Mer än nio halvvarv bort",
+          "villkor": "abs(v) > 1620",
+          "exempel": [
+            "135+18000"
+          ],
+          "niva": "Rymdskrot"
+        },
+        {
+          "nyckel": "tabell",
+          "beskrivning": "Tabellvärdet 135°",
+          "villkor": "v == 135",
+          "exempel": [
+            "135"
+          ],
+          "niva": "Gatlykta"
+        },
+        {
+          "nyckel": "ett-halvvarv",
+          "beskrivning": "Ett halvt varv från 135°",
+          "villkor": "v == 315 or v == -45",
+          "exempel": [
+            "315",
+            "-45"
+          ],
+          "niva": "Stjärnbild"
+        },
+        {
+          "nyckel": "tva-halvvarv",
+          "beskrivning": "Två halva varv från 135°",
+          "villkor": "v == -225 or v == 495",
+          "exempel": [
+            "-225",
+            "495"
+          ],
+          "niva": "Nebulosa"
+        },
+        {
+          "nyckel": "tre-halvvarv",
+          "beskrivning": "Tre halva varv från 135°",
+          "villkor": "v == 675 or v == -405",
+          "exempel": [
+            "675",
+            "-405"
+          ],
+          "niva": "Pulsar"
+        }
+      ],
+      "standardniva": "En på miljonen",
+      "allman_losning": "$v = 135^\\circ + n\\cdot 180^\\circ$ (tangens har perioden $180^\\circ$)",
+      "formelblad": "Trigonometriska funktionsvärden: $\\tan 135^\\circ = -1$ (perioden $180^\\circ$ står inte på formelbladet)",
+      "test": {
+        "ratt": [
+          {
+            "svar": "135",
+            "klass": "tabell"
+          },
+          {
+            "svar": "-45",
+            "klass": "ett-halvvarv"
+          },
+          {
+            "svar": "315°",
+            "klass": "ett-halvvarv"
+          },
+          {
+            "svar": "495",
+            "klass": "tva-halvvarv"
+          },
+          {
+            "svar": "-405",
+            "klass": "tre-halvvarv"
+          },
+          {
+            "svar": "135+5*180",
+            "klass": null
+          },
+          {
+            "svar": "atan(-1)",
+            "klass": "ett-halvvarv"
+          },
+          {
+            "svar": "135+180*100",
+            "klass": "rymdskrot"
+          }
+        ],
+        "fel": [
+          "45",
+          "225",
+          "-135",
+          "3*pi/4",
+          "134.99",
+          "1",
+          "-1"
+        ]
+      },
+      "formkrav": null
+    },
+    {
+      "id": "1.1-04",
+      "avsnitt": "1.1",
+      "monster": "M12",
+      "niva": "C",
+      "enhet": "grader",
+      "fraga": "Ge en vinkel $x$ i grader sådan att $\\sin 3x = \\dfrac{\\sqrt{3}}{2}$.",
+      "svar": {
+        "typ": "tal",
+        "namn": [
+          "x"
+        ]
+      },
+      "kontroll": {
+        "typ": "insättning",
+        "villkor": [
+          "sin(3*x) == sqrt(3)/2"
+        ]
+      },
+      "klasser": [
+        {
+          "nyckel": "rymdskrot",
+          "beskrivning": "Mer än nio perioder bort",
+          "villkor": "abs(x) > 1080",
+          "exempel": [
+            "20+120*20"
+          ],
+          "niva": "Rymdskrot"
+        },
+        {
+          "nyckel": "forsta",
+          "beskrivning": "Första lösningen, 20°",
+          "villkor": "x == 20",
+          "exempel": [
+            "20"
+          ],
+          "niva": "Gatlykta"
+        },
+        {
+          "nyckel": "andra",
+          "beskrivning": "Andra lösningen, 40°",
+          "villkor": "x == 40",
+          "exempel": [
+            "40"
+          ],
+          "niva": "Stjärnbild"
+        },
+        {
+          "nyckel": "en-period",
+          "beskrivning": "En period (120°) senare",
+          "villkor": "x == 140 or x == 160",
+          "exempel": [
+            "140",
+            "160"
+          ],
+          "niva": "Nebulosa"
+        },
+        {
+          "nyckel": "tva-perioder",
+          "beskrivning": "Två perioder senare, fortfarande under 360°",
+          "villkor": "x == 260 or x == 280",
+          "exempel": [
+            "260",
+            "280"
+          ],
+          "niva": "Pulsar"
+        },
+        {
+          "nyckel": "negativ",
+          "beskrivning": "Negativ vinkel",
+          "villkor": "x < 0",
+          "exempel": [
+            "-80",
+            "-100",
+            "-200"
+          ],
+          "niva": "En på miljonen"
+        }
+      ],
+      "standardniva": "Pulsar",
+      "allman_losning": "$3x = 60^\\circ + n\\cdot 360^\\circ$ eller $3x = 120^\\circ + n\\cdot 360^\\circ$, alltså $x = 20^\\circ + n\\cdot 120^\\circ$ eller $x = 40^\\circ + n\\cdot 120^\\circ$",
+      "formelblad": "Står inte på formelbladet",
+      "test": {
+        "ratt": [
+          {
+            "svar": "20",
+            "klass": "forsta"
+          },
+          {
+            "svar": "40°",
+            "klass": "andra"
+          },
+          {
+            "svar": "160",
+            "klass": "en-period"
+          },
+          {
+            "svar": "260",
+            "klass": "tva-perioder"
+          },
+          {
+            "svar": "-100",
+            "klass": "negativ"
+          },
+          {
+            "svar": "20+120*4",
+            "klass": null
+          },
+          {
+            "svar": "40+120*30",
+            "klass": "rymdskrot"
+          }
+        ],
+        "fel": [
+          "60",
+          "120",
+          "80",
+          "100",
+          "pi/9",
+          "20.001",
+          "19.9"
+        ]
+      },
+      "formkrav": null
+    },
+    {
+      "id": "1.1-05",
+      "avsnitt": "1.1",
+      "monster": "M12",
+      "niva": "A",
+      "enhet": "grader",
+      "fraga": "Ge ett tal $k > 0$ så att ekvationen $\\sin kx = \\dfrac{1}{2}$ har exakt sex lösningar i intervallet $0^\\circ \\le x < 360^\\circ$.",
+      "svar": {
+        "typ": "tal",
+        "namn": [
+          "k"
+        ]
+      },
+      "kontroll": {
+        "typ": "insättning",
+        "villkor": [
+          "k > 29/12",
+          "k <= 37/12"
+        ]
+      },
+      "klasser": [
+        {
+          "nyckel": "tre",
+          "beskrivning": "k = 3, tre perioder",
+          "villkor": "k == 3",
+          "exempel": [
+            "3"
+          ],
+          "niva": "Gatlykta"
+        },
+        {
+          "nyckel": "ovre-gransen",
+          "beskrivning": "Exakt övre gränsen 37/12",
+          "villkor": "k == 37/12",
+          "exempel": [
+            "37/12"
+          ],
+          "niva": "En på miljonen"
+        },
+        {
+          "nyckel": "fem-halva",
+          "beskrivning": "k = 5/2",
+          "villkor": "k == 5/2",
+          "exempel": [
+            "5/2"
+          ],
+          "niva": "Stjärnbild"
+        },
+        {
+          "nyckel": "nara-undre",
+          "beskrivning": "Strax över undre gränsen 29/12",
+          "villkor": "k < 2.5",
+          "exempel": [
+            "2.42",
+            "29/12+1/100"
+          ],
+          "niva": "Pulsar"
+        }
+      ],
+      "standardniva": "Nebulosa",
+      "allman_losning": "$kx = 30^\\circ + n\\cdot 360^\\circ$ eller $kx = 150^\\circ + n\\cdot 360^\\circ$. När $0 \\le x < 360^\\circ$ är $0 \\le kx < 360k$. Lösningarna i $kx$ är $30, 150, 390, 510, 750, 870, 1110, \\ldots$ grader. Exakt sex lösningar betyder $870 < 360k \\le 1110$, alltså $\\frac{29}{12} < k \\le \\frac{37}{12}$.",
+      "formelblad": "Står inte på formelbladet",
+      "test": {
+        "ratt": [
+          {
+            "svar": "3",
+            "klass": "tre"
+          },
+          {
+            "svar": "37/12",
+            "klass": "ovre-gransen"
+          },
+          {
+            "svar": "2,5",
+            "klass": "fem-halva"
+          },
+          {
+            "svar": "2.45",
+            "klass": "nara-undre"
+          },
+          {
+            "svar": "e",
+            "klass": null
+          },
+          {
+            "svar": "2.9",
+            "klass": null
+          }
+        ],
+        "fel": [
+          "29/12",
+          "2",
+          "4",
+          "3.1",
+          "-3",
+          "37/12+0.001",
+          "pi"
+        ]
+      },
+      "formkrav": null
+    },
+    {
+      "id": "1.2-01",
+      "avsnitt": "1.2",
+      "monster": "M14",
+      "niva": "E",
+      "enhet": "grader",
+      "fraga": "Ge ett uttryck i $x$ som är lika med $\\cos 2x$ för alla $x$. Uttrycket får inte innehålla $\\cos 2x$.",
+      "svar": {
+        "typ": "funktion",
+        "namn": "f",
+        "variabel": "x"
+      },
+      "kontroll": {
+        "typ": "insättning",
+        "for_alla": [
+          {
+            "villkor": "f(x) == cos(2*x)",
+            "intervall": [
+              -360,
+              360
+            ]
+          }
+        ],
+        "forbjudet": [
+          "cos\\(2\\*?x\\)",
+          "cos\\(x\\*?2\\)"
+        ]
+      },
+      "klasser": [
+        {
+          "nyckel": "forkladnad",
+          "beskrivning": "Bara cos 2x i förklädnad",
+          "monster": "cos\\((2x[+-]|-2x|x\\+x)",
+          "exempel": [
+            "cos(2x+360)",
+            "cos(x+x)"
+          ],
+          "niva": "Rymdskrot"
+        },
+        {
+          "nyckel": "fjardegrad",
+          "beskrivning": "Konjugatregeln baklänges: cos⁴x − sin⁴x",
+          "monster": "\\^4",
+          "exempel": [
+            "cos(x)^4-sin(x)^4"
+          ],
+          "niva": "En på miljonen"
+        },
+        {
+          "nyckel": "tangens",
+          "beskrivning": "Uttryckt i tan x",
+          "monster": "tan",
+          "exempel": [
+            "(1-tan(x)^2)/(1+tan(x)^2)"
+          ],
+          "niva": "En på miljonen"
+        },
+        {
+          "nyckel": "faktoriserad",
+          "beskrivning": "Faktoriserad form",
+          "monster": "\\(cos\\(x\\)[+-]sin\\(x\\)\\)\\(cos\\(x\\)[+-]sin\\(x\\)\\)",
+          "exempel": [
+            "(cos(x)-sin(x))(cos(x)+sin(x))"
+          ],
+          "niva": "Pulsar"
+        },
+        {
+          "nyckel": "form-1",
+          "beskrivning": "Formelbladets form (1): cos²x − sin²x",
+          "monster": "^cos\\(x\\)\\^2-sin\\(x\\)\\^2$",
+          "exempel": [
+            "cos(x)^2-sin(x)^2"
+          ],
+          "niva": "Gatlykta"
+        },
+        {
+          "nyckel": "form-2-3",
+          "beskrivning": "Formelbladets form (2) eller (3)",
+          "monster": "^(2cos\\(x\\)\\^2-1|1-2sin\\(x\\)\\^2)$",
+          "exempel": [
+            "2cos(x)^2-1",
+            "1-2sin(x)^2"
+          ],
+          "niva": "Stjärnbild"
+        },
+        {
+          "nyckel": "sinus",
+          "beskrivning": "Skrivet med sinus av en annan vinkel",
+          "monster": "^sin\\(",
+          "exempel": [
+            "sin(90-2x)",
+            "sin(2x+90)"
+          ],
+          "niva": "Nebulosa"
+        }
+      ],
+      "standardniva": "Nebulosa",
+      "allman_losning": "$\\cos 2x = \\cos^2 x - \\sin^2 x = 2\\cos^2 x - 1 = 1 - 2\\sin^2 x$",
+      "formelblad": "Trigonometriska formler: $\\cos 2v$ (tre former)",
+      "test": {
+        "ratt": [
+          {
+            "svar": "cos^2 x - sin^2 x",
+            "klass": "form-1"
+          },
+          {
+            "svar": "1 - 2sin²x",
+            "klass": "form-2-3"
+          },
+          {
+            "svar": "2cos(x)^2-1",
+            "klass": "form-2-3"
+          },
+          {
+            "svar": "cos^4 x - sin^4 x",
+            "klass": "fjardegrad"
+          },
+          {
+            "svar": "(cos x - sin x)(cos x + sin x)",
+            "klass": "faktoriserad"
+          },
+          {
+            "svar": "sin(90-2x)",
+            "klass": "sinus"
+          },
+          {
+            "svar": "cos(2x+360)",
+            "klass": "forkladnad"
+          },
+          {
+            "svar": "(1-tan(x)^2)/(1+tan(x)^2)",
+            "klass": "tangens"
+          },
+          {
+            "svar": "cos(x)^2-sin(x)^2+0",
+            "klass": null
+          },
+          {
+            "svar": "2cos(x)^2 - cos(x)^2 - sin(x)^2",
+            "klass": null
+          }
+        ],
+        "fel": [
+          "cos(2x)",
+          "cos(2*x)",
+          "1-sin(x)^2",
+          "2cos(x)^2+1",
+          "cos(x)^2+sin(x)^2",
+          "2cos(x)",
+          "1-2sin(x)^2+0.001"
+        ]
+      },
+      "formkrav": null
+    },
+    {
+      "id": "1.2-02",
+      "avsnitt": "1.2",
+      "monster": "M15",
+      "niva": "E",
+      "enhet": "grader",
+      "fraga": "Ge två vinklar $u$ och $v$ i grader sådana att $\\sin u\\cos v + \\cos u\\sin v = \\dfrac{1}{2}$.",
+      "svar": {
+        "typ": "tal",
+        "namn": [
+          "u",
+          "v"
+        ]
+      },
+      "kontroll": {
+        "typ": "insättning",
+        "villkor": [
+          "sin(u)*cos(v) + cos(u)*sin(v) == 1/2"
+        ]
+      },
+      "klasser": [
+        {
+          "nyckel": "rymdskrot",
+          "beskrivning": "Någon vinkel mer än fyra varv bort",
+          "villkor": "abs(u) > 1620 or abs(v) > 1620",
+          "exempel": [
+            "u = 3600, v = 30"
+          ],
+          "niva": "Rymdskrot"
+        },
+        {
+          "nyckel": "summa-30",
+          "beskrivning": "u + v = 30° med positiva vinklar",
+          "villkor": "u + v == 30 and u >= 0 and v >= 0",
+          "exempel": [
+            "u = 10, v = 20",
+            "u = 0, v = 30"
+          ],
+          "niva": "Gatlykta"
+        },
+        {
+          "nyckel": "summa-150",
+          "beskrivning": "u + v = 150° med positiva vinklar",
+          "villkor": "u + v == 150 and u >= 0 and v >= 0",
+          "exempel": [
+            "u = 100, v = 50"
+          ],
+          "niva": "Stjärnbild"
+        },
+        {
+          "nyckel": "negativ",
+          "beskrivning": "Summan 30° eller 150° med en negativ vinkel",
+          "villkor": "u + v == 30 or u + v == 150",
+          "exempel": [
+            "u = -30, v = 60"
+          ],
+          "niva": "Nebulosa"
+        },
+        {
+          "nyckel": "ett-varv",
+          "beskrivning": "Summan ett varv bort, 390° eller 510°",
+          "villkor": "u + v == 390 or u + v == 510",
+          "exempel": [
+            "u = 200, v = 190"
+          ],
+          "niva": "Pulsar"
+        }
+      ],
+      "standardniva": "En på miljonen",
+      "allman_losning": "Vänsterledet är $\\sin(u+v)$, så $u + v = 30^\\circ + n\\cdot 360^\\circ$ eller $u + v = 150^\\circ + n\\cdot 360^\\circ$",
+      "formelblad": "Trigonometriska formler: $\\sin(u + v) = \\sin u\\cos v + \\cos u\\sin v$",
+      "test": {
+        "ratt": [
+          {
+            "svar": "u = 10, v = 20",
+            "klass": "summa-30"
+          },
+          {
+            "svar": "15; 15",
+            "klass": "summa-30"
+          },
+          {
+            "svar": "u=100, v=50",
+            "klass": "summa-150"
+          },
+          {
+            "svar": "u = -30, v = 60",
+            "klass": "negativ"
+          },
+          {
+            "svar": "u=200, v=190",
+            "klass": "ett-varv"
+          },
+          {
+            "svar": "u=-105, v=-105",
+            "klass": null
+          },
+          {
+            "svar": {
+              "u": "75",
+              "v": "75"
+            },
+            "klass": "summa-150"
+          },
+          {
+            "svar": "u = 3600, v = 30",
+            "klass": "rymdskrot"
+          }
+        ],
+        "fel": [
+          "u = 10, v = 10",
+          "u=30, v=30",
+          "u=pi/12, v=pi/12",
+          "u=15.001, v=15",
+          "u = 0.5, v = 0",
+          "u=45, v=45"
+        ]
+      },
+      "formkrav": null
+    },
+    {
+      "id": "1.2-03",
+      "avsnitt": "1.2",
+      "monster": "M13",
+      "niva": "C",
+      "enhet": "grader",
+      "fraga": "Ge en lösning i grader till ekvationen $\\sin 2x = \\cos x$.",
+      "svar": {
+        "typ": "tal",
+        "namn": [
+          "x"
+        ]
+      },
+      "kontroll": {
+        "typ": "insättning",
+        "villkor": [
+          "sin(2*x) == cos(x)"
+        ]
+      },
+      "klasser": [
+        {
+          "nyckel": "rymdskrot",
+          "beskrivning": "Mer än fyra varv bort",
+          "villkor": "abs(x) > 1620",
+          "exempel": [
+            "30+3600"
+          ],
+          "niva": "Rymdskrot"
+        },
+        {
+          "nyckel": "trettio",
+          "beskrivning": "x = 30°",
+          "villkor": "x == 30",
+          "exempel": [
+            "30"
+          ],
+          "niva": "Gatlykta"
+        },
+        {
+          "nyckel": "hundrafemtio",
+          "beskrivning": "x = 150°",
+          "villkor": "x == 150",
+          "exempel": [
+            "150"
+          ],
+          "niva": "Stjärnbild"
+        },
+        {
+          "nyckel": "cos-noll",
+          "beskrivning": "Lösningen där cos x = 0, som försvinner om man delar med cos x",
+          "villkor": "heltal((x - 90)/180)",
+          "exempel": [
+            "90",
+            "270",
+            "-90",
+            "450"
+          ],
+          "niva": "Pulsar"
+        }
+      ],
+      "standardniva": "Nebulosa",
+      "allman_losning": "$2\\sin x\\cos x = \\cos x \\Leftrightarrow \\cos x\\,(2\\sin x - 1) = 0$. Alltså $x = 90^\\circ + n\\cdot 180^\\circ$, $x = 30^\\circ + n\\cdot 360^\\circ$ eller $x = 150^\\circ + n\\cdot 360^\\circ$",
+      "formelblad": "Trigonometriska formler: $\\sin 2v = 2\\sin v\\cos v$",
+      "test": {
+        "ratt": [
+          {
+            "svar": "30",
+            "klass": "trettio"
+          },
+          {
+            "svar": "150°",
+            "klass": "hundrafemtio"
+          },
+          {
+            "svar": "90",
+            "klass": "cos-noll"
+          },
+          {
+            "svar": "-270",
+            "klass": "cos-noll"
+          },
+          {
+            "svar": "390",
+            "klass": null
+          },
+          {
+            "svar": "-210",
+            "klass": null
+          },
+          {
+            "svar": "30+360*9",
+            "klass": "rymdskrot"
+          }
+        ],
+        "fel": [
+          "60",
+          "45",
+          "0",
+          "180",
+          "pi/6",
+          "29.999",
+          "120"
+        ]
+      },
+      "formkrav": null
+    },
+    {
+      "id": "1.2-04",
+      "avsnitt": "1.2",
+      "monster": "M15",
+      "niva": "C",
+      "enhet": "grader",
+      "fraga": "Ge en vinkel $v$ i grader sådan att $\\sin v\\cos v = \\dfrac{1}{4}$.",
+      "svar": {
+        "typ": "tal",
+        "namn": [
+          "v"
+        ]
+      },
+      "kontroll": {
+        "typ": "insättning",
+        "villkor": [
+          "sin(v)*cos(v) == 1/4"
+        ]
+      },
+      "klasser": [
+        {
+          "nyckel": "rymdskrot",
+          "beskrivning": "Mer än fyra varv bort",
+          "villkor": "abs(v) > 1620",
+          "exempel": [
+            "15+3600"
+          ],
+          "niva": "Rymdskrot"
+        },
+        {
+          "nyckel": "femton",
+          "beskrivning": "v = 15°",
+          "villkor": "v == 15",
+          "exempel": [
+            "15"
+          ],
+          "niva": "Gatlykta"
+        },
+        {
+          "nyckel": "sjuttiofem",
+          "beskrivning": "v = 75°",
+          "villkor": "v == 75",
+          "exempel": [
+            "75"
+          ],
+          "niva": "Stjärnbild"
+        },
+        {
+          "nyckel": "halvt-varv",
+          "beskrivning": "Ett halvt varv senare: 195° eller 255°",
+          "villkor": "v == 195 or v == 255",
+          "exempel": [
+            "195",
+            "255"
+          ],
+          "niva": "Nebulosa"
+        },
+        {
+          "nyckel": "negativ",
+          "beskrivning": "Negativ vinkel inom ett varv",
+          "villkor": "v < 0 and v > -360",
+          "exempel": [
+            "-105",
+            "-165",
+            "-285",
+            "-345"
+          ],
+          "niva": "Pulsar"
+        }
+      ],
+      "standardniva": "En på miljonen",
+      "allman_losning": "$\\sin v\\cos v = \\frac{1}{2}\\sin 2v = \\frac{1}{4} \\Leftrightarrow \\sin 2v = \\frac{1}{2}$, så $v = 15^\\circ + n\\cdot 180^\\circ$ eller $v = 75^\\circ + n\\cdot 180^\\circ$",
+      "formelblad": "Trigonometriska formler: $\\sin 2v = 2\\sin v\\cos v$",
+      "test": {
+        "ratt": [
+          {
+            "svar": "15",
+            "klass": "femton"
+          },
+          {
+            "svar": "75°",
+            "klass": "sjuttiofem"
+          },
+          {
+            "svar": "255",
+            "klass": "halvt-varv"
+          },
+          {
+            "svar": "-165",
+            "klass": "negativ"
+          },
+          {
+            "svar": "375",
+            "klass": null
+          },
+          {
+            "svar": "15-360*2",
+            "klass": null
+          },
+          {
+            "svar": "asin(1/2)/2",
+            "klass": "femton"
+          },
+          {
+            "svar": "75+180*30",
+            "klass": "rymdskrot"
+          }
+        ],
+        "fel": [
+          "30",
+          "45",
+          "7.5",
+          "150",
+          "pi/12",
+          "15.0001",
+          "105"
+        ]
+      },
+      "formkrav": null
+    },
+    {
+      "id": "1.2-05",
+      "avsnitt": "1.2",
+      "monster": "M15",
+      "niva": "C",
+      "enhet": "grader",
+      "fraga": "Ge en vinkel $v$ i grader sådan att $\\cos v = \\dfrac{\\sqrt{6} + \\sqrt{2}}{4}$.",
+      "svar": {
+        "typ": "tal",
+        "namn": [
+          "v"
+        ]
+      },
+      "kontroll": {
+        "typ": "insättning",
+        "villkor": [
+          "cos(v) == (sqrt(6) + sqrt(2))/4"
+        ]
+      },
+      "klasser": [
+        {
+          "nyckel": "rymdskrot",
+          "beskrivning": "Mer än fyra varv bort",
+          "villkor": "abs(v) > 1620",
+          "exempel": [
+            "15+3600"
+          ],
+          "niva": "Rymdskrot"
+        },
+        {
+          "nyckel": "femton",
+          "beskrivning": "v = 15° = 45° − 30°",
+          "villkor": "v == 15",
+          "exempel": [
+            "15"
+          ],
+          "niva": "Gatlykta"
+        },
+        {
+          "nyckel": "minus-femton",
+          "beskrivning": "v = −15°",
+          "villkor": "v == -15",
+          "exempel": [
+            "-15"
+          ],
+          "niva": "Stjärnbild"
+        },
+        {
+          "nyckel": "trehundrafyrtiofem",
+          "beskrivning": "v = 345°",
+          "villkor": "v == 345",
+          "exempel": [
+            "345"
+          ],
+          "niva": "Nebulosa"
+        },
+        {
+          "nyckel": "ett-varv",
+          "beskrivning": "Ett varv bort",
+          "villkor": "v == 375 or v == -345 or v == -375 or v == 705",
+          "exempel": [
+            "375",
+            "-345",
+            "-375",
+            "705"
+          ],
+          "niva": "Pulsar"
+        }
+      ],
+      "standardniva": "En på miljonen",
+      "allman_losning": "$\\cos(45^\\circ - 30^\\circ) = \\cos 45^\\circ\\cos 30^\\circ + \\sin 45^\\circ\\sin 30^\\circ = \\frac{\\sqrt{6}+\\sqrt{2}}{4}$, så $v = \\pm 15^\\circ + n\\cdot 360^\\circ$",
+      "formelblad": "Trigonometriska formler: $\\cos(u - v) = \\cos u\\cos v + \\sin u\\sin v$",
+      "test": {
+        "ratt": [
+          {
+            "svar": "15",
+            "klass": "femton"
+          },
+          {
+            "svar": "45-30",
+            "klass": "femton"
+          },
+          {
+            "svar": "-15°",
+            "klass": "minus-femton"
+          },
+          {
+            "svar": "345",
+            "klass": "trehundrafyrtiofem"
+          },
+          {
+            "svar": "375",
+            "klass": "ett-varv"
+          },
+          {
+            "svar": "15+720",
+            "klass": null
+          },
+          {
+            "svar": "-15+360*20",
+            "klass": "rymdskrot"
+          }
+        ],
+        "fel": [
+          "75",
+          "105",
+          "165",
+          "pi/12",
+          "14.99",
+          "30",
+          "-75"
+        ]
+      },
+      "formkrav": null
+    },
+    {
+      "id": "1.2-06",
+      "avsnitt": "1.2",
+      "monster": "M15",
+      "niva": "A",
+      "enhet": "ingen",
+      "fraga": "Ge ett tal $a$ sådant att ekvationen $\\sin x\\cos x = a$ saknar lösning.",
+      "svar": {
+        "typ": "tal",
+        "namn": [
+          "a"
+        ]
+      },
+      "kontroll": {
+        "typ": "insättning",
+        "villkor": [
+          "abs(a) > 1/2"
+        ]
+      },
+      "klasser": [
+        {
+          "nyckel": "rymdskrot",
+          "beskrivning": "Orimligt stort tal",
+          "villkor": "abs(a) > 1000",
+          "exempel": [
+            "10^6"
+          ],
+          "niva": "Rymdskrot"
+        },
+        {
+          "nyckel": "ett",
+          "beskrivning": "a = 1",
+          "villkor": "a == 1",
+          "exempel": [
+            "1"
+          ],
+          "niva": "Gatlykta"
+        },
+        {
+          "nyckel": "stort",
+          "beskrivning": "a > 1",
+          "villkor": "a > 1",
+          "exempel": [
+            "2",
+            "7/2"
+          ],
+          "niva": "Stjärnbild"
+        },
+        {
+          "nyckel": "strax-over",
+          "beskrivning": "1/2 < a < 1, utnyttjar att största värdet är 1/2",
+          "villkor": "a > 1/2 and a < 1",
+          "exempel": [
+            "3/4",
+            "0.6"
+          ],
+          "niva": "Nebulosa"
+        },
+        {
+          "nyckel": "negativ-stor",
+          "beskrivning": "a ≤ −1",
+          "villkor": "a <= -1",
+          "exempel": [
+            "-1",
+            "-5"
+          ],
+          "niva": "Pulsar"
+        },
+        {
+          "nyckel": "negativ-nara",
+          "beskrivning": "−1 < a < −1/2, båda gränserna förstådda",
+          "villkor": "a < -1/2 and a > -1",
+          "exempel": [
+            "-3/4"
+          ],
+          "niva": "En på miljonen"
+        }
+      ],
+      "standardniva": "Stjärnbild",
+      "allman_losning": "$\\sin x\\cos x = \\frac{1}{2}\\sin 2x$ har värdemängden $-\\frac{1}{2} \\le \\frac{1}{2}\\sin 2x \\le \\frac{1}{2}$. Ekvationen saknar lösning precis när $|a| > \\frac{1}{2}$",
+      "formelblad": "Trigonometriska formler: $\\sin 2v = 2\\sin v\\cos v$",
+      "test": {
+        "ratt": [
+          {
+            "svar": "1",
+            "klass": "ett"
+          },
+          {
+            "svar": "2",
+            "klass": "stort"
+          },
+          {
+            "svar": "3/4",
+            "klass": "strax-over"
+          },
+          {
+            "svar": "0,6",
+            "klass": "strax-over"
+          },
+          {
+            "svar": "-2",
+            "klass": "negativ-stor"
+          },
+          {
+            "svar": "-0.75",
+            "klass": "negativ-nara"
+          },
+          {
+            "svar": "10^9",
+            "klass": "rymdskrot"
+          },
+          {
+            "svar": "1/sqrt(2)",
+            "klass": "strax-over"
+          }
+        ],
+        "fel": [
+          "1/2",
+          "0",
+          "1/4",
+          "-1/2",
+          "0.4",
+          "i",
+          "sqrt(2)/4"
+        ]
+      },
+      "formkrav": null
+    },
+    {
+      "id": "1.3-01",
+      "avsnitt": "1.3",
+      "monster": "M17",
+      "niva": "E",
+      "enhet": "grader",
+      "fraga": "Ge en funktion $f(x)$ som har perioden $120^\\circ$.",
+      "svar": {
+        "typ": "funktion",
+        "namn": "f",
+        "variabel": "x"
+      },
+      "kontroll": {
+        "typ": "grafegenskap",
+        "villkor": [
+          "period_ok(f, 120)"
+        ]
+      },
+      "klasser": [
+        {
+          "nyckel": "tangens",
+          "beskrivning": "Tangens, som har perioden 180°/k",
+          "monster": "tan",
+          "exempel": [
+            "tan(3x/2)"
+          ],
+          "niva": "Pulsar"
+        },
+        {
+          "nyckel": "summa",
+          "beskrivning": "Summa av flera trigonometriska termer",
+          "monster": "(sin|cos).*(sin|cos)",
+          "exempel": [
+            "sin(3x)+cos(6x)"
+          ],
+          "niva": "En på miljonen"
+        },
+        {
+          "nyckel": "rymdskrot",
+          "beskrivning": "Jättestor konstant",
+          "villkor": "abs(f(7)) > 1000",
+          "exempel": [
+            "sin(3x)+10^6"
+          ],
+          "niva": "Rymdskrot"
+        },
+        {
+          "nyckel": "sin3x",
+          "beskrivning": "sin 3x",
+          "monster": "^sin\\(3x\\)$",
+          "exempel": [
+            "sin(3x)"
+          ],
+          "niva": "Gatlykta"
+        },
+        {
+          "nyckel": "cos3x",
+          "beskrivning": "cos 3x",
+          "monster": "^cos\\(3x\\)$",
+          "exempel": [
+            "cos(3x)"
+          ],
+          "niva": "Stjärnbild"
+        }
+      ],
+      "standardniva": "Nebulosa",
+      "allman_losning": "$\\sin kx$ och $\\cos kx$ har perioden $\\frac{360^\\circ}{k}$, så $k = 3$. Amplitud, förskjutning och konstant ändrar inte perioden. $\\tan kx$ har perioden $\\frac{180^\\circ}{k}$",
+      "formelblad": "Står inte på formelbladet",
+      "test": {
+        "ratt": [
+          {
+            "svar": "sin(3x)",
+            "klass": "sin3x"
+          },
+          {
+            "svar": "cos 3x",
+            "klass": "cos3x"
+          },
+          {
+            "svar": "5sin(3x - 20) + 2",
+            "klass": null
+          },
+          {
+            "svar": "tan(1.5x)",
+            "klass": "tangens"
+          },
+          {
+            "svar": "sin(3x) + sin(6x)",
+            "klass": "summa"
+          },
+          {
+            "svar": "cos(3x)+10^6",
+            "klass": "rymdskrot"
+          },
+          {
+            "svar": "-2cos(-3x)",
+            "klass": null
+          }
+        ],
+        "fel": [
+          "sin(120x)",
+          "sin(x/3)",
+          "sin(2x)",
+          "sin(3x)^2",
+          "tan(3x)",
+          "5",
+          "sin(3.0001x)"
+        ]
+      },
+      "formkrav": null
+    },
+    {
+      "id": "1.3-02",
+      "avsnitt": "1.3",
+      "monster": "M16",
+      "niva": "C",
+      "enhet": "grader",
+      "fraga": "Ge en funktion $f(x)$ med största värdet $5$, minsta värdet $1$ och perioden $180^\\circ$.",
+      "svar": {
+        "typ": "funktion",
+        "namn": "f",
+        "variabel": "x"
+      },
+      "kontroll": {
+        "typ": "grafegenskap",
+        "villkor": [
+          "maxv(f, 0, 360) == 5",
+          "minv(f, 0, 360) == 1",
+          "period_ok(f, 180)"
+        ]
+      },
+      "klasser": [
+        {
+          "nyckel": "kvadrat",
+          "beskrivning": "Kvadrat av sin x eller cos x (dubbla vinkeln baklänges)",
+          "monster": "\\^2",
+          "exempel": [
+            "1+4sin(x)^2",
+            "5-4cos(x)^2"
+          ],
+          "niva": "En på miljonen"
+        },
+        {
+          "nyckel": "fasforskjutning",
+          "beskrivning": "Med fasförskjutning",
+          "monster": "\\(2x[+-]",
+          "exempel": [
+            "2sin(2x+30)+3"
+          ],
+          "niva": "Pulsar"
+        },
+        {
+          "nyckel": "negativ-amplitud",
+          "beskrivning": "Negativ amplitud",
+          "monster": "-2(sin|cos)",
+          "exempel": [
+            "3-2sin(2x)"
+          ],
+          "niva": "Nebulosa"
+        },
+        {
+          "nyckel": "sinus",
+          "beskrivning": "2 sin 2x + 3",
+          "monster": "sin\\(2x\\)",
+          "exempel": [
+            "2sin(2x)+3",
+            "3+2sin(2x)"
+          ],
+          "niva": "Gatlykta"
+        }
+      ],
+      "standardniva": "Stjärnbild",
+      "allman_losning": "$y = A\\sin(Bx + C) + D$ med $D = \\frac{5+1}{2} = 3$, $|A| = \\frac{5-1}{2} = 2$ och $|B| = \\frac{360^\\circ}{180^\\circ} = 2$, t.ex. $y = 2\\sin 2x + 3$. $C$ är valfritt",
+      "formelblad": "Står inte på formelbladet",
+      "test": {
+        "ratt": [
+          {
+            "svar": "2sin(2x)+3",
+            "klass": "sinus"
+          },
+          {
+            "svar": "3 + 2cos 2x",
+            "klass": null
+          },
+          {
+            "svar": "3-2sin(2x)",
+            "klass": "negativ-amplitud"
+          },
+          {
+            "svar": "2sin(2x+30)+3",
+            "klass": "fasforskjutning"
+          },
+          {
+            "svar": "1+4sin^2 x",
+            "klass": "kvadrat"
+          },
+          {
+            "svar": "5-4cos²x",
+            "klass": "kvadrat"
+          },
+          {
+            "svar": "y = 2 sin 2x + 3",
+            "klass": "sinus"
+          }
+        ],
+        "fel": [
+          "2sin(x)+3",
+          "4sin(2x)+1",
+          "2sin(2x)+3.001",
+          "3sin(2x)+2",
+          "2sin(4x)+3",
+          "sin(2x)+3"
+        ]
+      },
+      "formkrav": null
+    },
+    {
+      "id": "1.3-03",
+      "avsnitt": "1.3",
+      "monster": "M17",
+      "niva": "C",
+      "enhet": "grader",
+      "fraga": "Ge två tal $a$ och $b$ så att funktionen $f(x) = a\\sin x + b\\cos x$ har största värdet $5$.",
+      "svar": {
+        "typ": "tal",
+        "namn": [
+          "a",
+          "b"
+        ]
+      },
+      "kontroll": {
+        "typ": "grafegenskap",
+        "villkor": [
+          "sqrt(a^2 + b^2) == 5"
+        ]
+      },
+      "klasser": [
+        {
+          "nyckel": "noll",
+          "beskrivning": "En av dem är 0",
+          "villkor": "a == 0 or b == 0",
+          "exempel": [
+            "a = 0, b = 5",
+            "a = -5, b = 0"
+          ],
+          "niva": "Stjärnbild"
+        },
+        {
+          "nyckel": "tre-fyra",
+          "beskrivning": "3 och 4 (eller 4 och 3)",
+          "villkor": "a > 0 and b > 0 and heltal(a) and heltal(b)",
+          "exempel": [
+            "a = 3, b = 4",
+            "a = 4, b = 3"
+          ],
+          "niva": "Gatlykta"
+        },
+        {
+          "nyckel": "negativ-heltal",
+          "beskrivning": "Heltal med minst ett negativt",
+          "villkor": "heltal(a) and heltal(b)",
+          "exempel": [
+            "a = -3, b = 4"
+          ],
+          "niva": "Nebulosa"
+        },
+        {
+          "nyckel": "lika",
+          "beskrivning": "Lika stora belopp, 5/√2",
+          "villkor": "abs(a) == abs(b)",
+          "exempel": [
+            "a = 5/sqrt(2), b = 5/sqrt(2)"
+          ],
+          "niva": "En på miljonen"
+        }
+      ],
+      "standardniva": "Pulsar",
+      "allman_losning": "$a\\sin x + b\\cos x = c\\sin(x + v)$ med $c = \\sqrt{a^2 + b^2}$, så största värdet är $\\sqrt{a^2+b^2} = 5$. Alla punkter $(a, b)$ på cirkeln $a^2 + b^2 = 25$ fungerar",
+      "formelblad": "Trigonometriska formler: $a\\sin x + b\\cos x = c\\sin(x + v)$ där $c = \\sqrt{a^2 + b^2}$",
+      "test": {
+        "ratt": [
+          {
+            "svar": "a = 3, b = 4",
+            "klass": "tre-fyra"
+          },
+          {
+            "svar": "4; 3",
+            "klass": "tre-fyra"
+          },
+          {
+            "svar": "a=0, b=-5",
+            "klass": "noll"
+          },
+          {
+            "svar": "a = -3, b = 4",
+            "klass": "negativ-heltal"
+          },
+          {
+            "svar": "a = 1, b = sqrt(24)",
+            "klass": null
+          },
+          {
+            "svar": "a=5/sqrt(2), b=-5/sqrt(2)",
+            "klass": "lika"
+          },
+          {
+            "svar": {
+              "a": "sqrt(5)",
+              "b": "2sqrt(5)"
+            },
+            "klass": null
+          }
+        ],
+        "fel": [
+          "a=5, b=5",
+          "a=2, b=3",
+          "a=2.5, b=2.5",
+          "a=3, b=4.0001",
+          "a=1, b=4.899",
+          "a=5, b=1"
+        ]
+      },
+      "formkrav": null
+    },
+    {
+      "id": "1.3-04",
+      "avsnitt": "1.3",
+      "monster": "M16",
+      "niva": "E",
+      "enhet": "grader",
+      "fraga": "Ge ett tal $C$ (i grader) så att funktionen $y = \\sin(x + C)$ har en maxpunkt där $x = 50^\\circ$.",
+      "svar": {
+        "typ": "tal",
+        "namn": [
+          "C"
+        ]
+      },
+      "kontroll": {
+        "typ": "grafegenskap",
+        "villkor": [
+          "sin(50 + C) == 1"
+        ]
+      },
+      "klasser": [
+        {
+          "nyckel": "rymdskrot",
+          "beskrivning": "Mer än fyra varv bort",
+          "villkor": "abs(C) > 1620",
+          "exempel": [
+            "40+3600"
+          ],
+          "niva": "Rymdskrot"
+        },
+        {
+          "nyckel": "fyrtio",
+          "beskrivning": "C = 40°",
+          "villkor": "C == 40",
+          "exempel": [
+            "40"
+          ],
+          "niva": "Gatlykta"
+        },
+        {
+          "nyckel": "negativ",
+          "beskrivning": "C = −320°",
+          "villkor": "C == -320",
+          "exempel": [
+            "-320"
+          ],
+          "niva": "Nebulosa"
+        },
+        {
+          "nyckel": "ett-varv",
+          "beskrivning": "C = 400°",
+          "villkor": "C == 400",
+          "exempel": [
+            "400"
+          ],
+          "niva": "Pulsar"
+        }
+      ],
+      "standardniva": "En på miljonen",
+      "allman_losning": "Maximum när $x + C = 90^\\circ + n\\cdot 360^\\circ$. Med $x = 50^\\circ$ blir $C = 40^\\circ + n\\cdot 360^\\circ$",
+      "formelblad": "Står inte på formelbladet",
+      "test": {
+        "ratt": [
+          {
+            "svar": "40",
+            "klass": "fyrtio"
+          },
+          {
+            "svar": "40°",
+            "klass": "fyrtio"
+          },
+          {
+            "svar": "90-50",
+            "klass": "fyrtio"
+          },
+          {
+            "svar": "-320",
+            "klass": "negativ"
+          },
+          {
+            "svar": "400",
+            "klass": "ett-varv"
+          },
+          {
+            "svar": "40-720",
+            "klass": null
+          },
+          {
+            "svar": "40+360*10",
+            "klass": "rymdskrot"
+          }
+        ],
+        "fel": [
+          "50",
+          "-40",
+          "140",
+          "0.698",
+          "39.99",
+          "90",
+          "-50"
+        ]
+      },
+      "formkrav": null
+    },
+    {
+      "id": "1.3-05",
+      "avsnitt": "1.3",
+      "monster": "M16",
+      "niva": "A",
+      "enhet": "grader",
+      "fraga": "Ge en funktion $f(x)$ med största värdet $4$ och minsta värdet $-2$, där $f(30^\\circ) = 4$ och $f(90^\\circ) = -2$.",
+      "svar": {
+        "typ": "funktion",
+        "namn": "f",
+        "variabel": "x"
+      },
+      "kontroll": {
+        "typ": "grafegenskap",
+        "villkor": [
+          "f(30) == 4",
+          "f(90) == -2",
+          "maxv(f, -720, 720) == 4",
+          "minv(f, -720, 720) == -2"
+        ]
+      },
+      "klasser": [
+        {
+          "nyckel": "sinus-120",
+          "beskrivning": "3 sin 3x + 1, perioden 120°",
+          "villkor": "f(10) == 3sin(30)+1 and f(17) == 3sin(51)+1 and f(44) == 3sin(132)+1",
+          "monster": "sin",
+          "exempel": [
+            "3sin(3x)+1"
+          ],
+          "niva": "Gatlykta"
+        },
+        {
+          "nyckel": "cosinus-120",
+          "beskrivning": "Samma kurva skriven med cosinus",
+          "villkor": "f(10) == 3sin(30)+1 and f(17) == 3sin(51)+1 and f(44) == 3sin(132)+1",
+          "exempel": [
+            "1+3cos(3x-90)"
+          ],
+          "niva": "Stjärnbild"
+        },
+        {
+          "nyckel": "period-40",
+          "beskrivning": "Perioden 40°: tre gånger tätare svängning",
+          "villkor": "period_ok(f, 40)",
+          "exempel": [
+            "3sin(9x-180)+1"
+          ],
+          "niva": "Pulsar"
+        }
+      ],
+      "standardniva": "En på miljonen",
+      "allman_losning": "$D = \\frac{4 + (-2)}{2} = 1$ och $|A| = 3$. Från max i $30^\\circ$ till min i $90^\\circ$ är en halv period eller ett udda antal halva perioder: $\\frac{T}{2}(2m+1) = 60^\\circ$. Enklast $T = 120^\\circ$, $B = 3$: $f(x) = 3\\sin 3x + 1$",
+      "formelblad": "Står inte på formelbladet",
+      "test": {
+        "ratt": [
+          {
+            "svar": "3sin(3x)+1",
+            "klass": "sinus-120"
+          },
+          {
+            "svar": "1 + 3 sin 3x",
+            "klass": "sinus-120"
+          },
+          {
+            "svar": "1+3cos(3x-90)",
+            "klass": "cosinus-120"
+          },
+          {
+            "svar": "1-3cos(3x+90)",
+            "klass": "cosinus-120"
+          },
+          {
+            "svar": "3sin(9x-180)+1",
+            "klass": "period-40"
+          },
+          {
+            "svar": "3sin(15x-360)+1",
+            "klass": null
+          },
+          {
+            "svar": "1+3sin(3x)^3",
+            "klass": null
+          }
+        ],
+        "fel": [
+          "3sin(x)+1",
+          "3sin(3x)-1",
+          "3cos(3x)+1",
+          "sin(3x)+1",
+          "3sin(6x)+1",
+          "3.001sin(3x)+1"
+        ]
+      },
+      "formkrav": null
+    },
+    {
+      "id": "1.4-01",
+      "avsnitt": "1.4",
+      "monster": "M11",
+      "niva": "E",
+      "enhet": "radianer",
+      "fraga": "Ge en lösning i radianer till $\\sin x = \\dfrac{1}{2}$.",
+      "svar": {
+        "typ": "tal",
+        "namn": [
+          "x"
+        ]
+      },
+      "kontroll": {
+        "typ": "insättning",
+        "villkor": [
+          "sin(x) == 1/2"
+        ]
+      },
+      "klasser": [
+        {
+          "nyckel": "rymdskrot",
+          "beskrivning": "Mer än fyra varv bort",
+          "villkor": "abs(x) > 9pi",
+          "exempel": [
+            "pi/6+200pi"
+          ],
+          "niva": "Rymdskrot"
+        },
+        {
+          "nyckel": "forsta",
+          "beskrivning": "Första lösningen i 0 till 2π",
+          "villkor": "x == pi/6",
+          "exempel": [
+            "pi/6"
+          ],
+          "niva": "Gatlykta"
+        },
+        {
+          "nyckel": "andra",
+          "beskrivning": "Andra lösningen i 0 till 2π",
+          "villkor": "x == 5pi/6",
+          "exempel": [
+            "5pi/6"
+          ],
+          "niva": "Stjärnbild"
+        },
+        {
+          "nyckel": "negativ",
+          "beskrivning": "Negativ vinkel, ett varv bort",
+          "villkor": "x == -7pi/6 or x == -11pi/6",
+          "exempel": [
+            "-7pi/6",
+            "-11pi/6"
+          ],
+          "niva": "Nebulosa"
+        },
+        {
+          "nyckel": "ett-varv",
+          "beskrivning": "Ett varv framåt",
+          "villkor": "x == 13pi/6 or x == 17pi/6",
+          "exempel": [
+            "13pi/6",
+            "17pi/6"
+          ],
+          "niva": "Pulsar"
+        }
+      ],
+      "standardniva": "En på miljonen",
+      "allman_losning": "$x = \\frac{\\pi}{6} + n\\cdot 2\\pi$ eller $x = \\frac{5\\pi}{6} + n\\cdot 2\\pi$",
+      "formelblad": "Trigonometriska funktionsvärden: $\\sin\\frac{\\pi}{6} = \\frac{1}{2}$ (den allmänna lösningen står inte på formelbladet)",
+      "test": {
+        "ratt": [
+          {
+            "svar": "pi/6",
+            "klass": "forsta"
+          },
+          {
+            "svar": "π/6",
+            "klass": "forsta"
+          },
+          {
+            "svar": "5π/6",
+            "klass": "andra"
+          },
+          {
+            "svar": "-7*pi/6",
+            "klass": "negativ"
+          },
+          {
+            "svar": "17pi/6",
+            "klass": "ett-varv"
+          },
+          {
+            "svar": "29pi/6",
+            "klass": null
+          },
+          {
+            "svar": "-19pi/6",
+            "klass": null
+          },
+          {
+            "svar": "pi/6+200pi",
+            "klass": "rymdskrot"
+          },
+          {
+            "svar": "30*pi/180",
+            "klass": "forsta"
+          }
+        ],
+        "fel": [
+          "30",
+          "pi/3",
+          "7pi/6",
+          "-pi/6",
+          "0.5236",
+          "pi/6+0.0001"
+        ]
+      },
+      "formkrav": null
+    },
+    {
+      "id": "1.4-02",
+      "avsnitt": "1.4",
+      "monster": "M12",
+      "niva": "E",
+      "enhet": "radianer",
+      "fraga": "Ge en lösning i radianer till $\\tan x = \\sqrt{3}$.",
+      "svar": {
+        "typ": "tal",
+        "namn": [
+          "x"
+        ]
+      },
+      "kontroll": {
+        "typ": "insättning",
+        "villkor": [
+          "tan(x) == sqrt(3)"
+        ]
+      },
+      "klasser": [
+        {
+          "nyckel": "rymdskrot",
+          "beskrivning": "Mer än nio halvvarv bort",
+          "villkor": "abs(x) > 9pi",
+          "exempel": [
+            "pi/3+100pi"
+          ],
+          "niva": "Rymdskrot"
+        },
+        {
+          "nyckel": "forsta",
+          "beskrivning": "x = π/3",
+          "villkor": "x == pi/3",
+          "exempel": [
+            "pi/3"
+          ],
+          "niva": "Gatlykta"
+        },
+        {
+          "nyckel": "halvt-varv",
+          "beskrivning": "Ett halvt varv senare, 4π/3",
+          "villkor": "x == 4pi/3",
+          "exempel": [
+            "4pi/3"
+          ],
+          "niva": "Stjärnbild"
+        },
+        {
+          "nyckel": "negativ",
+          "beskrivning": "Negativ vinkel, −2π/3",
+          "villkor": "x == -2pi/3",
+          "exempel": [
+            "-2pi/3"
+          ],
+          "niva": "Nebulosa"
+        },
+        {
+          "nyckel": "ett-varv",
+          "beskrivning": "7π/3 eller −5π/3",
+          "villkor": "x == 7pi/3 or x == -5pi/3",
+          "exempel": [
+            "7pi/3",
+            "-5pi/3"
+          ],
+          "niva": "Pulsar"
+        }
+      ],
+      "standardniva": "En på miljonen",
+      "allman_losning": "$x = \\frac{\\pi}{3} + n\\cdot\\pi$ (tangens har perioden $\\pi$)",
+      "formelblad": "Trigonometriska funktionsvärden: $\\tan\\frac{\\pi}{3} = \\sqrt{3}$ (perioden står inte på formelbladet)",
+      "test": {
+        "ratt": [
+          {
+            "svar": "pi/3",
+            "klass": "forsta"
+          },
+          {
+            "svar": "4pi/3",
+            "klass": "halvt-varv"
+          },
+          {
+            "svar": "-2pi/3",
+            "klass": "negativ"
+          },
+          {
+            "svar": "7pi/3",
+            "klass": "ett-varv"
+          },
+          {
+            "svar": "atan(sqrt(3))",
+            "klass": "forsta"
+          },
+          {
+            "svar": "pi/3+5pi",
+            "klass": null
+          },
+          {
+            "svar": "pi/3-100pi",
+            "klass": "rymdskrot"
+          }
+        ],
+        "fel": [
+          "60",
+          "pi/6",
+          "2pi/3",
+          "-pi/3",
+          "1.0472",
+          "sqrt(3)"
+        ]
+      },
+      "formkrav": null
+    },
+    {
+      "id": "1.4-03",
+      "avsnitt": "1.4",
+      "monster": "M18",
+      "niva": "C",
+      "enhet": "radianer",
+      "fraga": "Vattendjupet i en hamn är $d(t) = 3 + 1{,}5\\sin\\dfrac{\\pi t}{6}$ meter, där $t$ är tiden i timmar och $0 \\le t \\le 48$. Ge en tidpunkt $t$ då djupet är $3{,}75$ meter.",
+      "svar": {
+        "typ": "tal",
+        "namn": [
+          "t"
+        ]
+      },
+      "kontroll": {
+        "typ": "insättning",
+        "villkor": [
+          "3 + 1.5*sin(pi*t/6) == 3.75",
+          "t >= 0",
+          "t <= 48"
+        ]
+      },
+      "klasser": [
+        {
+          "nyckel": "forsta",
+          "beskrivning": "t = 1, första gången",
+          "villkor": "t == 1",
+          "exempel": [
+            "1"
+          ],
+          "niva": "Gatlykta"
+        },
+        {
+          "nyckel": "andra",
+          "beskrivning": "t = 5, när vattnet sjunker igen",
+          "villkor": "t == 5",
+          "exempel": [
+            "5"
+          ],
+          "niva": "Stjärnbild"
+        },
+        {
+          "nyckel": "nasta-period",
+          "beskrivning": "En period (12 h) senare",
+          "villkor": "t == 13 or t == 17",
+          "exempel": [
+            "13",
+            "17"
+          ],
+          "niva": "Nebulosa"
+        },
+        {
+          "nyckel": "andra-dygnet",
+          "beskrivning": "Under andra dygnet",
+          "villkor": "t == 25 or t == 29",
+          "exempel": [
+            "25",
+            "29"
+          ],
+          "niva": "Pulsar"
+        },
+        {
+          "nyckel": "sista",
+          "beskrivning": "Sista perioden, 37 eller 41",
+          "villkor": "t == 37 or t == 41",
+          "exempel": [
+            "37",
+            "41"
+          ],
+          "niva": "En på miljonen"
+        }
+      ],
+      "standardniva": "Stjärnbild",
+      "allman_losning": "$\\sin\\frac{\\pi t}{6} = \\frac{1}{2}$ ger $\\frac{\\pi t}{6} = \\frac{\\pi}{6} + n\\cdot 2\\pi$ eller $\\frac{5\\pi}{6} + n\\cdot 2\\pi$, alltså $t = 1 + 12n$ eller $t = 5 + 12n$. I $0 \\le t \\le 48$: $t = 1, 5, 13, 17, 25, 29, 37, 41$",
+      "formelblad": "Trigonometriska funktionsvärden: $\\sin\\frac{\\pi}{6} = \\frac{1}{2}$ (perioden och den allmänna lösningen står inte på formelbladet)",
+      "test": {
+        "ratt": [
+          {
+            "svar": "1",
+            "klass": "forsta"
+          },
+          {
+            "svar": "5",
+            "klass": "andra"
+          },
+          {
+            "svar": "17",
+            "klass": "nasta-period"
+          },
+          {
+            "svar": "25",
+            "klass": "andra-dygnet"
+          },
+          {
+            "svar": "41",
+            "klass": "sista"
+          },
+          {
+            "svar": "1+12*3",
+            "klass": "sista"
+          }
+        ],
+        "fel": [
+          "0.5",
+          "6",
+          "2",
+          "49",
+          "-11",
+          "1.0001",
+          "30",
+          "53"
+        ]
+      },
+      "formkrav": null
+    },
+    {
+      "id": "1.4-04",
+      "avsnitt": "1.4",
+      "monster": "M12",
+      "niva": "C",
+      "enhet": "radianer",
+      "fraga": "Ge en lösning i radianer till $\\cos 2x = 0$.",
+      "svar": {
+        "typ": "tal",
+        "namn": [
+          "x"
+        ]
+      },
+      "kontroll": {
+        "typ": "insättning",
+        "villkor": [
+          "cos(2*x) == 0"
+        ]
+      },
+      "klasser": [
+        {
+          "nyckel": "rymdskrot",
+          "beskrivning": "Mer än fem varv bort",
+          "villkor": "abs(x) > 10pi",
+          "exempel": [
+            "pi/4+100pi"
+          ],
+          "niva": "Rymdskrot"
+        },
+        {
+          "nyckel": "forsta",
+          "beskrivning": "x = π/4",
+          "villkor": "x == pi/4",
+          "exempel": [
+            "pi/4"
+          ],
+          "niva": "Gatlykta"
+        },
+        {
+          "nyckel": "andra",
+          "beskrivning": "x = 3π/4",
+          "villkor": "x == 3pi/4",
+          "exempel": [
+            "3pi/4"
+          ],
+          "niva": "Stjärnbild"
+        },
+        {
+          "nyckel": "ett-varv-runt",
+          "beskrivning": "−π/4, −3π/4, 5π/4 eller 7π/4",
+          "villkor": "x == -pi/4 or x == -3pi/4 or x == 5pi/4 or x == 7pi/4",
+          "exempel": [
+            "-pi/4",
+            "5pi/4",
+            "7pi/4",
+            "-3pi/4"
+          ],
+          "niva": "Nebulosa"
+        },
+        {
+          "nyckel": "inom-tva-pi",
+          "beskrivning": "Övriga inom ett varv åt båda hållen",
+          "villkor": "abs(x) <= 2pi",
+          "exempel": [
+            "-5pi/4",
+            "-7pi/4"
+          ],
+          "niva": "Pulsar"
+        }
+      ],
+      "standardniva": "En på miljonen",
+      "allman_losning": "$2x = \\frac{\\pi}{2} + n\\cdot\\pi$, alltså $x = \\frac{\\pi}{4} + n\\cdot\\frac{\\pi}{2}$",
+      "formelblad": "Står inte på formelbladet",
+      "test": {
+        "ratt": [
+          {
+            "svar": "pi/4",
+            "klass": "forsta"
+          },
+          {
+            "svar": "3pi/4",
+            "klass": "andra"
+          },
+          {
+            "svar": "5pi/4",
+            "klass": "ett-varv-runt"
+          },
+          {
+            "svar": "-7pi/4",
+            "klass": "inom-tva-pi"
+          },
+          {
+            "svar": "9pi/4",
+            "klass": null
+          },
+          {
+            "svar": "pi/4+100pi",
+            "klass": "rymdskrot"
+          },
+          {
+            "svar": "acos(0)/2",
+            "klass": "forsta"
+          }
+        ],
+        "fel": [
+          "pi/2",
+          "0",
+          "45",
+          "pi/8",
+          "0.785",
+          "pi"
+        ]
+      },
+      "formkrav": null
+    },
+    {
+      "id": "1.4-05",
+      "avsnitt": "1.4",
+      "monster": "M12",
+      "niva": "A",
+      "enhet": "radianer",
+      "fraga": "Ge ett tal $k > 0$ så att ekvationen $\\sin kx = 0$ har exakt fem lösningar i intervallet $0 \\le x \\le \\pi$.",
+      "svar": {
+        "typ": "tal",
+        "namn": [
+          "k"
+        ]
+      },
+      "kontroll": {
+        "typ": "insättning",
+        "villkor": [
+          "k >= 4",
+          "k < 5"
+        ]
+      },
+      "klasser": [
+        {
+          "nyckel": "fyra",
+          "beskrivning": "k = 4",
+          "villkor": "k == 4",
+          "exempel": [
+            "4"
+          ],
+          "niva": "Gatlykta"
+        },
+        {
+          "nyckel": "nio-halva",
+          "beskrivning": "k = 9/2",
+          "villkor": "k == 9/2",
+          "exempel": [
+            "9/2"
+          ],
+          "niva": "Stjärnbild"
+        },
+        {
+          "nyckel": "nara-fem",
+          "beskrivning": "Nästan 5, men 5 ger sex lösningar",
+          "villkor": "k > 4.99",
+          "exempel": [
+            "4.999"
+          ],
+          "niva": "En på miljonen"
+        },
+        {
+          "nyckel": "ganska-nara-fem",
+          "beskrivning": "Mellan 4,9 och 4,99",
+          "villkor": "k > 4.9",
+          "exempel": [
+            "4.95"
+          ],
+          "niva": "Pulsar"
+        }
+      ],
+      "standardniva": "Nebulosa",
+      "allman_losning": "$kx = n\\pi$ ger $x = \\frac{n\\pi}{k}$. I $0 \\le x \\le \\pi$ krävs $0 \\le n \\le k$, alltså $\\lfloor k\\rfloor + 1$ lösningar. Fem lösningar när $4 \\le k < 5$",
+      "formelblad": "Står inte på formelbladet",
+      "test": {
+        "ratt": [
+          {
+            "svar": "4",
+            "klass": "fyra"
+          },
+          {
+            "svar": "9/2",
+            "klass": "nio-halva"
+          },
+          {
+            "svar": "4.95",
+            "klass": "ganska-nara-fem"
+          },
+          {
+            "svar": "4.999",
+            "klass": "nara-fem"
+          },
+          {
+            "svar": "pi+1",
+            "klass": null
+          },
+          {
+            "svar": "sqrt(20)",
+            "klass": null
+          }
+        ],
+        "fel": [
+          "5",
+          "3",
+          "3.99",
+          "6",
+          "-4",
+          "5.0001",
+          "10/2"
+        ]
+      },
+      "formkrav": null
+    }
+  ]
+}

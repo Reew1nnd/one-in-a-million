@@ -1,0 +1,1992 @@
+{
+  "formatversion": 1,
+  "kapitel": "4 Komplexa tal",
+  "fragor": [
+    {
+      "id": "4.1-01",
+      "avsnitt": "4.1",
+      "monster": "M27",
+      "niva": "E",
+      "enhet": "ingen",
+      "fraga": "Ge ett komplext tal $z$ med $|z| = 5$.",
+      "svar": {
+        "typ": "komplext",
+        "namn": [
+          "z"
+        ]
+      },
+      "kontroll": {
+        "typ": "komplext villkor",
+        "villkor": [
+          "abs(z) == 5"
+        ]
+      },
+      "formkrav": null,
+      "klasser": [
+        {
+          "nyckel": "fem",
+          "beskrivning": "Det positiva reella talet 5",
+          "villkor": "z == 5",
+          "exempel": [
+            "5"
+          ],
+          "niva": "Gatlykta"
+        },
+        {
+          "nyckel": "pytagoras-forsta",
+          "beskrivning": "Heltalspunkt i första kvadranten, 3 + 4i eller 4 + 3i",
+          "villkor": "heltal(re(z)) and heltal(im(z)) and re(z) > 0 and im(z) > 0",
+          "exempel": [
+            "3+4i",
+            "4+3i"
+          ],
+          "niva": "Stjärnbild"
+        },
+        {
+          "nyckel": "axel",
+          "beskrivning": "På en axel: −5, 5i eller −5i",
+          "villkor": "re(z) == 0 or im(z) == 0",
+          "exempel": [
+            "-5",
+            "5i",
+            "-5i"
+          ],
+          "niva": "Stjärnbild"
+        },
+        {
+          "nyckel": "pytagoras-ovriga",
+          "beskrivning": "Heltalspunkt i andra, tredje eller fjärde kvadranten",
+          "villkor": "heltal(re(z)) and heltal(im(z))",
+          "exempel": [
+            "-3+4i",
+            "4-3i",
+            "-4-3i"
+          ],
+          "niva": "Nebulosa"
+        },
+        {
+          "nyckel": "rationell",
+          "beskrivning": "Rationell punkt som inte är heltal, t.ex. 7/5 + 24/5 i",
+          "villkor": "heltal(5525*re(z)) and heltal(5525*im(z))",
+          "exempel": [
+            "7/5+24/5*i",
+            "1.4-4.8i",
+            "25/13+60/13*i"
+          ],
+          "niva": "En på miljonen"
+        },
+        {
+          "nyckel": "fin-vinkel",
+          "beskrivning": "Argument som är en multipel av π/12, t.ex. 5(cos 60° + i sin 60°)",
+          "villkor": "heltal(arg(z)/(pi/12))",
+          "exempel": [
+            "5/2+5*sqrt(3)/2*i",
+            "5/sqrt(2)*(1+i)",
+            "5*e^(i*pi/3)"
+          ],
+          "niva": "Nebulosa"
+        }
+      ],
+      "standardniva": "Pulsar",
+      "allman_losning": "Alla $z = 5(\\cos v + i\\sin v)$, alltså alla punkter på cirkeln med radie 5 och medelpunkt i origo. Med $z = a + bi$: $a^2 + b^2 = 25$.",
+      "formelblad": "Komplexa tal: Absolutbelopp, |z| = r = √(a² + b²)",
+      "test": {
+        "ratt": [
+          {
+            "svar": "5",
+            "klass": "fem"
+          },
+          {
+            "svar": "3+4i",
+            "klass": "pytagoras-forsta"
+          },
+          {
+            "svar": "-5i",
+            "klass": "axel"
+          },
+          {
+            "svar": "4-3i",
+            "klass": "pytagoras-ovriga"
+          },
+          {
+            "svar": "1.4+4.8i",
+            "klass": "rationell"
+          },
+          {
+            "svar": "5*(cos(pi/4)+i*sin(pi/4))",
+            "klass": "fin-vinkel"
+          },
+          {
+            "svar": "5*(cos(2)+i*sin(2))",
+            "klass": null
+          },
+          {
+            "svar": "1+2*sqrt(6)*i",
+            "klass": null
+          }
+        ],
+        "fel": [
+          "3.54+3.54i",
+          "5+5i",
+          "25",
+          "3+5i",
+          "sqrt(5)",
+          "2.5+4.33i"
+        ]
+      }
+    },
+    {
+      "id": "4.1-02",
+      "avsnitt": "4.1",
+      "monster": "M27",
+      "niva": "E",
+      "enhet": "ingen",
+      "fraga": "Ge ett komplext tal $z$ med $\\operatorname{Im} z = 3$ och $|z| > 5$.",
+      "svar": {
+        "typ": "komplext",
+        "namn": [
+          "z"
+        ]
+      },
+      "kontroll": {
+        "typ": "komplext villkor",
+        "villkor": [
+          "im(z) == 3",
+          "abs(z) > 5"
+        ]
+      },
+      "formkrav": null,
+      "klasser": [
+        {
+          "nyckel": "uppblast",
+          "beskrivning": "Realdel 1000 eller längre bort",
+          "villkor": "abs(re(z)) >= 1000",
+          "exempel": [
+            "1000+3i"
+          ],
+          "niva": "Rymdskrot"
+        },
+        {
+          "nyckel": "nara-gransen",
+          "beskrivning": "|Re z| mellan 4 och 4,5, nära gränsen |z| = 5",
+          "villkor": "abs(re(z)) < 4.5",
+          "exempel": [
+            "4.1+3i",
+            "-sqrt(17)+3i"
+          ],
+          "niva": "En på miljonen"
+        },
+        {
+          "nyckel": "strax-innanfor",
+          "beskrivning": "|Re z| mellan 4,5 och 5",
+          "villkor": "abs(re(z)) < 5",
+          "exempel": [
+            "4.6+3i",
+            "-4.9+3i"
+          ],
+          "niva": "Pulsar"
+        },
+        {
+          "nyckel": "fem",
+          "beskrivning": "5 + 3i",
+          "villkor": "z == 5+3i",
+          "exempel": [
+            "5+3i"
+          ],
+          "niva": "Gatlykta"
+        },
+        {
+          "nyckel": "heltal-positiv",
+          "beskrivning": "Annan positiv heltalsrealdel",
+          "villkor": "heltal(re(z)) and re(z) > 0",
+          "exempel": [
+            "6+3i",
+            "10+3i"
+          ],
+          "niva": "Stjärnbild"
+        },
+        {
+          "nyckel": "negativ",
+          "beskrivning": "Negativ realdel",
+          "villkor": "re(z) < 0",
+          "exempel": [
+            "-5+3i",
+            "-7.5+3i"
+          ],
+          "niva": "Nebulosa"
+        }
+      ],
+      "standardniva": "Nebulosa",
+      "allman_losning": "$z = a + 3i$ med $\\sqrt{a^2 + 9} > 5$, alltså $a^2 > 16$: $a > 4$ eller $a < -4$.",
+      "formelblad": "Komplexa tal: Absolutbelopp, |z| = r = √(a² + b²)",
+      "test": {
+        "ratt": [
+          {
+            "svar": "5+3i",
+            "klass": "fem"
+          },
+          {
+            "svar": "3i+7",
+            "klass": "heltal-positiv"
+          },
+          {
+            "svar": "-6+3i",
+            "klass": "negativ"
+          },
+          {
+            "svar": "4.01+3i",
+            "klass": "nara-gransen"
+          },
+          {
+            "svar": "sqrt(21)+3i",
+            "klass": "strax-innanfor"
+          },
+          {
+            "svar": "2*pi+3i",
+            "klass": null
+          },
+          {
+            "svar": "5000+3*i",
+            "klass": "uppblast"
+          }
+        ],
+        "fel": [
+          "4+3i",
+          "3i",
+          "5-3i",
+          "2+3i",
+          "-4+3i",
+          "5+3"
+        ]
+      }
+    },
+    {
+      "id": "4.1-03",
+      "avsnitt": "4.1",
+      "monster": "M27",
+      "niva": "E",
+      "enhet": "ingen",
+      "fraga": "Ge ett komplext tal $z$ sådant att $z^2$ är ett negativt reellt tal.",
+      "svar": {
+        "typ": "komplext",
+        "namn": [
+          "z"
+        ]
+      },
+      "kontroll": {
+        "typ": "komplext villkor",
+        "villkor": [
+          "im(z^2) == 0",
+          "re(z^2) < 0"
+        ]
+      },
+      "formkrav": null,
+      "klasser": [
+        {
+          "nyckel": "uppblast",
+          "beskrivning": "|z| ≥ 1000",
+          "villkor": "abs(z) >= 1000",
+          "exempel": [
+            "1000i"
+          ],
+          "niva": "Rymdskrot"
+        },
+        {
+          "nyckel": "i",
+          "beskrivning": "z = i",
+          "villkor": "z == i",
+          "exempel": [
+            "i"
+          ],
+          "niva": "Gatlykta"
+        },
+        {
+          "nyckel": "heltal",
+          "beskrivning": "Annat heltal gånger i, t.ex. −i eller 2i",
+          "villkor": "heltal(im(z))",
+          "exempel": [
+            "-i",
+            "2i",
+            "-3i"
+          ],
+          "niva": "Stjärnbild"
+        },
+        {
+          "nyckel": "rationell",
+          "beskrivning": "Rationellt tal gånger i, t.ex. i/2",
+          "villkor": "heltal(1000*im(z))",
+          "exempel": [
+            "i/2",
+            "-1.5i"
+          ],
+          "niva": "Nebulosa"
+        }
+      ],
+      "standardniva": "Pulsar",
+      "allman_losning": "$z = bi$ med $b \\neq 0$ reellt, eftersom $(bi)^2 = -b^2 < 0$. Ett tal med realdel skild från 0 ger antingen icke-reell kvadrat eller positiv kvadrat.",
+      "formelblad": "Står inte på formelbladet (i² = −1)",
+      "test": {
+        "ratt": [
+          {
+            "svar": "i",
+            "klass": "i"
+          },
+          {
+            "svar": "-2i",
+            "klass": "heltal"
+          },
+          {
+            "svar": "i/2",
+            "klass": "rationell"
+          },
+          {
+            "svar": "sqrt(2)*i",
+            "klass": null
+          },
+          {
+            "svar": "sqrt(-3)",
+            "klass": null
+          },
+          {
+            "svar": "pi*i",
+            "klass": null
+          },
+          {
+            "svar": "1.41i",
+            "klass": "rationell"
+          }
+        ],
+        "fel": [
+          "-i^2",
+          "2",
+          "1+i",
+          "0",
+          "i^2",
+          "sqrt(2)+i"
+        ]
+      }
+    },
+    {
+      "id": "4.1-04",
+      "avsnitt": "4.1",
+      "monster": "M27",
+      "niva": "C",
+      "enhet": "ingen",
+      "fraga": "Ge ett komplext tal $w \\neq 0$ sådant att $(1 + 2i)\\,w$ är ett reellt tal.",
+      "svar": {
+        "typ": "komplext",
+        "namn": [
+          "w"
+        ]
+      },
+      "kontroll": {
+        "typ": "komplext villkor",
+        "villkor": [
+          "w != 0",
+          "im((1+2i)*w) == 0"
+        ]
+      },
+      "formkrav": null,
+      "klasser": [
+        {
+          "nyckel": "uppblast",
+          "beskrivning": "|Re w| ≥ 1000",
+          "villkor": "abs(re(w)) >= 1000",
+          "exempel": [
+            "1000-2000i"
+          ],
+          "niva": "Rymdskrot"
+        },
+        {
+          "nyckel": "konjugatet",
+          "beskrivning": "Konjugatet 1 − 2i",
+          "villkor": "w == 1-2i",
+          "exempel": [
+            "1-2i"
+          ],
+          "niva": "Gatlykta"
+        },
+        {
+          "nyckel": "inversen",
+          "beskrivning": "w = 1/(1 + 2i), så att produkten blir 1",
+          "villkor": "w == 1/(1+2i)",
+          "exempel": [
+            "1/(1+2i)",
+            "1/5-2/5*i"
+          ],
+          "niva": "Pulsar"
+        },
+        {
+          "nyckel": "heltal",
+          "beskrivning": "Annat heltal gånger 1 − 2i",
+          "villkor": "heltal(re(w))",
+          "exempel": [
+            "-1+2i",
+            "2-4i",
+            "3-6i"
+          ],
+          "niva": "Stjärnbild"
+        }
+      ],
+      "standardniva": "Nebulosa",
+      "allman_losning": "$w = t(1 - 2i)$ för alla reella $t \\neq 0$, eftersom $(1+2i)(1-2i) = 5$.",
+      "formelblad": "Komplexa tal: Konjugat, z̄ = a − bi",
+      "test": {
+        "ratt": [
+          {
+            "svar": "1-2i",
+            "klass": "konjugatet"
+          },
+          {
+            "svar": "-2+4i",
+            "klass": "heltal"
+          },
+          {
+            "svar": "(1-2i)/5",
+            "klass": "inversen"
+          },
+          {
+            "svar": "0.5-i",
+            "klass": null
+          },
+          {
+            "svar": "sqrt(2)*(1-2i)",
+            "klass": null
+          },
+          {
+            "svar": "5000-10000i",
+            "klass": "uppblast"
+          }
+        ],
+        "fel": [
+          "0",
+          "1+2i",
+          "2-i",
+          "1-2.0001i",
+          "i",
+          "-1-2i"
+        ]
+      }
+    },
+    {
+      "id": "4.1-05",
+      "avsnitt": "4.1",
+      "monster": "M36",
+      "niva": "C",
+      "enhet": "ingen",
+      "fraga": "Ge ett komplext tal $z$ som inte är reellt och som uppfyller $z \\cdot \\bar{z} = z + \\bar{z}$.",
+      "svar": {
+        "typ": "komplext",
+        "namn": [
+          "z"
+        ]
+      },
+      "kontroll": {
+        "typ": "komplext villkor",
+        "villkor": [
+          "im(z) != 0",
+          "z*conj(z) == z + conj(z)"
+        ]
+      },
+      "formkrav": null,
+      "klasser": [
+        {
+          "nyckel": "ett-plus-minus-i",
+          "beskrivning": "1 + i eller 1 − i",
+          "villkor": "re(z) == 1",
+          "exempel": [
+            "1+i",
+            "1-i"
+          ],
+          "niva": "Gatlykta"
+        },
+        {
+          "nyckel": "rationell",
+          "beskrivning": "Rationell punkt på cirkeln, t.ex. 8/5 + 4/5 i",
+          "villkor": "heltal(5525*re(z)) and heltal(5525*im(z))",
+          "exempel": [
+            "8/5+4/5*i",
+            "2/5-4/5*i",
+            "1/5+3/5*i"
+          ],
+          "niva": "En på miljonen"
+        },
+        {
+          "nyckel": "fin-vinkel",
+          "beskrivning": "Punkt på cirkeln i en vinkel som är en multipel av 15° från medelpunkten 1, t.ex. 1/2 + (√3/2) i",
+          "villkor": "heltal(arg(z-1)/(pi/12))",
+          "exempel": [
+            "1/2+sqrt(3)/2*i",
+            "3/2-sqrt(3)/2*i",
+            "1+sqrt(2)/2*(1+i)"
+          ],
+          "niva": "Nebulosa"
+        }
+      ],
+      "standardniva": "Pulsar",
+      "allman_losning": "Med $z = a + bi$: $a^2 + b^2 = 2a$, alltså $(a-1)^2 + b^2 = 1$. Alla punkter på cirkeln med medelpunkt $1$ och radie $1$ utom $0$ och $2$, dvs. $z = 1 + \\cos v + i\\sin v$ med $\\sin v \\neq 0$.",
+      "formelblad": "Komplexa tal: Konjugat och Absolutbelopp (z·z̄ = |z|²)",
+      "test": {
+        "ratt": [
+          {
+            "svar": "1+i",
+            "klass": "ett-plus-minus-i"
+          },
+          {
+            "svar": "1-i",
+            "klass": "ett-plus-minus-i"
+          },
+          {
+            "svar": "8/5-4/5i",
+            "klass": "rationell"
+          },
+          {
+            "svar": "1/2+sqrt(3)/2*i",
+            "klass": "fin-vinkel"
+          },
+          {
+            "svar": "1+cos(2)+i*sin(2)",
+            "klass": null
+          },
+          {
+            "svar": "1+e^(i*pi/4)",
+            "klass": "fin-vinkel"
+          }
+        ],
+        "fel": [
+          "2",
+          "0",
+          "1+2i",
+          "i",
+          "0.5+0.866i",
+          "2+i"
+        ]
+      }
+    },
+    {
+      "id": "4.1-06",
+      "avsnitt": "4.1",
+      "monster": "M28",
+      "niva": "A",
+      "enhet": "ingen",
+      "fraga": "Ge ett komplext tal $z$ sådant att $|z - 2| = |z - 4i|$.",
+      "svar": {
+        "typ": "komplext",
+        "namn": [
+          "z"
+        ]
+      },
+      "kontroll": {
+        "typ": "komplext villkor",
+        "villkor": [
+          "abs(z-2) == abs(z-4i)"
+        ]
+      },
+      "formkrav": null,
+      "klasser": [
+        {
+          "nyckel": "uppblast",
+          "beskrivning": "|z| ≥ 1000",
+          "villkor": "abs(z) >= 1000",
+          "exempel": [
+            "1001+502i"
+          ],
+          "niva": "Rymdskrot"
+        },
+        {
+          "nyckel": "mittpunkt",
+          "beskrivning": "Mittpunkten 1 + 2i mellan 2 och 4i",
+          "villkor": "z == 1+2i",
+          "exempel": [
+            "1+2i"
+          ],
+          "niva": "Gatlykta"
+        },
+        {
+          "nyckel": "narmast-origo",
+          "beskrivning": "Punkten på linjen närmast origo, −3/5 + (6/5) i",
+          "villkor": "z == -3/5+6/5*i",
+          "exempel": [
+            "-3/5+6/5*i",
+            "-0.6+1.2i"
+          ],
+          "niva": "En på miljonen"
+        },
+        {
+          "nyckel": "axel",
+          "beskrivning": "Där linjen skär en axel: −3 eller (3/2) i",
+          "villkor": "re(z) == 0 or im(z) == 0",
+          "exempel": [
+            "-3",
+            "3/2*i"
+          ],
+          "niva": "Nebulosa"
+        },
+        {
+          "nyckel": "gitter",
+          "beskrivning": "Annan heltalspunkt, t.ex. 3 + 3i",
+          "villkor": "heltal(re(z)) and heltal(im(z))",
+          "exempel": [
+            "3+3i",
+            "-1+i",
+            "5+4i"
+          ],
+          "niva": "Stjärnbild"
+        }
+      ],
+      "standardniva": "Nebulosa",
+      "allman_losning": "Alla punkter lika långt från $2$ och $4i$, alltså mittpunktsnormalen till sträckan: med $z = a + bi$ blir $(a-2)^2 + b^2 = a^2 + (b-4)^2$, dvs. $b = \\frac{a}{2} + \\frac{3}{2}$.",
+      "formelblad": "Står inte på formelbladet (|z − w| är avståndet mellan z och w)",
+      "test": {
+        "ratt": [
+          {
+            "svar": "1+2i",
+            "klass": "mittpunkt"
+          },
+          {
+            "svar": "3+3i",
+            "klass": "gitter"
+          },
+          {
+            "svar": "-3",
+            "klass": "axel"
+          },
+          {
+            "svar": "-0.6+1.2i",
+            "klass": "narmast-origo"
+          },
+          {
+            "svar": "2+5/2*i",
+            "klass": null
+          },
+          {
+            "svar": "pi+(pi+3)/2*i",
+            "klass": null
+          }
+        ],
+        "fel": [
+          "2+4i",
+          "1+i",
+          "0",
+          "3+2i",
+          "1+2.001i",
+          "4i"
+        ]
+      }
+    },
+    {
+      "id": "4.1-07",
+      "avsnitt": "4.1",
+      "monster": "M28",
+      "niva": "E",
+      "enhet": "ingen",
+      "fraga": "Ge ett komplext tal $z$ som ligger i andra kvadranten och har $|z| < 2$.",
+      "svar": {
+        "typ": "komplext",
+        "namn": [
+          "z"
+        ]
+      },
+      "kontroll": {
+        "typ": "komplext villkor",
+        "villkor": [
+          "re(z) < 0",
+          "im(z) > 0",
+          "abs(z) < 2"
+        ]
+      },
+      "formkrav": null,
+      "klasser": [
+        {
+          "nyckel": "nara-randen",
+          "beskrivning": "Nära cirkeln |z| = 2 (|z| > 1,9)",
+          "villkor": "abs(z) > 1.9",
+          "exempel": [
+            "-1.3+1.4i",
+            "-sqrt(3.7)+0.1i"
+          ],
+          "niva": "Pulsar"
+        },
+        {
+          "nyckel": "minus-ett-plus-i",
+          "beskrivning": "−1 + i",
+          "villkor": "z == -1+i",
+          "exempel": [
+            "-1+i"
+          ],
+          "niva": "Gatlykta"
+        },
+        {
+          "nyckel": "decimal",
+          "beskrivning": "Delar med högst en decimal, t.ex. −0,5 + 0,5i",
+          "villkor": "heltal(10*re(z)) and heltal(10*im(z))",
+          "exempel": [
+            "-1/2+i/2",
+            "-0.1+1.5i",
+            "-1.5+0.5i"
+          ],
+          "niva": "Stjärnbild"
+        }
+      ],
+      "standardniva": "Nebulosa",
+      "allman_losning": "Alla $z = a + bi$ med $a < 0$, $b > 0$ och $a^2 + b^2 < 4$: insidan av cirkeln med radie 2, i andra kvadranten (randen och axlarna ingår inte).",
+      "formelblad": "Komplexa tal: Absolutbelopp, |z| = r = √(a² + b²)",
+      "test": {
+        "ratt": [
+          {
+            "svar": "-1+i",
+            "klass": "minus-ett-plus-i"
+          },
+          {
+            "svar": "-0.5+0.5i",
+            "klass": "decimal"
+          },
+          {
+            "svar": "-1/3+i/3",
+            "klass": null
+          },
+          {
+            "svar": "cos(2)+i*sin(2)",
+            "klass": null
+          },
+          {
+            "svar": "-1.3+1.4i",
+            "klass": "nara-randen"
+          },
+          {
+            "svar": "1.5*e^(3i*pi/4)",
+            "klass": null
+          }
+        ],
+        "fel": [
+          "-2+i",
+          "1+i",
+          "-1-i",
+          "i",
+          "-sqrt(2)+sqrt(2)*i",
+          "-1"
+        ]
+      }
+    },
+    {
+      "id": "4.2-01",
+      "avsnitt": "4.2",
+      "monster": "M29",
+      "niva": "E",
+      "enhet": "ingen",
+      "fraga": "Ge ett komplext tal $z$ med $\\arg z = \\dfrac{2\\pi}{3}$.",
+      "svar": {
+        "typ": "komplext",
+        "namn": [
+          "z"
+        ]
+      },
+      "kontroll": {
+        "typ": "komplext villkor",
+        "villkor": [
+          "z != 0",
+          "arg(z) == 2*pi/3"
+        ]
+      },
+      "formkrav": null,
+      "klasser": [
+        {
+          "nyckel": "uppblast",
+          "beskrivning": "|z| ≥ 1000",
+          "villkor": "abs(z) >= 1000",
+          "exempel": [
+            "1000*e^(2i*pi/3)"
+          ],
+          "niva": "Rymdskrot"
+        },
+        {
+          "nyckel": "r-2",
+          "beskrivning": "−1 + √3 i (|z| = 2)",
+          "villkor": "z == -1+sqrt(3)*i",
+          "exempel": [
+            "-1+sqrt(3)*i"
+          ],
+          "niva": "Gatlykta"
+        },
+        {
+          "nyckel": "enhet",
+          "beskrivning": "På enhetscirkeln: −1/2 + (√3/2) i",
+          "villkor": "abs(z) == 1",
+          "exempel": [
+            "-1/2+sqrt(3)/2*i",
+            "e^(2i*pi/3)"
+          ],
+          "niva": "Stjärnbild"
+        },
+        {
+          "nyckel": "heltal-r",
+          "beskrivning": "Annat heltalsbelopp, t.ex. 4(cos 2π/3 + i sin 2π/3)",
+          "villkor": "heltal(abs(z))",
+          "exempel": [
+            "4*(cos(2pi/3)+i*sin(2pi/3))",
+            "-3+3*sqrt(3)*i"
+          ],
+          "niva": "Stjärnbild"
+        },
+        {
+          "nyckel": "heltal-im",
+          "beskrivning": "Heltalig imaginärdel och irrationell realdel, t.ex. −√3 + 3i",
+          "villkor": "heltal(im(z))",
+          "exempel": [
+            "-sqrt(3)+3i",
+            "-1/sqrt(3)+i"
+          ],
+          "niva": "Pulsar"
+        }
+      ],
+      "standardniva": "Nebulosa",
+      "allman_losning": "Alla $z = r\\left(\\cos\\frac{2\\pi}{3} + i\\sin\\frac{2\\pi}{3}\\right) = r\\left(-\\frac12 + \\frac{\\sqrt3}{2}i\\right)$ med $r > 0$: strålen från origo in i andra kvadranten.",
+      "formelblad": "Komplexa tal: Polär form och Argument (arg z = v, tan v = b/a)",
+      "test": {
+        "ratt": [
+          {
+            "svar": "-1+sqrt(3)i",
+            "klass": "r-2"
+          },
+          {
+            "svar": "e^(2*pi*i/3)",
+            "klass": "enhet"
+          },
+          {
+            "svar": "-3+3*sqrt(3)*i",
+            "klass": "heltal-r"
+          },
+          {
+            "svar": "-sqrt(3)+3i",
+            "klass": "heltal-im"
+          },
+          {
+            "svar": "-1/4+sqrt(3)/4*i",
+            "klass": null
+          },
+          {
+            "svar": "2000*(cos(2pi/3)+i*sin(2pi/3))",
+            "klass": "uppblast"
+          }
+        ],
+        "fel": [
+          "1+sqrt(3)i",
+          "-1-sqrt(3)i",
+          "-0.5+0.866i",
+          "2*pi/3",
+          "-2*(cos(2pi/3)+i*sin(2pi/3))",
+          "sqrt(3)-i"
+        ]
+      }
+    },
+    {
+      "id": "4.2-02",
+      "avsnitt": "4.2",
+      "monster": "M29",
+      "niva": "C",
+      "enhet": "ingen",
+      "fraga": "Ge ett komplext tal $z$ sådant att $\\arg(iz) = \\dfrac{\\pi}{4}$.",
+      "svar": {
+        "typ": "komplext",
+        "namn": [
+          "z"
+        ]
+      },
+      "kontroll": {
+        "typ": "komplext villkor",
+        "villkor": [
+          "z != 0",
+          "arg(i*z) == pi/4"
+        ]
+      },
+      "formkrav": null,
+      "klasser": [
+        {
+          "nyckel": "uppblast",
+          "beskrivning": "|z| ≥ 1000",
+          "villkor": "abs(z) >= 1000",
+          "exempel": [
+            "1000-1000i"
+          ],
+          "niva": "Rymdskrot"
+        },
+        {
+          "nyckel": "ett-minus-i",
+          "beskrivning": "1 − i",
+          "villkor": "z == 1-i",
+          "exempel": [
+            "1-i"
+          ],
+          "niva": "Gatlykta"
+        },
+        {
+          "nyckel": "heltal",
+          "beskrivning": "Annat heltal gånger 1 − i",
+          "villkor": "heltal(re(z))",
+          "exempel": [
+            "2-2i",
+            "5-5i"
+          ],
+          "niva": "Stjärnbild"
+        },
+        {
+          "nyckel": "enhet",
+          "beskrivning": "På enhetscirkeln, t.ex. e^(−iπ/4)",
+          "villkor": "abs(z) == 1",
+          "exempel": [
+            "sqrt(2)/2-sqrt(2)/2*i",
+            "e^(-i*pi/4)"
+          ],
+          "niva": "Pulsar"
+        }
+      ],
+      "standardniva": "Nebulosa",
+      "allman_losning": "Multiplikation med $i$ vrider $90°$ moturs, så $\\arg z = \\frac{\\pi}{4} - \\frac{\\pi}{2} = -\\frac{\\pi}{4}$. Alla $z = t(1 - i)$ med $t > 0$.",
+      "formelblad": "Komplexa tal: Räknelagar, z₁·z₂ (argumenten adderas)",
+      "test": {
+        "ratt": [
+          {
+            "svar": "1-i",
+            "klass": "ett-minus-i"
+          },
+          {
+            "svar": "3-3i",
+            "klass": "heltal"
+          },
+          {
+            "svar": "e^(-i*pi/4)",
+            "klass": "enhet"
+          },
+          {
+            "svar": "sqrt(2)*(cos(-pi/4)+i*sin(-pi/4))",
+            "klass": "ett-minus-i"
+          },
+          {
+            "svar": "0.5-0.5i",
+            "klass": null
+          },
+          {
+            "svar": "1000-1000i",
+            "klass": "uppblast"
+          }
+        ],
+        "fel": [
+          "1+i",
+          "-1+i",
+          "i",
+          "-1-i",
+          "0.707-0.708i",
+          "1-2i"
+        ]
+      }
+    },
+    {
+      "id": "4.2-03",
+      "avsnitt": "4.2",
+      "monster": "M29",
+      "niva": "C",
+      "enhet": "ingen",
+      "fraga": "Skriv ett komplext tal $z$ med $|z| = 2$ och $\\operatorname{Re} z < 0$ i polär form.",
+      "svar": {
+        "typ": "komplext",
+        "namn": [
+          "z"
+        ]
+      },
+      "kontroll": {
+        "typ": "komplext villkor",
+        "kravmonster": "^(?<r>[^()*]+|sqrt\\([^()]+\\))\\*?\\(cos\\((?<v>.+)\\)\\+(?:i\\*?sin\\(\\k<v>\\)|sin\\(\\k<v>\\)\\*?i)\\)$",
+        "villkor": [
+          "r > 0",
+          "abs(z) == 2",
+          "re(z) < 0"
+        ]
+      },
+      "formkrav": null,
+      "klasser": [
+        {
+          "nyckel": "uppblast",
+          "beskrivning": "Vinkeln mer än fem varv bort (|v| > 10π)",
+          "villkor": "abs(v) > 10*pi",
+          "exempel": [
+            "2*(cos(21*pi)+i*sin(21*pi))"
+          ],
+          "niva": "Rymdskrot"
+        },
+        {
+          "nyckel": "pi",
+          "beskrivning": "v = π, alltså talet −2",
+          "villkor": "v == pi",
+          "exempel": [
+            "2*(cos(pi)+i*sin(pi))"
+          ],
+          "niva": "Gatlykta"
+        },
+        {
+          "nyckel": "standard",
+          "beskrivning": "Exakt vinkel mellan π/2 och 3π/2, t.ex. 2π/3",
+          "villkor": "v > pi/2 and v < 3*pi/2 and heltal(v/(pi/12))",
+          "exempel": [
+            "2*(cos(2*pi/3)+i*sin(2*pi/3))",
+            "2(cos(5pi/4)+i sin(5pi/4))"
+          ],
+          "niva": "Stjärnbild"
+        },
+        {
+          "nyckel": "negativ",
+          "beskrivning": "Negativ vinkel, t.ex. −2π/3",
+          "villkor": "v < 0 and v > -2*pi and heltal(v/(pi/12))",
+          "exempel": [
+            "2*(cos(-2*pi/3)+i*sin(-2*pi/3))",
+            "2(cos(-pi)+i sin(-pi))"
+          ],
+          "niva": "Nebulosa"
+        },
+        {
+          "nyckel": "fler-varv",
+          "beskrivning": "Exakt vinkel ett eller flera varv bort, t.ex. 3π",
+          "villkor": "heltal(v/(pi/12))",
+          "exempel": [
+            "2*(cos(3*pi)+i*sin(3*pi))",
+            "2(cos(11pi/4)+i sin(11pi/4))"
+          ],
+          "niva": "Pulsar"
+        }
+      ],
+      "standardniva": "En på miljonen",
+      "allman_losning": "Alla $z = 2(\\cos v + i\\sin v)$ med $\\cos v < 0$, alltså $\\frac{\\pi}{2} + n\\cdot 2\\pi < v < \\frac{3\\pi}{2} + n\\cdot 2\\pi$. Vinkeln behöver inte vara en standardvinkel: $2(\\cos 2 + i\\sin 2)$ fungerar eftersom $\\cos 2 < 0$.",
+      "formelblad": "Komplexa tal: Polär form, z = r(cos v + i sin v)",
+      "test": {
+        "ratt": [
+          {
+            "svar": "2(cos(pi)+i sin(pi))",
+            "klass": "pi"
+          },
+          {
+            "svar": "2*(cos(3pi/4)+i*sin(3pi/4))",
+            "klass": "standard"
+          },
+          {
+            "svar": "2(cos(-5pi/6)+i sin(-5pi/6))",
+            "klass": "negativ"
+          },
+          {
+            "svar": "2(cos(2)+i*sin(2))",
+            "klass": null
+          },
+          {
+            "svar": "2(cos(2)+sin(2)*i)",
+            "klass": null
+          },
+          {
+            "svar": "2(cos(3pi)+i sin(3pi))",
+            "klass": "fler-varv"
+          }
+        ],
+        "fel": [
+          "-2",
+          "2(cos(0)+i sin(0))",
+          "-2(cos(0)+i sin(0))",
+          "2(cos(pi)+i sin(-pi))",
+          "2e^(i*pi)",
+          "-1+sqrt(3)i",
+          "2(cos(pi/3)+i sin(pi/3))",
+          "2(cos(3.14)+i sin(3.14))+0.01"
+        ]
+      }
+    },
+    {
+      "id": "4.3-01",
+      "avsnitt": "4.3",
+      "monster": "M31",
+      "niva": "E",
+      "enhet": "ingen",
+      "fraga": "Ge en lösning till ekvationen $z^3 = 8$.",
+      "svar": {
+        "typ": "komplext",
+        "namn": [
+          "z"
+        ]
+      },
+      "kontroll": {
+        "typ": "komplext villkor",
+        "villkor": [
+          "z^3 == 8"
+        ]
+      },
+      "formkrav": null,
+      "klasser": [
+        {
+          "nyckel": "tva",
+          "beskrivning": "Den reella lösningen 2",
+          "villkor": "z == 2",
+          "exempel": [
+            "2"
+          ],
+          "niva": "Gatlykta"
+        },
+        {
+          "nyckel": "ovre",
+          "beskrivning": "−1 + √3 i",
+          "villkor": "im(z) > 0",
+          "exempel": [
+            "-1+sqrt(3)*i",
+            "2*e^(2i*pi/3)"
+          ],
+          "niva": "Nebulosa"
+        }
+      ],
+      "standardniva": "Pulsar",
+      "allman_losning": "$z = 2\\left(\\cos\\frac{2\\pi k}{3} + i\\sin\\frac{2\\pi k}{3}\\right)$, $k = 0, 1, 2$: $z = 2$ och $z = -1 \\pm \\sqrt{3}\\,i$.",
+      "formelblad": "Komplexa tal: de Moivres formel (hur man löser zⁿ = a står inte där)",
+      "test": {
+        "ratt": [
+          {
+            "svar": "2",
+            "klass": "tva"
+          },
+          {
+            "svar": "8^(1/3)",
+            "klass": "tva"
+          },
+          {
+            "svar": "-1+sqrt(3)i",
+            "klass": "ovre"
+          },
+          {
+            "svar": "2(cos(4pi/3)+i sin(4pi/3))",
+            "klass": null
+          },
+          {
+            "svar": "-1-sqrt(3)*i",
+            "klass": null
+          },
+          {
+            "svar": "2*e^(-2*pi*i/3)",
+            "klass": null
+          }
+        ],
+        "fel": [
+          "2i",
+          "-2",
+          "1+sqrt(3)i",
+          "-1+1.732i",
+          "8/3",
+          "2*e^(i*pi/3)"
+        ]
+      }
+    },
+    {
+      "id": "4.3-02",
+      "avsnitt": "4.3",
+      "monster": "M30",
+      "niva": "E",
+      "enhet": "radianer",
+      "fraga": "Ge ett reellt tal $v$ sådant att $e^{iv} = i$.",
+      "svar": {
+        "typ": "tal",
+        "namn": [
+          "v"
+        ]
+      },
+      "kontroll": {
+        "typ": "insättning",
+        "villkor": [
+          "e^(i*v) == i"
+        ]
+      },
+      "formkrav": null,
+      "klasser": [
+        {
+          "nyckel": "uppblast",
+          "beskrivning": "Mer än fyra varv bort",
+          "villkor": "abs(v - pi/2) > 9*pi",
+          "exempel": [
+            "pi/2+10*pi"
+          ],
+          "niva": "Rymdskrot"
+        },
+        {
+          "nyckel": "pi-halva",
+          "beskrivning": "v = π/2",
+          "villkor": "v == pi/2",
+          "exempel": [
+            "pi/2"
+          ],
+          "niva": "Gatlykta"
+        },
+        {
+          "nyckel": "ett-varv-bak",
+          "beskrivning": "Ett varv bakåt, −3π/2",
+          "villkor": "v == -3*pi/2",
+          "exempel": [
+            "-3*pi/2"
+          ],
+          "niva": "Nebulosa"
+        },
+        {
+          "nyckel": "ett-varv-fram",
+          "beskrivning": "Ett varv framåt, 5π/2",
+          "villkor": "v == 5*pi/2",
+          "exempel": [
+            "5*pi/2"
+          ],
+          "niva": "Pulsar"
+        }
+      ],
+      "standardniva": "En på miljonen",
+      "allman_losning": "$e^{iv} = \\cos v + i\\sin v = i$ ger $\\cos v = 0$ och $\\sin v = 1$, alltså $v = \\frac{\\pi}{2} + n\\cdot 2\\pi$.",
+      "formelblad": "Komplexa tal: Exponentiell form, z = re^(iv)",
+      "test": {
+        "ratt": [
+          {
+            "svar": "pi/2",
+            "klass": "pi-halva"
+          },
+          {
+            "svar": "2pi/4",
+            "klass": "pi-halva"
+          },
+          {
+            "svar": "-3pi/2",
+            "klass": "ett-varv-bak"
+          },
+          {
+            "svar": "5*pi/2",
+            "klass": "ett-varv-fram"
+          },
+          {
+            "svar": "9*pi/2",
+            "klass": null
+          },
+          {
+            "svar": "-7pi/2",
+            "klass": null
+          },
+          {
+            "svar": "pi/2+2000*pi",
+            "klass": "uppblast"
+          }
+        ],
+        "fel": [
+          "pi",
+          "90",
+          "1.5708",
+          "-pi/2",
+          "3*pi/2",
+          "0"
+        ]
+      }
+    },
+    {
+      "id": "4.3-03",
+      "avsnitt": "4.3",
+      "monster": "M31",
+      "niva": "C",
+      "enhet": "ingen",
+      "fraga": "Ge en lösning till ekvationen $z^4 = -16$.",
+      "svar": {
+        "typ": "komplext",
+        "namn": [
+          "z"
+        ]
+      },
+      "kontroll": {
+        "typ": "komplext villkor",
+        "villkor": [
+          "z^4 == -16"
+        ]
+      },
+      "formkrav": null,
+      "klasser": [
+        {
+          "nyckel": "forsta",
+          "beskrivning": "√2 + √2 i (första kvadranten)",
+          "villkor": "re(z) > 0 and im(z) > 0",
+          "exempel": [
+            "sqrt(2)+sqrt(2)*i",
+            "2*e^(i*pi/4)"
+          ],
+          "niva": "Gatlykta"
+        },
+        {
+          "nyckel": "andra",
+          "beskrivning": "−√2 + √2 i (andra kvadranten)",
+          "villkor": "re(z) < 0 and im(z) > 0",
+          "exempel": [
+            "-sqrt(2)+sqrt(2)*i"
+          ],
+          "niva": "Stjärnbild"
+        },
+        {
+          "nyckel": "fjarde",
+          "beskrivning": "√2 − √2 i (fjärde kvadranten)",
+          "villkor": "re(z) > 0 and im(z) < 0",
+          "exempel": [
+            "sqrt(2)-sqrt(2)*i"
+          ],
+          "niva": "Nebulosa"
+        }
+      ],
+      "standardniva": "Pulsar",
+      "allman_losning": "$-16 = 16(\\cos\\pi + i\\sin\\pi)$ ger $z = 2\\left(\\cos\\left(\\frac{\\pi}{4} + k\\frac{\\pi}{2}\\right) + i\\sin\\left(\\frac{\\pi}{4} + k\\frac{\\pi}{2}\\right)\\right)$, $k = 0, 1, 2, 3$: $z = \\pm\\sqrt2 \\pm \\sqrt2\\,i$.",
+      "formelblad": "Komplexa tal: de Moivres formel (hur man löser zⁿ = a står inte där)",
+      "test": {
+        "ratt": [
+          {
+            "svar": "sqrt(2)+sqrt(2)i",
+            "klass": "forsta"
+          },
+          {
+            "svar": "2(cos(pi/4)+i sin(pi/4))",
+            "klass": "forsta"
+          },
+          {
+            "svar": "2e^(3i*pi/4)",
+            "klass": "andra"
+          },
+          {
+            "svar": "-sqrt(2)-sqrt(2)*i",
+            "klass": null
+          },
+          {
+            "svar": "sqrt(8)/2*(1-i)",
+            "klass": "fjarde"
+          },
+          {
+            "svar": "2*exp(-i*pi/4)",
+            "klass": "fjarde"
+          }
+        ],
+        "fel": [
+          "2i",
+          "-2",
+          "1+i",
+          "1.414+1.414i",
+          "sqrt(2)+i",
+          "2+2i"
+        ]
+      }
+    },
+    {
+      "id": "4.3-04",
+      "avsnitt": "4.3",
+      "monster": "M30",
+      "niva": "C",
+      "enhet": "ingen",
+      "fraga": "Ge ett heltal $n$ sådant att $(1 + i)^n$ är ett reellt tal.",
+      "svar": {
+        "typ": "tal",
+        "namn": [
+          "n"
+        ]
+      },
+      "kontroll": {
+        "typ": "insättning",
+        "villkor": [
+          "heltal(n)",
+          "im(((1+i)/sqrt(2))^n) == 0"
+        ]
+      },
+      "formkrav": null,
+      "klasser": [
+        {
+          "nyckel": "uppblast",
+          "beskrivning": "|n| ≥ 1000",
+          "villkor": "abs(n) >= 1000",
+          "exempel": [
+            "4000"
+          ],
+          "niva": "Rymdskrot"
+        },
+        {
+          "nyckel": "fyra",
+          "beskrivning": "n = 4",
+          "villkor": "n == 4",
+          "exempel": [
+            "4"
+          ],
+          "niva": "Gatlykta"
+        },
+        {
+          "nyckel": "noll",
+          "beskrivning": "n = 0, eftersom (1 + i)⁰ = 1",
+          "villkor": "n == 0",
+          "exempel": [
+            "0"
+          ],
+          "niva": "Pulsar"
+        },
+        {
+          "nyckel": "positiv",
+          "beskrivning": "Annan positiv multipel av 4",
+          "villkor": "n > 0",
+          "exempel": [
+            "8",
+            "12"
+          ],
+          "niva": "Stjärnbild"
+        }
+      ],
+      "standardniva": "Nebulosa",
+      "allman_losning": "$1 + i = \\sqrt2\\left(\\cos\\frac{\\pi}{4} + i\\sin\\frac{\\pi}{4}\\right)$, så $(1+i)^n = 2^{n/2}\\left(\\cos\\frac{n\\pi}{4} + i\\sin\\frac{n\\pi}{4}\\right)$. Reellt när $\\sin\\frac{n\\pi}{4} = 0$, alltså $n = 4k$ (även $n \\le 0$).",
+      "formelblad": "Komplexa tal: de Moivres formel",
+      "test": {
+        "ratt": [
+          {
+            "svar": "4",
+            "klass": "fyra"
+          },
+          {
+            "svar": "8",
+            "klass": "positiv"
+          },
+          {
+            "svar": "0",
+            "klass": "noll"
+          },
+          {
+            "svar": "-4",
+            "klass": null
+          },
+          {
+            "svar": "-12",
+            "klass": null
+          },
+          {
+            "svar": "400",
+            "klass": "positiv"
+          },
+          {
+            "svar": "4000",
+            "klass": "uppblast"
+          }
+        ],
+        "fel": [
+          "2",
+          "1",
+          "4.5",
+          "3",
+          "6",
+          "4+i"
+        ]
+      }
+    },
+    {
+      "id": "4.3-05",
+      "avsnitt": "4.3",
+      "monster": "M30",
+      "niva": "A",
+      "enhet": "ingen",
+      "fraga": "Ge ett positivt heltal $n$ sådant att $(\\sqrt{3} + i)^n$ är rent imaginärt.",
+      "svar": {
+        "typ": "tal",
+        "namn": [
+          "n"
+        ]
+      },
+      "kontroll": {
+        "typ": "insättning",
+        "villkor": [
+          "heltal(n)",
+          "n > 0",
+          "re(((sqrt(3)+i)/2)^n) == 0"
+        ]
+      },
+      "formkrav": null,
+      "klasser": [
+        {
+          "nyckel": "uppblast",
+          "beskrivning": "n ≥ 1000",
+          "villkor": "n >= 1000",
+          "exempel": [
+            "1005"
+          ],
+          "niva": "Rymdskrot"
+        },
+        {
+          "nyckel": "tre",
+          "beskrivning": "n = 3",
+          "villkor": "n == 3",
+          "exempel": [
+            "3"
+          ],
+          "niva": "Gatlykta"
+        },
+        {
+          "nyckel": "nio",
+          "beskrivning": "n = 9",
+          "villkor": "n == 9",
+          "exempel": [
+            "9"
+          ],
+          "niva": "Stjärnbild"
+        },
+        {
+          "nyckel": "under-hundra",
+          "beskrivning": "n mellan 15 och 99",
+          "villkor": "n < 100",
+          "exempel": [
+            "15",
+            "21",
+            "99"
+          ],
+          "niva": "Nebulosa"
+        }
+      ],
+      "standardniva": "Pulsar",
+      "allman_losning": "$\\sqrt3 + i = 2\\left(\\cos\\frac{\\pi}{6} + i\\sin\\frac{\\pi}{6}\\right)$, så $(\\sqrt3+i)^n = 2^n\\left(\\cos\\frac{n\\pi}{6} + i\\sin\\frac{n\\pi}{6}\\right)$. Rent imaginärt när $\\cos\\frac{n\\pi}{6} = 0$, alltså $\\frac{n\\pi}{6} = \\frac{\\pi}{2} + k\\pi$, dvs. $n = 3 + 6k$.",
+      "formelblad": "Komplexa tal: de Moivres formel",
+      "test": {
+        "ratt": [
+          {
+            "svar": "3",
+            "klass": "tre"
+          },
+          {
+            "svar": "9",
+            "klass": "nio"
+          },
+          {
+            "svar": "15",
+            "klass": "under-hundra"
+          },
+          {
+            "svar": "27",
+            "klass": "under-hundra"
+          },
+          {
+            "svar": "105",
+            "klass": null
+          },
+          {
+            "svar": "1005",
+            "klass": "uppblast"
+          }
+        ],
+        "fel": [
+          "6",
+          "1",
+          "2",
+          "-3",
+          "3.0001",
+          "12"
+        ]
+      }
+    },
+    {
+      "id": "4.4-01",
+      "avsnitt": "4.4",
+      "monster": "M33",
+      "niva": "E",
+      "enhet": "ingen",
+      "fraga": "Ge ett polynom $p(x)$ med reella koefficienter som har nollstället $x = 3i$.",
+      "svar": {
+        "typ": "funktion",
+        "namn": "p",
+        "variabel": "x"
+      },
+      "kontroll": {
+        "typ": "polynom",
+        "villkor": [
+          "ar_polynom(p)",
+          "reella_koeff(p)",
+          "p(3i) == 0"
+        ]
+      },
+      "formkrav": null,
+      "klasser": [
+        {
+          "nyckel": "uppblast",
+          "beskrivning": "Grad 10 eller högre",
+          "villkor": "grad(p) >= 10",
+          "exempel": [
+            "(x^2+9)^5"
+          ],
+          "niva": "Rymdskrot"
+        },
+        {
+          "nyckel": "minimal",
+          "beskrivning": "x² + 9",
+          "villkor": "grad(p) == 2 and ledande(p) == 1",
+          "exempel": [
+            "x^2+9",
+            "(x-3i)(x+3i)"
+          ],
+          "niva": "Gatlykta"
+        },
+        {
+          "nyckel": "skalad",
+          "beskrivning": "Annat andragradspolynom, t.ex. 2x² + 18",
+          "villkor": "grad(p) == 2",
+          "exempel": [
+            "2x^2+18",
+            "-x^2-9"
+          ],
+          "niva": "Stjärnbild"
+        },
+        {
+          "nyckel": "grad-tre",
+          "beskrivning": "Tredjegradspolynom, t.ex. (x² + 9)(x − 1)",
+          "villkor": "grad(p) == 3",
+          "exempel": [
+            "(x^2+9)(x-1)",
+            "x^3+9x"
+          ],
+          "niva": "Nebulosa"
+        }
+      ],
+      "standardniva": "Pulsar",
+      "allman_losning": "Reella koefficienter ger att även $-3i$ är ett nollställe, så $p(x) = (x^2 + 9)\\,q(x)$ för något polynom $q(x) \\neq 0$ med reella koefficienter.",
+      "formelblad": "Står inte på formelbladet (komplexa nollställen kommer i konjugatpar)",
+      "test": {
+        "ratt": [
+          {
+            "svar": "x^2+9",
+            "klass": "minimal"
+          },
+          {
+            "svar": "p(x) = x^2 + 9",
+            "klass": "minimal"
+          },
+          {
+            "svar": "3x^2+27",
+            "klass": "skalad"
+          },
+          {
+            "svar": "x^3-x^2+9x-9",
+            "klass": "grad-tre"
+          },
+          {
+            "svar": "x^4-81",
+            "klass": null
+          },
+          {
+            "svar": "(x^2+9)^2",
+            "klass": null
+          },
+          {
+            "svar": "(x^2+9)^6",
+            "klass": "uppblast"
+          }
+        ],
+        "fel": [
+          "x-3i",
+          "x^2-9",
+          "x^2+3",
+          "(x-3i)^2",
+          "x^2+9.01",
+          "0",
+          "x^2+9+sin(x)"
+        ]
+      }
+    },
+    {
+      "id": "4.4-02",
+      "avsnitt": "4.4",
+      "monster": "M33",
+      "niva": "C",
+      "enhet": "ingen",
+      "fraga": "Ge ett polynom $p(x)$ med reella koefficienter som har nollställena $x = 1 + 2i$ och $x = 3$.",
+      "svar": {
+        "typ": "funktion",
+        "namn": "p",
+        "variabel": "x"
+      },
+      "kontroll": {
+        "typ": "polynom",
+        "villkor": [
+          "ar_polynom(p)",
+          "reella_koeff(p)",
+          "p(1+2i) == 0",
+          "p(3) == 0"
+        ]
+      },
+      "formkrav": null,
+      "klasser": [
+        {
+          "nyckel": "uppblast",
+          "beskrivning": "Grad 10 eller högre",
+          "villkor": "grad(p) >= 10",
+          "exempel": [
+            "(x-3)^8*(x^2-2x+5)"
+          ],
+          "niva": "Rymdskrot"
+        },
+        {
+          "nyckel": "minimal",
+          "beskrivning": "(x − 3)(x² − 2x + 5)",
+          "villkor": "grad(p) == 3 and ledande(p) == 1",
+          "exempel": [
+            "(x-3)(x^2-2x+5)",
+            "x^3-5x^2+11x-15"
+          ],
+          "niva": "Gatlykta"
+        },
+        {
+          "nyckel": "skalad",
+          "beskrivning": "Annat tredjegradspolynom, t.ex. 2(x − 3)(x² − 2x + 5)",
+          "villkor": "grad(p) == 3",
+          "exempel": [
+            "2(x-3)(x^2-2x+5)",
+            "-(x-3)(x^2-2x+5)"
+          ],
+          "niva": "Stjärnbild"
+        },
+        {
+          "nyckel": "grad-fyra",
+          "beskrivning": "Fjärdegradspolynom",
+          "villkor": "grad(p) == 4",
+          "exempel": [
+            "x*(x-3)(x^2-2x+5)",
+            "(x-3)^2(x^2-2x+5)"
+          ],
+          "niva": "Nebulosa"
+        }
+      ],
+      "standardniva": "Pulsar",
+      "allman_losning": "Konjugatet $1 - 2i$ måste också vara ett nollställe, och $(x - (1+2i))(x - (1-2i)) = x^2 - 2x + 5$. Alla svar är $p(x) = (x - 3)(x^2 - 2x + 5)\\,q(x)$ med $q(x) \\neq 0$ reellt polynom.",
+      "formelblad": "Står inte på formelbladet (komplexa nollställen kommer i konjugatpar, faktorsatsen)",
+      "test": {
+        "ratt": [
+          {
+            "svar": "(x-3)(x^2-2x+5)",
+            "klass": "minimal"
+          },
+          {
+            "svar": "x^3-5x^2+11x-15",
+            "klass": "minimal"
+          },
+          {
+            "svar": "(x-3)(x-1-2i)(x-1+2i)",
+            "klass": "minimal"
+          },
+          {
+            "svar": "5x^3-25x^2+55x-75",
+            "klass": "skalad"
+          },
+          {
+            "svar": "(x^2-9)(x^2-2x+5)",
+            "klass": "grad-fyra"
+          },
+          {
+            "svar": "(x-3)^3(x^2-2x+5)",
+            "klass": null
+          }
+        ],
+        "fel": [
+          "(x-1-2i)(x-3)",
+          "x^2-2x+5",
+          "(x-3)(x^2+2x+5)",
+          "(x-3)(x^2-2x-3)",
+          "x^3-5x^2+11x-15.001",
+          "(x+3)(x^2-2x+5)"
+        ]
+      }
+    },
+    {
+      "id": "4.4-03",
+      "avsnitt": "4.4",
+      "monster": "M32",
+      "niva": "E",
+      "enhet": "ingen",
+      "fraga": "Ge ett reellt tal $c$ sådant att ekvationen $z^2 + 4z + c = 0$ har lösningar som inte är reella.",
+      "svar": {
+        "typ": "tal",
+        "namn": [
+          "c"
+        ]
+      },
+      "kontroll": {
+        "typ": "insättning",
+        "villkor": [
+          "16 - 4*c < 0"
+        ]
+      },
+      "formkrav": null,
+      "klasser": [
+        {
+          "nyckel": "uppblast",
+          "beskrivning": "c ≥ 1000",
+          "villkor": "c >= 1000",
+          "exempel": [
+            "1000"
+          ],
+          "niva": "Rymdskrot"
+        },
+        {
+          "nyckel": "nara-gransen",
+          "beskrivning": "c mellan 4 och 4,5, nära gränsen c = 4",
+          "villkor": "c < 4.5",
+          "exempel": [
+            "4.1",
+            "17/4"
+          ],
+          "niva": "En på miljonen"
+        },
+        {
+          "nyckel": "fem",
+          "beskrivning": "c = 5, som ger z = −2 ± i",
+          "villkor": "c == 5",
+          "exempel": [
+            "5"
+          ],
+          "niva": "Gatlykta"
+        },
+        {
+          "nyckel": "heltal",
+          "beskrivning": "Annat heltal, t.ex. 8 (z = −2 ± 2i)",
+          "villkor": "heltal(c)",
+          "exempel": [
+            "8",
+            "13",
+            "20"
+          ],
+          "niva": "Stjärnbild"
+        }
+      ],
+      "standardniva": "Nebulosa",
+      "allman_losning": "$z = -2 \\pm \\sqrt{4 - c}$. Lösningarna är icke-reella när $4 - c < 0$, alltså $c > 4$.",
+      "formelblad": "Andragradsekvationer: x² + px + q = 0",
+      "test": {
+        "ratt": [
+          {
+            "svar": "5",
+            "klass": "fem"
+          },
+          {
+            "svar": "8",
+            "klass": "heltal"
+          },
+          {
+            "svar": "4.1",
+            "klass": "nara-gransen"
+          },
+          {
+            "svar": "2*pi",
+            "klass": null
+          },
+          {
+            "svar": "9/2",
+            "klass": null
+          },
+          {
+            "svar": "5000",
+            "klass": "uppblast"
+          }
+        ],
+        "fel": [
+          "4",
+          "0",
+          "-5",
+          "3",
+          "2i",
+          "3.99"
+        ]
+      }
+    },
+    {
+      "id": "4.4-04",
+      "avsnitt": "4.4",
+      "monster": "M33",
+      "niva": "A",
+      "enhet": "ingen",
+      "fraga": "Ge ett polynom $p(x)$ av grad 4 med reella koefficienter som har nollställena $x = i$ och $x = 1 + i$.",
+      "svar": {
+        "typ": "funktion",
+        "namn": "p",
+        "variabel": "x"
+      },
+      "kontroll": {
+        "typ": "polynom",
+        "villkor": [
+          "ar_polynom(p)",
+          "reella_koeff(p)",
+          "grad(p) == 4",
+          "p(i) == 0",
+          "p(1+i) == 0"
+        ]
+      },
+      "formkrav": null,
+      "klasser": [
+        {
+          "nyckel": "uppblast",
+          "beskrivning": "Ledande koefficient med belopp 1000 eller mer",
+          "villkor": "abs(ledande(p)) >= 1000",
+          "exempel": [
+            "1000(x^2+1)(x^2-2x+2)"
+          ],
+          "niva": "Rymdskrot"
+        },
+        {
+          "nyckel": "monisk",
+          "beskrivning": "(x² + 1)(x² − 2x + 2)",
+          "villkor": "ledande(p) == 1",
+          "exempel": [
+            "(x^2+1)(x^2-2x+2)",
+            "x^4-2x^3+3x^2-2x+2"
+          ],
+          "niva": "Gatlykta"
+        },
+        {
+          "nyckel": "heltal",
+          "beskrivning": "Positiv heltalsfaktor, t.ex. 2(x² + 1)(x² − 2x + 2)",
+          "villkor": "heltal(ledande(p)) and ledande(p) > 0",
+          "exempel": [
+            "2(x^2+1)(x^2-2x+2)"
+          ],
+          "niva": "Stjärnbild"
+        },
+        {
+          "nyckel": "negativ",
+          "beskrivning": "Negativ faktor",
+          "villkor": "ledande(p) < 0",
+          "exempel": [
+            "-(x^2+1)(x^2-2x+2)",
+            "-x^4+2x^3-3x^2+2x-2"
+          ],
+          "niva": "Nebulosa"
+        }
+      ],
+      "standardniva": "Pulsar",
+      "allman_losning": "Reella koefficienter ger att även $-i$ och $1 - i$ är nollställen. Fyra nollställen i ett fjärdegradspolynom ger $p(x) = k(x^2 + 1)(x^2 - 2x + 2)$ med $k \\neq 0$ reellt.",
+      "formelblad": "Står inte på formelbladet (komplexa nollställen kommer i konjugatpar, faktorsatsen)",
+      "test": {
+        "ratt": [
+          {
+            "svar": "(x^2+1)(x^2-2x+2)",
+            "klass": "monisk"
+          },
+          {
+            "svar": "(x-i)(x+i)(x-1-i)(x-1+i)",
+            "klass": "monisk"
+          },
+          {
+            "svar": "3x^4-6x^3+9x^2-6x+6",
+            "klass": "heltal"
+          },
+          {
+            "svar": "-2(x^2+1)(x^2-2x+2)",
+            "klass": "negativ"
+          },
+          {
+            "svar": "(x^2+1)(x^2-2x+2)/2",
+            "klass": null
+          },
+          {
+            "svar": "sqrt(2)(x^2+1)(x^2-2x+2)",
+            "klass": null
+          }
+        ],
+        "fel": [
+          "(x-i)(x-1-i)",
+          "(x^2+1)(x-1-i)(x-1+i)+0.001",
+          "(x^2+1)(x^2+2x+2)",
+          "(x^2+1)(x^2-2x+2)(x-1)",
+          "(x-i)(x+i)(x-1-i)(x+1+i)",
+          "x^4-2x^3+3x^2-2x+3"
+        ]
+      }
+    }
+  ]
+}

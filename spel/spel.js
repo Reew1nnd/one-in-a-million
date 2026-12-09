@@ -1,0 +1,543 @@
+/* One in a million (arbetsnamn Ljusår) – prototyp. Vanilla JS, KaTeX, math.js. Rättningen görs av fragor/kontroll.js (LjusarKontroll). */
+(function () {
+  'use strict';
+
+  // ---------- Konstanter ----------
+  const BANKER = ['trigonometri', 'derivata', 'integraler', 'komplexa-tal'];
+  const DAGENS_NIVAER = ['E', 'E', 'E', 'C', 'C', 'C', 'A'];
+  const DAGENS_TIDER = [30, 30, 40, 50, 60, 75, 90];
+  const FRI_TID = { E: 30, C: 60, A: 90 };
+  const NIVAER = ['Gatlykta', 'Rymdskrot', 'Stjärnbild', 'Nebulosa', 'Pulsar', 'En på miljonen'];
+  const POANG = { 'Gatlykta': 10, 'Rymdskrot': 15, 'Stjärnbild': 30, 'Nebulosa': 60, 'Pulsar': 85, 'En på miljonen': 100 };
+  const SYMBOL = { 'Gatlykta': '🟡', 'Rymdskrot': '⚪', 'Stjärnbild': '🔵', 'Nebulosa': '🟣', 'Pulsar': '🟢', 'En på miljonen': '🌟' };
+  // Andel av NP-poängen per avsnitt (12 prov, utan fördjupning), från speldesignen.
+  const VIKT = { '3.1': 15, '3.2': 12, '2.3': 11, '1.2': 9, '4.1': 9, '1.3': 7, '2.1': 7, '2.2': 6, '4.4': 6, '1.4': 5, '1.1': 4, '2.4': 4, '4.3': 4, '4.2': 3 };
+  const KAPITEL = { '1': 'Trigonometri', '2': 'Derivata', '3': 'Integraler', '4': 'Komplexa tal' };
+  const MILSTOLPAR = [[300, 'Månen'], [1200, 'Mars'], [2500, 'Saturnus'], [4500, 'Oorts moln'], [7000, 'Proxima Centauri']];
+  const MANADER = ['jan', 'feb', 'mar', 'apr', 'maj', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec'];
+  const LAGRING = 'ljusar.v1';
+
+  // ---------- Tillstånd ----------
+  let fragor = [];            // alla giltiga frågor
+  let anvanderExempel = false;
+  let pass = null;            // pågående pass
+  let timer = null;
+  let minne = null;           // reserv om localStorage saknas
+  const app = () => document.getElementById('app');
+
+  // ---------- Lagring ----------
+  function las() {
+    if (minne) return JSON.parse(JSON.stringify(minne));
+    try { return Object.assign({ resor: {}, forsok: [], namn: '' }, JSON.parse(localStorage.getItem(LAGRING) || '{}')); }
+    catch (e) { return { resor: {}, forsok: [], namn: '' }; }
+  }
+  function spara(d) { try { localStorage.setItem(LAGRING, JSON.stringify(d)); } catch (e) { minne = d; } }
+
+  // ---------- Hjälp ----------
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const tusen = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  function idag() { return datumStr(new Date()); }
+  function datumStr(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  function snyggtDatum(s) { const [, m, d] = s.split('-').map(Number); return d + ' ' + MANADER[m - 1]; }
+  function hash(str) { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+  function slump(seed) { let a = seed >>> 0; return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function renderaMatte(el) {
+    if (window.renderMathInElement) renderMathInElement(el, { delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }], throwOnError: false });
+  }
+  function tex(s, display) { try { return katex.renderToString(s, { throwOnError: false, displayMode: !!display }); } catch (e) { return esc(s); } }
+  function namnLista(q) { const n = q.svar && q.svar.namn; return Array.isArray(n) ? n : [n || 'x']; }
+  function nivaKlass(n) { return 'n-' + String(n).replace(/ /g, '-'); }
+
+  // ---------- Inmatning: spelarens text -> math.js-text ----------
+  function normalisera(s, variabel) {
+    s = String(s).trim()
+      .replace(/[−–]/g, '-').replace(/[·×⋅]/g, '*').replace(/÷/g, '/')
+      .replace(/π/g, ' pi ').replace(/√/g, 'sqrt').replace(/²/g, '^2').replace(/³/g, '^3')
+      .replace(/(\d),(\d)/g, '$1.$2')
+      .replace(/\bln\b/g, 'log').replace(/\barc(sin|cos|tan)\b/g, 'a$1');
+    // sqrt3, sqrt 3, sqrt2i -> sqrt(3), sqrt(2)i ; sqrt x -> sqrt(x)
+    s = s.replace(/sqrt\s*(\d+(?:\.\d+)?)/g, 'sqrt($1)').replace(/sqrt\s*([a-z])(?![a-z(])/g, 'sqrt($1)');
+    // sin 2x, sin^2 x, sin²(x), cosx -> sin(2x), sin(x)^2, ...
+    let ut = '', i = 0;
+    const fn = /^(sin|cos|tan|log)/;
+    while (i < s.length) {
+      const m = s.slice(i).match(fn);
+      const foreg = i > 0 ? s[i - 1] : '';
+      if (m && !/[a-z]/i.test(foreg)) {
+        let j = i + m[1].length, pot = '';
+        const p = s.slice(j).match(/^\s*\^\s*(\d+)/);
+        if (p) { pot = p[1]; j += p[0].length; }
+        while (s[j] === ' ') j++;
+        let arg;
+        if (s[j] === '(') {
+          let djup = 0, k = j;
+          for (; k < s.length; k++) { if (s[k] === '(') djup++; else if (s[k] === ')') { djup--; if (djup === 0) break; } }
+          arg = s.slice(j + 1, k); j = k + 1;
+          arg = normalisera(arg);
+        } else {
+          const a = s.slice(j).match(/^(\d*\.?\d*)\s*(pi|[a-z])?/);
+          arg = a ? (a[1] + (a[2] || '')) : '';
+          j += a ? a[0].length : 0;
+        }
+        ut += m[1] + '(' + arg + ')' + (pot ? '^' + pot : '');
+        i = j;
+      } else { ut += s[i]; i++; }
+    }
+    // x(x-3) -> x*(x-3), (x-1)(x-3) fungerar redan i math.js
+    if (variabel) ut = ut.replace(new RegExp('(^|[^a-zA-Z])' + variabel + '\\s*\\(', 'g'), '$1' + variabel + '*(');
+    ut = ut.replace(/(^|[^a-zA-Z])i\s*\(/g, '$1i*(');
+    return ut.replace(/\s+/g, ' ').replace(/\( /g, '(').replace(/ \)/g, ')').trim();
+  }
+  // kontroll.js normaliserar själv (π, √, decimalkomma, sin 2x ...). Vi skickar råtexten.
+  function norm(s) { const K = window.LjusarKontroll; return K && K.normalisera ? K.normalisera(s) : normalisera(s); }
+  function svarsvarde(q, falt) {
+    const namn = namnLista(q);
+    const v = q.svar.typ === 'funktion' ? (q.svar.variabel || 'x') : null;
+    if (namn.length === 1) return normalisera(falt[0], v);
+    const o = {}; namn.forEach((n, k) => { o[n] = normalisera(falt[k], v); }); return o;
+  }
+  function svarsvisning(q, falt) {
+    const namn = namnLista(q);
+    return namn.length === 1 ? falt[0].trim() : namn.map((n, k) => n + ' = ' + falt[k].trim()).join(', ');
+  }
+
+  // ---------- Frågebanken ----------
+  async function laddaBanker() {
+    const K = window.LjusarKontroll;
+    const giltig = q => {
+      if (!q || !q.id || !q.niva || !q.svar || !q.kontroll) return false;
+      if (K && K.validera) { try { const r = K.validera(q); if (r === false || (r && r.ok === false) || (Array.isArray(r) && r.length)) return false; } catch (e) { return false; } }
+      return true;
+    };
+    const lista = [];
+    const status = [];
+    // Enfilsversionen (ljusar.html) har bankerna inbakade och behöver ingen webbserver.
+    if (window.LJUSAR_BANKER) {
+      for (const [b, d] of Object.entries(window.LJUSAR_BANKER)) {
+        const alla = d.fragor || [], ok = alla.filter(giltig);
+        ok.forEach(q => lista.push(q)); status.push([b, ok.length + ' av ' + alla.length]);
+      }
+    }
+    for (const b of (window.LJUSAR_BANKER ? [] : BANKER)) {
+      try {
+        const r = await fetch('fragor/' + b + '.json', { cache: 'no-cache' });
+        if (!r.ok) { status.push([b, 'saknas']); continue; }
+        const d = await r.json();
+        const alla = d.fragor || [];
+        const ok = alla.filter(giltig);
+        ok.forEach(q => lista.push(q));
+        status.push([b, ok.length + ' av ' + alla.length]);
+      } catch (e) { status.push([b, 'kunde inte läsas']); }
+    }
+    if (lista.length < 7 && !window.LJUSAR_BANKER) {
+      try {
+        const r = await fetch('spel/exempel.json', { cache: 'no-cache' });
+        const d = await r.json();
+        d.fragor.filter(giltig).forEach(q => { if (!lista.some(x => x.id === q.id)) lista.push(q); });
+        anvanderExempel = true;
+      } catch (e) { /* inga exempel */ }
+    }
+    lista.sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+    fragor = lista;
+    window.LJUSAR_STATUS = status;
+  }
+
+  // Väljer ett pass: E,E,E,C,C,C,A, viktat efter NP-andel, högst en fråga per avsnitt när det går.
+  function valjPass(seedStr, filter) {
+    const r = slump(hash(seedStr));
+    const pool = fragor.filter(q => !filter || filter(q));
+    const valda = [], avsnitt = new Set();
+    for (const niva of DAGENS_NIVAER) {
+      const ej = q => !valda.includes(q);
+      let kand = pool.filter(q => ej(q) && q.niva === niva && !avsnitt.has(q.avsnitt));
+      if (!kand.length) kand = pool.filter(q => ej(q) && q.niva === niva);
+      if (!kand.length) kand = pool.filter(ej);
+      if (!kand.length) break;
+      const vikter = kand.map(q => VIKT[q.avsnitt] || 3);
+      let t = r() * vikter.reduce((a, b) => a + b, 0), k = 0;
+      while (t >= vikter[k] && k < kand.length - 1) { t -= vikter[k]; k++; }
+      valda.push(kand[k]); avsnitt.add(kand[k].avsnitt);
+    }
+    // Sortera E -> C -> A så att svårigheten växer.
+    const ordning = { E: 0, C: 1, A: 2 };
+    return valda.sort((a, b) => ordning[a.niva] - ordning[b.niva]);
+  }
+
+  // ---------- Startskärm ----------
+  function visaStart() {
+    stoppaTimer(); pass = null;
+    setStrecka('');
+    const d = las();
+    const dag = idag();
+    const resa = d.resor[dag];
+    const klarIdag = resa && resa.klar;
+    const avsnittIBank = [...new Set(fragor.map(q => q.avsnitt))].sort();
+    app().innerHTML = `
+      <h1>One in a million</h1>
+      <p class="dimmad">Matte 4 inför NP. Varje fråga har oändligt många rätta svar. Ju ovanligare ditt rätta svar är, desto längre ut i rymden kommer du.</p>
+      <button class="lage ${klarIdag ? 'klar' : ''}" id="dagens"><b>Dagens resa ${klarIdag ? '✓' : ''}</b>
+        <span>${klarIdag ? 'Klar: ' + tusen(resa.ljusar) + ' ljusår. Tryck för resultat och genomgång.' : '7 frågor, samma för alla i dag. E, E, E, C, C, C, A.'}</span></button>
+      <button class="lage" id="fri"><b>Fri flygning</b><span>Obegränsat. Välj kapitel eller avsnitt och träna det du läser just nu.</span></button>
+      <button class="lage" id="logg"><b>Loggboken</b><span>Spela resor från tidigare dagar som du missat.</span></button>
+      <button class="lage" id="stat"><b>Min statistik</b><span>Snittpoäng per avsnitt, så att du ser vilka avsnitt som är svaga.</span></button>
+      <button class="lage" disabled><b>Grupp och topplista</b><span>Kommer snart: gå med i kompisgruppen med en sexteckenskod.</span></button>
+      <button class="lage" disabled><b>Uppskjutning</b><span>Kommer senare: gruppen spelar live med tre bränsletankar var.</span></button>
+      <div class="kort liten dimmad">
+        <b>Så funkar det.</b> Skriv ett svar och tryck Enter. Godkänt svar ger en nivå:
+        ${NIVAER.map(n => `<span class="${nivaKlass(n)}">${n} ${POANG[n]}</span>`).join(' · ')}.
+        Poäng × 10 = ljusår. Fel svar ger bara "Inte godkänt", och du får försöka igen tills tiden tar slut.
+        Svara exakt (t.ex. <code>sqrt(3)/2</code>, inte 0.866). Grader i 1.1–1.3, radianer från 1.4. Formelbladet får du öppna när som helst.
+        <br><br>Frågebank: ${fragor.length} frågor i avsnitt ${avsnittIBank.join(', ') || '–'}${anvanderExempel ? ' (exempelfrågor tills de riktiga bankerna är klara)' : ''}.
+      </div>`;
+    document.getElementById('dagens').onclick = () => klarIdag ? visaSlut(d.resor[dag], 'dagens') : startaDagens(dag);
+    document.getElementById('fri').onclick = visaFriVal;
+    document.getElementById('logg').onclick = visaLoggbok;
+    document.getElementById('stat').onclick = visaStatistik;
+  }
+
+  // ---------- Starta pass ----------
+  function startaDagens(dag, lage) {
+    const d = las();
+    let resa = d.resor[dag];
+    if (!resa) {
+      const valda = valjPass('ljusar-' + dag);
+      if (!valda.length) { alertRuta('Frågebanken är tom än så länge.'); return; }
+      resa = { datum: dag, lage: lage || 'dagens', ids: valda.map(q => q.id), svar: [], klar: false, ljusar: 0 };
+      d.resor[dag] = resa; spara(d);
+    }
+    // Frågor som påbörjats men inte avslutats (t.ex. sidan laddades om) räknas som missade.
+    pass = { typ: resa.lage || 'dagens', datum: dag, fragor: resa.ids.map(id => fragor.find(q => q.id === id)).filter(Boolean), svar: resa.svar.slice(), index: resa.svar.length };
+    if (resa.pagaende != null && resa.pagaende === pass.index) {
+      pass.svar.push({ id: resa.ids[pass.index], godkand: false, poang: 0, niva: null, text: '', tidKvar: 0 });
+      pass.index++;
+      sparaResa();
+    }
+    nastaFraga();
+  }
+  function startaFri(filterLista) {
+    const filter = q => !filterLista.length || filterLista.some(f => q.avsnitt === f || q.avsnitt.startsWith(f + '.'));
+    const valda = valjPass('fri-' + Date.now() + Math.random(), filter);
+    if (!valda.length) { alertRuta('Inga frågor i det urvalet än.'); return; }
+    pass = { typ: 'fri', datum: idag(), fragor: valda, svar: [], index: 0, filter: filterLista };
+    nastaFraga();
+  }
+
+  function sparaResa(pagaende) {
+    if (pass.typ === 'fri') return;
+    const d = las();
+    const r = d.resor[pass.datum];
+    r.svar = pass.svar;
+    r.ljusar = pass.svar.reduce((s, x) => s + (x.poang || 0), 0) * 10;
+    r.pagaende = pagaende == null ? null : pagaende;
+    if (pass.svar.length >= pass.fragor.length) r.klar = true;
+    spara(d);
+  }
+
+  // ---------- Frågeskärm ----------
+  function tidFor(q, i) { return pass.typ === 'fri' ? (FRI_TID[q.niva] || 60) : (DAGENS_TIDER[i] || FRI_TID[q.niva] || 60); }
+  function setStrecka(t) { document.getElementById('sträcka').textContent = t; }
+  function totalLjusar() { return pass.svar.reduce((s, x) => s + (x.poang || 0), 0) * 10; }
+
+  function nastaFraga() {
+    stoppaTimer();
+    if (pass.index >= pass.fragor.length) return avslutaPass();
+    const q = pass.fragor[pass.index];
+    const i = pass.index;
+    const tid = tidFor(q, i);
+    sparaResa(i);
+    setStrecka(tusen(totalLjusar()) + ' ljusår');
+    const namn = namnLista(q);
+    const etikett = n => q.svar.typ === 'funktion' ? (q.svar.namn || 'f') + '(' + (q.svar.variabel || 'x') + ') =' : n + ' =';
+    const ttyp = q.svar.typ;
+    const knappar = ['π', '√(', '^', '(', ')', '/', ...(ttyp === 'komplext' ? ['i', 'e^(', 'cos(', 'sin(', 'arg'] : []),
+      ...(ttyp === 'funktion' ? [q.svar.variabel || 'x', 'e^(', 'sin(', 'cos(', 'ln('] : []),
+      ...(ttyp === 'tal' && q.enhet === 'grader' ? ['°', '-'] : []), ...(ttyp === 'tal' && q.enhet !== 'grader' ? ['-', 'e', 'ln('] : []), '⌫'];
+    app().innerHTML = `
+      <div class="fragehuvud"><span><span class="avsnitt">${esc(q.avsnitt)}</span> Fråga ${i + 1} av ${pass.fragor.length} · ${esc(q.niva)}-nivå${q.enhet === 'grader' ? ' · grader' : q.enhet === 'radianer' ? ' · radianer' : ''}</span>
+      <span class="klocka" id="klocka">${tid}</span></div>
+      <div class="tidsstapel"><div id="stapel" style="width:100%"></div></div>
+      <div class="fragetext" id="fragetext">${esc(q.fraga)}</div>
+      ${q.formkrav ? `<div class="formkrav">Svara i ${esc(q.formkrav)}.</div>` : ''}
+      <form id="svarform" autocomplete="off">
+        ${namn.map((n, k) => `<div class="falt"><label for="f${k}">${tex(etikett(n).replace('=', '='))}</label><input id="f${k}" inputmode="text" autocapitalize="off" spellcheck="false" enterkeyhint="send"></div>`).join('')}
+        <div class="forhandsvisning" id="forhand"></div>
+        <div class="knappar">${knappar.map(k => `<button type="button" data-k="${esc(k)}">${esc(k)}</button>`).join('')}</div>
+        <div class="besked" id="besked"></div>
+        <button class="primar skicka" type="submit">Skicka svar</button>
+      </form>`;
+    renderaMatte(document.getElementById('fragetext'));
+    const falt = namn.map((n, k) => document.getElementById('f' + k));
+    let aktivt = falt[0];
+    falt.forEach(f => { f.addEventListener('focus', () => { aktivt = f; }); f.addEventListener('input', () => forhandsvisa(q, falt)); });
+    app().querySelectorAll('.knappar button').forEach(b => b.addEventListener('mousedown', e => e.preventDefault()));
+    app().querySelectorAll('.knappar button').forEach(b => b.onclick = () => {
+      const k = b.dataset.k;
+      const f = aktivt, s = f.selectionStart ?? f.value.length, e = f.selectionEnd ?? s;
+      if (k === '⌫') { const a = s === e ? Math.max(0, s - 1) : s; f.value = f.value.slice(0, a) + f.value.slice(e); f.setSelectionRange(a, a); }
+      else { const t = k === 'arg' ? 'arg(' : k; f.value = f.value.slice(0, s) + t + f.value.slice(e); f.setSelectionRange(s + t.length, s + t.length); }
+      f.focus(); forhandsvisa(q, falt);
+    });
+    document.getElementById('svarform').onsubmit = ev => { ev.preventDefault(); skicka(q, falt); };
+    if (window.matchMedia('(pointer:fine)').matches) falt[0].focus();
+    // Klocka
+    const slut = Date.now() + tid * 1000;
+    pass.slut = slut; pass.tid = tid; pass.lastFraga = false;
+    timer = setInterval(() => {
+      const kvar = Math.max(0, (slut - Date.now()) / 1000);
+      const kl = document.getElementById('klocka'); if (!kl) return;
+      kl.textContent = Math.ceil(kvar);
+      kl.classList.toggle('bradskande', kvar <= 10);
+      document.getElementById('stapel').style.width = (100 * kvar / tid) + '%';
+      if (kvar <= 0) { stoppaTimer(); registrera(q, { godkand: false, poang: 0, niva: null, text: falt.map(f => f.value).join(' | '), tidKvar: 0, slutTid: true }); }
+    }, 200);
+  }
+  function stoppaTimer() { if (timer) { clearInterval(timer); timer = null; } }
+
+  function forhandsvisa(q, falt) {
+    const el = document.getElementById('forhand');
+    const delar = falt.map((f, k) => {
+      if (!f.value.trim()) return '';
+      try { return (falt.length > 1 ? namnLista(q)[k] + ' = ' : '') + math.parse(norm(f.value)).toTex({ parenthesis: 'auto', implicit: 'hide' }).replace(/\\mathrm\{log\}/g, '\\ln'); }
+      catch (e) { return null; }
+    });
+    if (delar.some(x => x === null)) { el.textContent = '…'; return; }
+    el.innerHTML = delar.filter(Boolean).map(t => tex(t)).join(', &nbsp; ');
+  }
+
+  function skicka(q, falt) {
+    if (pass.lastFraga) return;
+    if (falt.some(f => !f.value.trim())) { visaBesked(namnLista(q).length > 1 ? 'Fyll i alla fält.' : 'Skriv ett svar.'); return; }
+    const varden = falt.map(f => f.value);
+    const text = svarsvisning(q, varden);
+    let r;
+    try { r = window.LjusarKontroll.ratta(q, svarsvarde(q, varden)); }
+    catch (e) { console.error(e); r = { godkand: false, meddelande: 'Inte godkänt' }; }
+    if (r && r.godkand) {
+      stoppaTimer();
+      const niva = r.niva || q.standardniva || 'Gatlykta';
+      registrera(q, { godkand: true, klass: r.klass || null, niva, poang: r.poang ?? POANG[niva] ?? 0, text, tidKvar: Math.round((pass.slut - Date.now()) / 1000) });
+    } else {
+      visaBesked((r && (r.meddelande || r.besked)) || 'Inte godkänt');
+      const form = document.getElementById('svarform');
+      form.classList.remove('skaka'); void form.offsetWidth; form.classList.add('skaka');
+      falt[falt.length - 1].select();
+      if (pass.typ !== 'fri' || true) loggaForsok(q, text, false, null, null, 0);
+    }
+  }
+  function visaBesked(t) { const b = document.getElementById('besked'); if (b) { b.textContent = t; b.className = 'besked fel'; } }
+
+  function loggaForsok(q, text, godkand, klass, niva, poang) {
+    const d = las();
+    d.forsok.push({ id: q.id, avsnitt: q.avsnitt, niva: q.niva, datum: idag(), lage: pass.typ, text, godkand, klass, svarsniva: niva, poang, t: Date.now() });
+    if (d.forsok.length > 3000) d.forsok = d.forsok.slice(-3000);
+    spara(d);
+  }
+
+  function registrera(q, svar) {
+    pass.lastFraga = true;
+    svar.id = q.id;
+    pass.svar.push(svar);
+    pass.index++;
+    if (svar.godkand) loggaForsok(q, svar.text, true, svar.klass, svar.niva, svar.poang);
+    else loggaForsok(q, svar.text, false, null, null, 0);
+    sparaResa(null);
+    setStrecka(tusen(totalLjusar()) + ' ljusår');
+    app().innerHTML = svar.godkand
+      ? `<div class="nivabesked"><div class="namn ${nivaKlass(svar.niva)}">${esc(svar.niva)}</div><div class="poang">+${svar.poang} poäng · +${tusen(svar.poang * 10)} ljusår</div></div>`
+      : `<div class="nivabesked"><div class="namn n-miss">Tiden är slut</div><div class="poang">0 poäng</div></div>`;
+    setTimeout(nastaFraga, svar.godkand ? 1300 : 1600);
+  }
+
+  // ---------- Slutskärm ----------
+  function avslutaPass() {
+    stoppaTimer();
+    const res = { datum: pass.datum, lage: pass.typ, ids: pass.fragor.map(q => q.id), svar: pass.svar, ljusar: totalLjusar(), klar: true, filter: pass.filter };
+    if (pass.typ !== 'fri') sparaResa(null);
+    visaSlut(res, pass.typ);
+  }
+
+  function visaSlut(res, typ) {
+    setStrecka(tusen(res.ljusar) + ' ljusår');
+    const frs = res.ids.map(id => fragor.find(q => q.id === id));
+    const max = res.ids.length * 1000;
+    const pos = v => Math.min(100, 100 * v / 7000);
+    const symboler = res.svar.map(s => s.godkand ? SYMBOL[s.niva] || '🟡' : '⬛').join('');
+    const rubrik = typ === 'fri' ? 'Fri flygning' : typ === 'logg' ? 'Loggboken ' + snyggtDatum(res.datum) : 'Dagens resa';
+    const delaText = `One in a million ${snyggtDatum(res.datum)}${typ === 'fri' ? ' (fri flygning)' : ''}: ${tusen(res.ljusar)} ljusår\n${symboler}`;
+    app().innerHTML = `
+      <h2>${esc(rubrik)}</h2>
+      <div class="totalt">${tusen(res.ljusar)} ljusår</div>
+      <div class="dimmad">av ${tusen(max)} möjliga</div>
+      <div class="resa">
+        <div class="bana"></div>
+        ${MILSTOLPAR.map(([v, n], k) => `<div class="milsten${k === MILSTOLPAR.length - 1 ? ' sist' : ''}" style="left:${pos(v)}%">${n}</div>`).join('')}
+        <div class="skepp" style="left:${pos(res.ljusar)}%">🚀</div>
+      </div>
+      <table class="resultat">${frs.map((q, i) => {
+        const s = res.svar[i] || {};
+        return `<tr><td><span class="avsnitt">${esc(q ? q.avsnitt : '?')}</span> ${q ? esc(q.niva) : ''}</td>
+          <td class="${s.godkand ? nivaKlass(s.niva) : 'n-miss'}">${s.godkand ? esc(s.niva) : 'Missad'}</td>
+          <td>${s.godkand ? '+' + tusen(s.poang * 10) : '0'}</td></tr>`;
+      }).join('')}</table>
+      <h2>Dela med gruppen</h2>
+      <div class="dela" id="delatext">${esc(delaText)}</div>
+      <div class="rad" style="margin-top:8px">
+        <button id="kopiera">Kopiera</button>
+        <button class="primar" id="genomga">Genomgång</button>
+        ${typ === 'fri' ? '<button id="igen">Ny fri flygning</button>' : ''}
+        <button id="tillstart">Till start</button>
+      </div>`;
+    document.getElementById('kopiera').onclick = async () => {
+      const k = document.getElementById('kopiera');
+      try { await navigator.clipboard.writeText(delaText); k.textContent = 'Kopierat ✓'; }
+      catch (e) { k.textContent = 'Markera texten och kopiera'; const r = document.createRange(); r.selectNodeContents(document.getElementById('delatext')); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); }
+    };
+    document.getElementById('genomga').onclick = () => visaGenomgang(res, typ, 0);
+    document.getElementById('tillstart').onclick = visaStart;
+    const ig = document.getElementById('igen'); if (ig) ig.onclick = () => startaFri(res.filter || []);
+  }
+
+  // ---------- Genomgång ----------
+  function varde(text, q) {
+    try {
+      const s = norm(String(text));
+      const v = math.evaluate(s);
+      return typeof v === 'number' ? { re: v, im: 0 } : (v && v.re !== undefined ? { re: v.re, im: v.im } : null);
+    } catch (e) { return null; }
+  }
+  function stjarnkarta(q, s) {
+    const namn = namnLista(q);
+    if (namn.length !== 1 || !(q.svar.typ === 'komplext' || (q.svar.typ === 'tal' && (q.enhet === 'grader' || q.enhet === 'radianer')))) return '';
+    const pkt = [];
+    (q.klasser || []).forEach(k => { const ex = Array.isArray(k.exempel) ? k.exempel[0] : k.exempel; const v = ex != null && varde(ex, q); if (v) pkt.push({ v, niva: k.niva, mitt: false }); });
+    if (s && s.godkand) { const v = varde(s.text, q); if (v) pkt.push({ v, niva: s.niva, mitt: true }); }
+    if (!pkt.length) return '';
+    const farg = n => getComputedStyle(document.documentElement).getPropertyValue({ 'Gatlykta': '--gatlykta', 'Rymdskrot': '--rymdskrot', 'Stjärnbild': '--stjarnbild', 'Nebulosa': '--nebulosa', 'Pulsar': '--pulsar', 'En på miljonen': '--miljon' }[n] || '--dim');
+    let inner = '';
+    if (q.svar.typ === 'tal') {
+      // Enhetscirkeln: vinkeln som punkt, varvantal syns i radien (fler varv = längre ut).
+      inner += '<circle cx="0" cy="0" r="80" fill="none" stroke="#2c3570"/><line x1="-100" y1="0" x2="100" y2="0" stroke="#2c3570"/><line x1="0" y1="-100" x2="0" y2="100" stroke="#2c3570"/>';
+      pkt.forEach(p => {
+        const rad = q.enhet === 'grader' ? p.v.re * Math.PI / 180 : p.v.re;
+        const varv = Math.min(4, Math.abs(Math.floor(rad / (2 * Math.PI) + 1e-9)));
+        const r = 80 + varv * 4;
+        const x = r * Math.cos(rad), y = -r * Math.sin(rad);
+        inner += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${p.mitt ? 7 : 5}" fill="${p.mitt ? 'none' : farg(p.niva)}" stroke="${p.mitt ? '#fff' : 'none'}" stroke-width="2.5"/>`;
+      });
+    } else {
+      const m = Math.max(1, ...pkt.map(p => Math.max(Math.abs(p.v.re), Math.abs(p.v.im)))) * 1.15;
+      const sk = 90 / m;
+      inner += '<line x1="-100" y1="0" x2="100" y2="0" stroke="#2c3570"/><line x1="0" y1="-100" x2="0" y2="100" stroke="#2c3570"/><text x="92" y="-4" fill="#a3a9d6" font-size="10">Re</text><text x="4" y="-92" fill="#a3a9d6" font-size="10">Im</text>';
+      pkt.forEach(p => { inner += `<circle cx="${(p.v.re * sk).toFixed(1)}" cy="${(-p.v.im * sk).toFixed(1)}" r="${p.mitt ? 7 : 5}" fill="${p.mitt ? 'none' : farg(p.niva)}" stroke="${p.mitt ? '#fff' : 'none'}" stroke-width="2.5"/>`; });
+    }
+    return `<svg class="karta" viewBox="-110 -110 220 220">${inner}</svg><div class="liten dimmad" style="text-align:center">Prickarna är exempel på varje svarsklass i nivåns färg. Ringen är ditt svar.</div>`;
+  }
+  function visaGenomgang(res, typ, i) {
+    const q = fragor.find(x => x.id === res.ids[i]);
+    const s = res.svar[i] || {};
+    if (!q) { app().innerHTML = '<p>Frågan finns inte längre i banken.</p>'; return; }
+    const ex = k => Array.isArray(k.exempel) ? k.exempel : (k.exempel ? [k.exempel] : []);
+    app().innerHTML = `
+      <div class="fragehuvud"><span><span class="avsnitt">${esc(q.avsnitt)}</span> Genomgång ${i + 1} av ${res.ids.length} · ${esc(q.niva)}-nivå</span></div>
+      <div class="fragetext" id="gt">${esc(q.fraga)}</div>
+      <div class="kort">Ditt svar: ${s.godkand ? `<b>${tex(safeTex(s.text))}</b> → <span class="${nivaKlass(s.niva)}">${esc(s.niva)}</span> (+${s.poang * 10} ljusår)` : '<span class="n-miss">inget godkänt svar</span>'}</div>
+      ${stjarnkarta(q, s)}
+      <h2>Stjärnkartan: alla svarsklasser</h2>
+      <ul class="klasslista">${(q.klasser || []).slice().sort((a, b) => (POANG[a.niva] || 0) - (POANG[b.niva] || 0)).map(k => `<li class="${s.godkand && s.klass === k.nyckel ? 'traff' : ''}"><span>${esc(k.beskrivning || k.nyckel)}${ex(k).length ? '<br><span class="dimmad liten">t.ex. ' + ex(k).map(e => tex(safeTex(e))).join(', ') + '</span>' : ''}</span><span class="${nivaKlass(k.niva)}">${esc(k.niva)}</span></li>`).join('')}
+        <li class="${s.godkand && !s.klass ? 'traff' : ''}"><span>Andra rätta svar</span><span class="${nivaKlass(q.standardniva)}">${esc(q.standardniva || '')}</span></li></ul>
+      <h2>Allmän lösning</h2><div class="kort" id="al">${esc(q.allman_losning || '–')}</div>
+      <h2>Formelbladet</h2><div class="kort fbtext">${esc(q.formelblad || '–')}</div>
+      <div class="rad">
+        <button id="forra" ${i === 0 ? 'disabled' : ''}>← Förra</button>
+        <button id="nasta" class="primar">${i === res.ids.length - 1 ? 'Klar' : 'Nästa →'}</button>
+      </div>`;
+    renderaMatte(document.getElementById('gt')); renderaMatte(document.getElementById('al')); app().querySelectorAll('.klasslista li > span:first-child, .fbtext').forEach(renderaMatte);
+    document.getElementById('forra').onclick = () => visaGenomgang(res, typ, i - 1);
+    document.getElementById('nasta').onclick = () => i === res.ids.length - 1 ? visaSlut(res, typ) : visaGenomgang(res, typ, i + 1);
+    window.scrollTo(0, 0);
+  }
+  function safeTex(text) {
+    try { return math.parse(norm(String(text).replace(/^[a-z]\s*=\s*/i, ''))).toTex({ parenthesis: 'auto', implicit: 'hide' }).replace(/\\mathrm\{log\}/g, '\\ln'); }
+    catch (e) { return '\\text{' + String(text).replace(/[{}\\]/g, '') + '}'; }
+  }
+
+  // ---------- Fri flygning ----------
+  function visaFriVal() {
+    const avsnitt = [...new Set(fragor.map(q => q.avsnitt))].sort();
+    const kap = [...new Set(avsnitt.map(a => a.split('.')[0]))];
+    const valda = new Set();
+    app().innerHTML = `
+      <h2>Fri flygning</h2>
+      <p class="dimmad">Välj vad du vill träna. Inget val = allt. Tid: E 30 s, C 60 s, A 90 s.</p>
+      ${kap.map(k => `<div class="kort"><div class="rad"><button class="chip" data-v="${k}">${k} ${esc(KAPITEL[k] || '')}</button></div>
+        <div class="rad" style="margin-top:8px">${avsnitt.filter(a => a.split('.')[0] === k).map(a => `<button class="chip" data-v="${a}">${a} <span class="dimmad">(${fragor.filter(q => q.avsnitt === a).length})</span></button>`).join('')}</div></div>`).join('')}
+      <button class="primar skicka" id="startafri">Starta 7 frågor</button>`;
+    app().querySelectorAll('.chip').forEach(b => b.onclick = () => { const v = b.dataset.v; valda.has(v) ? valda.delete(v) : valda.add(v); b.classList.toggle('vald'); });
+    document.getElementById('startafri').onclick = () => startaFri([...valda]);
+  }
+
+  // ---------- Loggboken ----------
+  function visaLoggbok() {
+    const d = las();
+    const dagar = [];
+    for (let k = 1; k <= 14; k++) { const t = new Date(); t.setDate(t.getDate() - k); dagar.push(datumStr(t)); }
+    app().innerHTML = `<h2>Loggboken</h2><p class="dimmad">Tidigare dagars resor. Samma frågor som alla fick den dagen.</p>
+      ${dagar.map(dag => { const r = d.resor[dag]; return `<button class="lage ${r && r.klar ? 'klar' : ''}" data-d="${dag}"><b>${snyggtDatum(dag)} ${r && r.klar ? '✓' : ''}</b><span>${r && r.klar ? tusen(r.ljusar) + ' ljusår' : 'Inte spelad'}</span></button>`; }).join('')}`;
+    app().querySelectorAll('[data-d]').forEach(b => b.onclick = () => { const dag = b.dataset.d; const r = las().resor[dag]; r && r.klar ? visaSlut(r, 'logg') : startaDagens(dag, 'logg'); });
+  }
+
+  // ---------- Statistik ----------
+  function visaStatistik() {
+    const d = las();
+    const per = {};
+    // Bara slutresultat per fråga (godkänt svar eller tiden slut), inte varje felaktigt försök.
+    const slutsvar = [];
+    Object.values(d.resor).forEach(r => (r.svar || []).forEach(s => { const q = fragor.find(x => x.id === s.id); if (q) slutsvar.push({ avsnitt: q.avsnitt, poang: s.poang || 0, godkand: s.godkand }); }));
+    d.forsok.filter(f => f.lage === 'fri' && f.godkand).forEach(f => slutsvar.push({ avsnitt: f.avsnitt, poang: f.poang, godkand: true }));
+    slutsvar.forEach(s => { const p = per[s.avsnitt] = per[s.avsnitt] || { n: 0, sum: 0, ok: 0 }; p.n++; p.sum += s.poang; if (s.godkand) p.ok++; });
+    const rader = Object.keys(per).sort().map(a => { const p = per[a]; return `<tr><td><span class="avsnitt">${a}</span></td><td>${p.ok}/${p.n} godkända</td><td>snitt ${Math.round(p.sum / p.n)} p</td></tr>`; });
+    app().innerHTML = `<h2>Min statistik</h2>
+      ${rader.length ? `<table class="resultat">${rader.join('')}</table>` : '<p class="dimmad">Spela en resa först.</p>'}
+      <p class="dimmad liten">Fri flygning räknar bara godkända svar. Missade frågor i fri flygning syns inte här än.</p>
+      <button id="tillstart">Till start</button>`;
+    document.getElementById('tillstart').onclick = visaStart;
+  }
+
+  function alertRuta(t) { app().insertAdjacentHTML('afterbegin', `<div class="kort" style="border-color:var(--fel)">${esc(t)}</div>`); }
+
+  // ---------- Formelblad ----------
+  function byggFormelblad(filter) {
+    const f = (filter || '').toLowerCase().trim();
+    const el = document.getElementById('fbInnehall');
+    el.innerHTML = (window.FORMELBLAD || []).map(sek => {
+      const rader = sek.rader.filter(r => !f || (sek.rubrik + ' ' + r[0] + ' ' + r[1]).toLowerCase().includes(f));
+      if (!rader.length) return '';
+      return `<h3 class="fbrubrik">${esc(sek.rubrik)}</h3>` + rader.map(r => `<div class="fbrad"><div class="namn">${esc(r[0])}</div><div>${tex(r[1], false)}</div></div>`).join('');
+    }).join('') || '<p class="dimmad">Inget hittades.</p>';
+  }
+  function oppnaFormelblad() { const m = document.getElementById('formelblad'); m.hidden = false; byggFormelblad(document.getElementById('fbSok').value); }
+  function stangFormelblad() { document.getElementById('formelblad').hidden = true; const f = document.querySelector('#svarform input'); if (f) f.focus(); }
+
+  // ---------- Start ----------
+  async function init() {
+    document.getElementById('hem').onclick = () => {
+      // Lämnar man en pågående resa räknas frågan man var på som missad när man kommer tillbaka.
+      visaStart();
+    };
+    document.getElementById('oppnaFormelblad').onclick = oppnaFormelblad;
+    document.getElementById('stangFormelblad').onclick = stangFormelblad;
+    document.getElementById('formelblad').addEventListener('click', e => { if (e.target.id === 'formelblad') stangFormelblad(); });
+    document.getElementById('fbSok').addEventListener('input', e => byggFormelblad(e.target.value));
+    document.addEventListener('keydown', e => {
+      if (e.key === 'F2') { e.preventDefault(); document.getElementById('formelblad').hidden ? oppnaFormelblad() : stangFormelblad(); }
+      if (e.key === 'Escape' && !document.getElementById('formelblad').hidden) stangFormelblad();
+    });
+    app().innerHTML = '<p class="dimmad">Laddar frågebanken…</p>';
+    if (!window.LjusarKontroll) { app().innerHTML = '<p>Rättningen (fragor/kontroll.js) kunde inte laddas.</p>'; return; }
+    await laddaBanker();
+    visaStart();
+  }
+
+  window.LjusarSpel = { normalisera, valjPass: (s) => valjPass(s), fragor: () => fragor, aktuell: () => pass && pass.fragor[pass.index] };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
