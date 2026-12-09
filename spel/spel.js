@@ -22,7 +22,7 @@
   const MILSTOLPAR = [[300, 'Månen'], [1200, 'Mars'], [2500, 'Saturnus'], [4500, 'Oorts moln'], [7000, 'Proxima Centauri']];
   const MANADER = ['jan', 'feb', 'mar', 'apr', 'maj', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec'];
   const LAGRING = 'ljusar.v1';
-  const VERSION = '9 dec 11:30';   // syns längst ned på startsidan, så att man ser om sidan är uppdaterad
+  const VERSION = '9 dec 11:40';   // syns längst ned på startsidan, så att man ser om sidan är uppdaterad
 
   // ---------- Tillstånd ----------
   let fragor = [];            // alla giltiga frågor
@@ -56,12 +56,30 @@
   function nivaKlass(n) { return 'n-' + String(n).replace(/ /g, '-'); }
 
   // ---------- Inmatning: spelarens text -> math.js-text ----------
+  // LaTeX från spelaren (t.ex. kopierat): \sqrt{2}, \frac{a}{b}, \pi, \cdot, \left( ... -> vanlig text.
+  function franLatex(s) {
+    if (!/[\\{}$]/.test(s)) return s;
+    s = s.replace(/\$/g, '').replace(/\\(left|right|displaystyle|,|;|!|:|quad)/g, ' ')
+      .replace(/\\(?:text|mathrm|operatorname)\{([^{}]*)\}/g, '$1')
+      .replace(/\^\s*\{?\s*\\circ\s*\}?/g, '°').replace(/\\circ/g, '°')
+      .replace(/\\pi/g, 'π').replace(/\\(cdot|times)/g, '*').replace(/\\div/g, '/')
+      .replace(/\\(arcsin|arccos|arctan|sin|cos|tan|ln|log|arg)\b/g, '$1 ');
+    for (let k = 0; k < 10; k++) {
+      const f = s.replace(/\\[dt]?frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}/g, '(($1)/($2))').replace(/\\sqrt\s*\{([^{}]*)\}/g, 'sqrt($1)');
+      if (f === s) break; s = f;
+    }
+    return s.replace(/\\sqrt/g, 'sqrt').replace(/\{/g, '(').replace(/\}/g, ')').replace(/\\/g, ' ');
+  }
   function normalisera(s, variabel) {
-    s = String(s).trim()
+    s = franLatex(String(s).trim()).trim()
       .replace(/[−–]/g, '-').replace(/[·×⋅]/g, '*').replace(/÷/g, '/')
       .replace(/π/g, ' pi ').replace(/√/g, 'sqrt').replace(/²/g, '^2').replace(/³/g, '^3')
       .replace(/(\d),(\d)/g, '$1.$2')
       .replace(/\bln\b/g, 'log').replace(/\barc(sin|cos|tan)\b/g, 'a$1');
+    s = s.replace(/(^|[^a-z])i\s*(?=sin|cos|tan|sqrt|log|e\^|pi\b|\d)/g, '$1i*');
+    // e^iπ/4, e^-iπ/3, e^2x -> e^(iπ/4), e^(-iπ/3), e^(2x): exponent utan parentes läses som man menar.
+    s = s.replace(/e\s*\^\s*(-?\s*[0-9.]*\s*(?:i\s*\*?\s*pi|pi\s*\*?\s*i|i)\s*(?:\/\s*[0-9]+)?)(?![\w(])/g, (m, e) => 'e^(' + e.trim() + ')')
+      .replace(/e\s*\^\s*(-?[0-9.]+\s*[a-z])(?![\w(^])/g, 'e^($1)');
     // sqrt3, sqrt 3, sqrt2i -> sqrt(3), sqrt(2)i ; sqrt x -> sqrt(x)
     s = s.replace(/sqrt\s*(\d+(?:\.\d+)?)/g, 'sqrt($1)').replace(/sqrt\s*([a-z])(?![a-z(])/g, 'sqrt($1)');
     // sin 2x, sin^2 x, sin²(x), cosx -> sin(2x), sin(x)^2, ...
@@ -82,8 +100,8 @@
           arg = s.slice(j + 1, k); j = k + 1;
           arg = normalisera(arg);
         } else {
-          const a = s.slice(j).match(/^(\d*\.?\d*)\s*(pi|[a-z])?/);
-          arg = a ? (a[1] + (a[2] || '')) : '';
+          const a = s.slice(j).match(/^(\d*\.?\d*)\s*\*?\s*pi\s*(?:\/\s*\d+)?/) || s.slice(j).match(/^(\d*\.?\d*)\s*(pi|[a-z])?/);
+          arg = a ? (/pi/.test(a[0]) && /\//.test(a[0]) ? a[0].trim() : a[1] + (a[2] || '')) : '';
           j += a ? a[0].length : 0;
         }
         ut += m[1] + '(' + arg + ')' + (pot ? '^' + pot : '');
@@ -93,6 +111,11 @@
     // x(x-3) -> x*(x-3), (x-1)(x-3) fungerar redan i math.js
     if (variabel) ut = ut.replace(new RegExp('(^|[^a-zA-Z])' + variabel + '\\s*\\(', 'g'), '$1' + variabel + '*(');
     ut = ut.replace(/(^|[^a-zA-Z])i\s*\(/g, '$1i*(');
+    // Ihopskrivna faktorer: pix, 2pii, pi(x-1), ex^2, xx -> pi*x, 2pi*i, pi*(x-1), e*x^2, x*x
+    ut = ut.replace(/(^|[^a-zA-Z])pi\s*(?=[a-z(]|\d)/g, '$1pi*').replace(/(^|[^a-zA-Z])e(?=[a-df-wyz]|x(?!p))/g, '$1e*');
+    if (variabel) { const r = new RegExp('(^|[^a-zA-Z])(' + variabel + '{2,})(?![a-zA-Z(])', 'g'); ut = ut.replace(r, (m, f, v) => f + v.split('').join('*')); }
+    // √3/4 i och √8/2(1-i) betyder (√3/4)·i och (√8/2)·(1-i), som på papper.
+    ut = ut.replace(/\/\s*(\d+(?:\.\d+)?)\s*(?=i(?![a-z])|\()/g, '/$1*');
     return ut.replace(/\s+/g, ' ').replace(/\( /g, '(').replace(/ \)/g, ')').trim();
   }
   // kontroll.js normaliserar själv (π, √, decimalkomma, sin 2x ...). Vi skickar råtexten.
@@ -329,7 +352,7 @@
     const el = document.getElementById('forhand');
     const delar = falt.map((f, k) => {
       if (!f.value.trim()) return '';
-      try { return (falt.length > 1 ? namnLista(q)[k] + ' = ' : '') + math.parse(norm(f.value)).toTex({ parenthesis: 'auto', implicit: 'hide' }).replace(/\\mathrm\{log\}/g, '\\ln'); }
+      try { return (falt.length > 1 ? namnLista(q)[k] + ' = ' : '') + math.parse(norm(normalisera(f.value, q.svar.typ === "funktion" ? (q.svar.variabel || "x") : null))).toTex({ parenthesis: 'auto', implicit: 'hide' }).replace(/\\mathrm\{log\}/g, '\\ln'); }
       catch (e) { return null; }
     });
     if (delar.some(x => x === null)) { el.textContent = '…'; return; }
@@ -505,7 +528,7 @@
   // ---------- Genomgång ----------
   function varde(text, q) {
     try {
-      const s = norm(String(text));
+      const s = norm(normalisera(String(text)));
       const v = math.evaluate(s);
       return typeof v === 'number' ? { re: v, im: 0 } : (v && v.re !== undefined ? { re: v.re, im: v.im } : null);
     } catch (e) { return null; }
@@ -561,7 +584,7 @@
     window.scrollTo(0, 0);
   }
   function safeTex(text) {
-    try { return math.parse(norm(String(text).replace(/^[a-z]\s*=\s*/i, ''))).toTex({ parenthesis: 'auto', implicit: 'hide' }).replace(/\\mathrm\{log\}/g, '\\ln'); }
+    try { return math.parse(norm(normalisera(String(text).replace(/^[a-z]\s*(\([a-z]\))?\s*=\s*/i, '')))).toTex({ parenthesis: 'auto', implicit: 'hide' }).replace(/\\mathrm\{log\}/g, '\\ln'); }
     catch (e) { return '\\text{' + String(text).replace(/[{}\\]/g, '') + '}'; }
   }
 
