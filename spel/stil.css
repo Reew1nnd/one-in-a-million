@@ -173,3 +173,38 @@ body.med-matare main { padding-left: 64px; }
 form.kort .falt label { min-width: 5.5em; font-size: 15px; }
 form.kort .falt input { font-size: 17px; padding: 10px; }
 @media (max-width: 420px) { .topplista .tikoner { display: none; } }
+
+/* ---------- Bandet: raketen i mitten ---------- */
+.band { position: relative; height: 150px; margin: -4px -14px 12px; overflow: hidden; border-bottom: 1px solid #ffffff1a;
+  background: linear-gradient(to bottom, #00000040, transparent); --y: 0px; }
+.band.stor { height: 260px; margin-bottom: 4px; }
+.band-stjarnor, .band-stjarnor2 { position: absolute; inset: 0; transition: background-position 1.3s cubic-bezier(.3,.1,.2,1); }
+.band-stjarnor { background-image: radial-gradient(1.5px 1.5px at 20px 30px, #fff 50%, transparent 51%), radial-gradient(1px 1px at 90px 80px, #fffc 50%, transparent 51%), radial-gradient(1.5px 1.5px at 150px 15px, #fff 50%, transparent 51%), radial-gradient(1px 1px at 60px 120px, #fffa 50%, transparent 51%);
+  background-size: 180px 140px; background-position: 0 var(--y); opacity: var(--stjarnor, .4); }
+.band-stjarnor2 { background-image: radial-gradient(1px 1px at 40px 60px, #fff8 50%, transparent 51%), radial-gradient(1px 1px at 130px 100px, #fff8 50%, transparent 51%), radial-gradient(1px 1px at 10px 10px, #fff6 50%, transparent 51%);
+  background-size: 160px 120px; background-position: 0 calc(var(--y) * .45); opacity: var(--stjarnor, .4); }
+.band-moln { position: absolute; left: 0; right: 0; bottom: 0; height: 60px; background: radial-gradient(60px 22px at 20% 80%, #ffffff30, transparent), radial-gradient(80px 26px at 75% 90%, #ffffff28, transparent); transition: opacity 1.3s; }
+.band-raket { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -58%); }
+.band-raket .raket { animation: gunga 2.4s ease-in-out infinite; filter: drop-shadow(0 6px 14px #0008); }
+.band-raket .raket.brinner { animation: skakar .08s infinite alternate; }
+@keyframes skakar { to { transform: translateX(1px); } }
+.band-hojd { position: absolute; left: 0; right: 0; bottom: 8px; text-align: center; font-size: 14px; color: var(--dim); }
+.band-hojd b { font: 700 20px 'KaTeX_Main', Georgia, serif; color: var(--text); }
+.band.stor .band-hojd b { font-size: 30px; color: var(--accent); }
+.band-mil { position: absolute; top: 12px; left: 0; right: 0; text-align: center; font: 700 18px 'KaTeX_Main', Georgia, serif; color: var(--accent); opacity: 0; transform: translateY(-8px); transition: .5s .6s; }
+.band-mil.syns { opacity: 1; transform: none; }
+.nivabesked { padding: 6px 10px 20px; }
+.svarsrad { display: flex; gap: 8px; margin-top: 6px; }
+.svarsrad .skicka { flex: 1; margin: 0; }
+.geupp { flex: none; padding: 14px 16px; background: transparent; color: var(--dim); }
+@media (min-width: 700px) { .band { margin-left: 0; margin-right: 0; border-radius: 16px; border: 1px solid #ffffff1a; } }
+
+/* ---------- Uppskjutning ---------- */
+.lobby { list-style: none; padding: 0; margin: 8px 0 0; }
+.lobby li { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--linje); }
+.lobby li:last-child { border-bottom: 0; }
+.livestatus { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+.livestatus span { background: #0b0f2acc; border: 1px solid var(--linje); border-radius: 999px; padding: 3px 10px; font-size: 13px; }
+.livestatus span.jag { border-color: var(--accent); }
+.livestatus span.ute { opacity: .45; text-decoration: line-through; }
+.livestatus i { font-style: normal; color: var(--ok); letter-spacing: 1px; }

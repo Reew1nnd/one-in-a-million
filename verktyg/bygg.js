@@ -32,6 +32,7 @@ html = html
   .replace('<script defer src="fragor/kontroll.js"></script>', () => skript(las('fragor/kontroll.js')))
   .replace('<script defer src="spel/formelblad.js"></script>', () => skript(las('spel/formelblad.js')))
   .replace('<script defer src="spel/scen.js"></script>', () => skript(las('spel/scen.js')))
+  .replace('<script defer src="spel/vendor/supabase.js"></script>', () => skript(las('spel/vendor/supabase.js')))
   .replace('<script defer src="spel/config.js"></script>', () => skript(las('spel/config.js')))
   .replace('<script defer src="spel/grupp.js"></script>', () => skript(las('spel/grupp.js')))
   .replace('<script defer src="spel/spel.js"></script>', () => skript('window.LJUSAR_BANKER = ' + JSON.stringify(banker) + ';') + skript(las('spel/spel.js')));

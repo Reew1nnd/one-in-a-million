@@ -167,7 +167,7 @@
 
   // ---------- Startskärm ----------
   function visaStart() {
-    stoppaTimer(); pass = null;
+    stoppaTimer(); pass = null; liveLamna();
     setStrecka('');
     const d = las();
     const dag = idag();
@@ -190,7 +190,7 @@
       <button class="lage" id="logg"><b>Loggboken</b><span>Spela resor från tidigare dagar som du missat.</span></button>
       <button class="lage" id="stat"><b>Min statistik</b><span>Snittpoäng per avsnitt, så att du ser vilka avsnitt som är svaga.</span></button>
       <button class="lage" id="grupp"><b>${window.Grupp && Grupp.las() ? 'Grupp: ' + esc(Grupp.las().gruppnamn) : 'Grupp och topplista'}</b><span>${window.Grupp && Grupp.las() ? 'Kod ' + esc(Grupp.las().kod) + ' · dagens och veckans topplista' : 'Skapa en grupp eller gå med med en sexteckenskod. Upp till 6 spelare.'}</span></button>
-      <button class="lage" disabled><b>Uppskjutning</b><span>Kommer senare: gruppen spelar live med tre bränsletankar var.</span></button>
+      <button class="lage" id="startlive"><b>Uppskjutning</b><span>Spela live med gruppen: samma frågor samtidigt, tre bränsletankar var.</span></button>
       <div class="kort liten dimmad">
         <b>Så funkar det.</b> Skriv ett svar och tryck Enter. Ett godkänt svar ger en nivå, och poäng × 10 blir ljusår:
         <div class="nivarad">${NIVAER.map(n => `<span class="nivachip">${Scen.ikon(n, 26)}<span class="${nivaKlass(n)}">${n}</span><b>${POANG[n]}</b></span>`).join('')}</div> Fel svar ger bara "Inte godkänt", och du får försöka igen tills tiden tar slut.
@@ -202,6 +202,7 @@
     document.getElementById('logg').onclick = visaLoggbok;
     document.getElementById('stat').onclick = visaStatistik;
     document.getElementById('grupp').onclick = visaGrupp;
+    document.getElementById('startlive').onclick = () => Grupp.las() ? visaLobby() : visaGrupp();
     if (window.Grupp && Grupp.las()) Grupp.tomKo().catch(() => {});
   }
 
@@ -233,7 +234,7 @@
   }
 
   function sparaResa(pagaende) {
-    if (pass.typ === 'fri') return;
+    if (pass.typ === 'fri' || pass.typ === 'live') return;
     const d = las();
     const r = d.resor[pass.datum];
     r.svar = pass.svar;
@@ -245,7 +246,7 @@
 
   // ---------- Frågeskärm ----------
   function tidFor(q, i) {
-    const bas = pass.typ === 'fri' ? (FRI_TID[q.niva] || 90) : (DAGENS_TIDER[i] || FRI_TID[q.niva] || 90);
+    const bas = pass.typ === 'fri' || pass.typ === 'live' ? (FRI_TID[q.niva] || 90) : (DAGENS_TIDER[i] || FRI_TID[q.niva] || 90);
     const tungt = q.svar.typ === 'funktion' || /^[23]\./.test(q.avsnitt);
     return bas + (tungt ? EXTRA_TID : 0);
   }
@@ -254,13 +255,14 @@
 
   function nastaFraga() {
     stoppaTimer();
-    if (pass.index >= pass.fragor.length) return avslutaPass();
+    if (pass.typ === 'live') { if (!live || live.runda !== pass.index) return; }
+    else if (pass.index >= pass.fragor.length) return avslutaPass();
     const q = pass.fragor[pass.index];
     const i = pass.index;
     const tid = tidFor(q, i);
     sparaResa(i);
     setStrecka(tusen(totalLjusar()) + ' ljusår');
-    Scen.visaMatare(true); Scen.flyttaRaket(totalLjusar(), false);
+    Scen.visaMatare(false); Scen.satHojd(totalLjusar());
     const namn = namnLista(q);
     const etikett = n => q.svar.typ === 'funktion' ? (q.svar.namn || 'f') + '(' + (q.svar.variabel || 'x') + ') =' : n + ' =';
     const ttyp = q.svar.typ;
@@ -268,8 +270,10 @@
       ...(ttyp === 'funktion' ? [q.svar.variabel || 'x', 'e^(', 'sin(', 'cos(', 'ln('] : []),
       ...(ttyp === 'tal' && q.enhet === 'grader' ? ['°', '-'] : []), ...(ttyp === 'tal' && q.enhet !== 'grader' ? ['-', 'e', 'ln('] : []), '⌫'];
     app().innerHTML = `
-      <div class="prickar">${pass.fragor.map((x, k) => { const sv = pass.svar[k]; return `<span class="prick${k === i ? ' nu' : ''}${sv ? (sv.godkand ? '' : ' miss') : ''}" style="${sv && sv.godkand ? 'background:' + Scen.FARG[sv.niva] : ''}"></span>`; }).join('')}</div>
-      <div class="fragehuvud"><span><span class="avsnitt">${esc(q.avsnitt)}</span> Fråga ${i + 1} av ${pass.fragor.length} · ${esc(q.niva)}-nivå${q.enhet === 'grader' ? ' · grader' : q.enhet === 'radianer' ? ' · radianer' : ''}</span>
+      ${Scen.band(totalLjusar(), false)}
+      ${pass.typ === 'live' ? liveStatusrad() : ''}
+      <div class="prickar"${pass.typ === 'live' ? ' hidden' : ''}>${pass.fragor.map((x, k) => { const sv = pass.svar[k]; return `<span class="prick${k === i ? ' nu' : ''}${sv ? (sv.godkand ? '' : ' miss') : ''}" style="${sv && sv.godkand ? 'background:' + Scen.FARG[sv.niva] : ''}"></span>`; }).join('')}</div>
+      <div class="fragehuvud"><span><span class="avsnitt">${esc(q.avsnitt)}</span> ${pass.typ === 'live' ? 'Runda ' + (i + 1) : 'Fråga ' + (i + 1) + ' av ' + pass.fragor.length} · ${esc(q.niva)}-nivå${q.enhet === 'grader' ? ' · grader' : q.enhet === 'radianer' ? ' · radianer' : ''}</span>
       <span class="klocka" id="klocka">${tid}</span></div>
       <div class="tidsstapel"><div id="stapel" style="width:100%"></div></div>
       <div class="fragetext" id="fragetext">${esc(q.fraga)}</div>
@@ -279,7 +283,7 @@
         <div class="forhandsvisning" id="forhand"></div>
         <div class="knappar">${knappar.map(k => `<button type="button" data-k="${esc(k)}">${esc(k)}</button>`).join('')}</div>
         <div class="besked" id="besked"></div>
-        <button class="primar skicka" type="submit">Skicka svar</button>
+        <div class="svarsrad"><button class="primar skicka" type="submit">Skicka svar</button><button class="geupp" type="button" id="geupp">Ge upp</button></div>
       </form>`;
     renderaMatte(document.getElementById('fragetext'));
     const falt = namn.map((n, k) => document.getElementById('f' + k));
@@ -294,6 +298,7 @@
       f.focus(); forhandsvisa(q, falt);
     });
     document.getElementById('svarform').onsubmit = ev => { ev.preventDefault(); skicka(q, falt); };
+    document.getElementById('geupp').onclick = () => { if (pass.lastFraga) return; stoppaTimer(); registrera(q, { godkand: false, poang: 0, niva: null, text: falt.map(f => f.value).join(' | '), tidKvar: Math.round((pass.slut - Date.now()) / 1000), gavUpp: true }); };
     if (window.matchMedia('(pointer:fine)').matches) falt[0].focus();
     // Klocka
     const slut = Date.now() + tid * 1000;
@@ -358,11 +363,13 @@
     else loggaForsok(q, svar.text, false, null, null, 0);
     sparaResa(null);
     setStrecka(tusen(totalLjusar()) + ' ljusår');
-    app().innerHTML = svar.godkand
-      ? `<div class="nivabesked"><div class="stor-ikon">${Scen.ikon(svar.niva, 110)}</div><div class="namn ${nivaKlass(svar.niva)}">${esc(svar.niva)}</div><div class="poang">+${tusen(svar.poang * 10)} ljusår</div></div>`
-      : `<div class="nivabesked"><div class="stor-ikon miss">×</div><div class="namn n-miss">Tiden är slut</div><div class="poang">Raketen står still</div></div>`;
-    Scen.flyttaRaket(totalLjusar(), true);
-    setTimeout(nastaFraga, svar.godkand ? 1700 : 1700);
+    const fore = totalLjusar() - (svar.poang || 0) * 10;
+    app().innerHTML = Scen.band(fore, true) + (svar.godkand
+      ? `<div class="nivabesked"><div class="stor-ikon">${Scen.ikon(svar.niva, 96)}</div><div class="namn ${nivaKlass(svar.niva)}">${esc(svar.niva)}</div><div class="poang">+${tusen(svar.poang * 10)} ljusår</div></div>`
+      : `<div class="nivabesked"><div class="stor-ikon miss">×</div><div class="namn n-miss">${svar.gavUpp ? 'Du gav upp' : 'Tiden är slut'}</div><div class="poang">Raketen står still</div></div>`);
+    setTimeout(() => Scen.lyft(fore, totalLjusar()), 150);
+    if (pass.typ === 'live') { live.beskedTill = Date.now() + 1800; liveRapportera(svar); setTimeout(liveVanta, 1800); return; }
+    setTimeout(nastaFraga, 2000);
   }
 
   // ---------- Slutskärm ----------
@@ -413,7 +420,7 @@
     document.getElementById('genomga').onclick = () => visaGenomgang(res, typ, 0);
     document.getElementById('tillstart').onclick = visaStart;
     const ig = document.getElementById('igen'); if (ig) ig.onclick = () => startaFri(res.filter || []);
-    if (document.getElementById('grupplista')) Grupp.tomKo().catch(() => {}).then(() => laddaGrupplista(res.datum));
+    if (document.getElementById('grupplista')) { Grupp.tomKo().catch(() => {}).then(() => laddaGrupplista(res.datum)); autoUppdatera('grupplista', () => laddaGrupplista(res.datum)); }
   }
 
   // ---------- Grupp och topplista ----------
@@ -461,15 +468,26 @@
         <div class="dimmad liten" id="medl">Du heter ${esc(g.namn)}.</div></div>
       <h2>I dag, ${snyggtDatum(idag())}</h2><div class="kort" id="tidag"><span class="dimmad">Hämtar…</span></div>
       <h2>Veckan</h2><div class="kort" id="tvecka"><span class="dimmad">Hämtar…</span></div>
+      <button class="primar lyft" id="tilllive">Uppskjutning: spela live<span>Samma frågor samtidigt, tre bränsletankar var</span></button>
       <div class="rad"><button id="tillstart">Till start</button><button id="lamna">Lämna gruppen på den här enheten</button></div>`;
     document.getElementById('tillstart').onclick = visaStart;
+    document.getElementById('tilllive').onclick = visaLobby;
     document.getElementById('lamna').onclick = () => { const b = document.getElementById('lamna'); if (b.dataset.saker) { Grupp.lamna(); visaGrupp(); } else { b.dataset.saker = '1'; b.textContent = 'Tryck igen för att lämna'; } };
     document.getElementById('kopkod').onclick = async () => { const b = document.getElementById('kopkod'); try { await navigator.clipboard.writeText(delaKod); b.textContent = 'Kopierat ✓'; } catch (e) { b.textContent = delaKod; } };
-    Grupp.tomKo().catch(() => {}).then(() => Grupp.topplista(idag())).then(t => {
+    const uppdatera = () => Grupp.topplista(idag()).then(t => {
+      if (!document.getElementById('tidag')) return;
       document.getElementById('tidag').innerHTML = listaHtml(t.idag, false);
       document.getElementById('tvecka').innerHTML = listaHtml(t.vecka, true);
       document.getElementById('medl').textContent = `Du heter ${g.namn}. Medlemmar: ${t.medlemmar.join(', ')} (${t.medlemmar.length} av 6).`;
-    }).catch(e => { document.getElementById('tidag').textContent = Grupp.natfel(e); document.getElementById('tvecka').textContent = ''; });
+    }).catch(e => { const el = document.getElementById('tidag'); if (el) { el.textContent = Grupp.natfel(e); document.getElementById('tvecka').textContent = ''; } });
+    Grupp.tomKo().catch(() => {}).then(uppdatera);
+    autoUppdatera('tidag', uppdatera);
+  }
+  // Hämtar om var 8:e sekund så länge elementet finns kvar på skärmen.
+  let autoTimer = null;
+  function autoUppdatera(elId, f) {
+    clearInterval(autoTimer);
+    autoTimer = setInterval(() => { if (!document.getElementById(elId)) { clearInterval(autoTimer); return; } if (!document.hidden) f(); }, 8000);
   }
 
   // ---------- Genomgång ----------
@@ -579,6 +597,171 @@
   }
 
   function alertRuta(t) { app().insertAdjacentHTML('afterbegin', `<div class="kort" style="border-color:var(--fel)">${esc(t)}</div>`); }
+
+
+  // ---------- Uppskjutning: spela live med gruppen (Supabase Realtime) ----------
+  // Alla i lobbyn får samma frågor samtidigt. Den som inte får ett svar godkänt i tid (eller ger upp) tappar en
+  // bränsletank. Tre tankar var. Sist kvar i omloppsbana vinner; vid lika vinner flest ljusår.
+  const TANKAR = 3, LIVE_MAX = 20, PAUS_MS = 3500;
+  let live = null;
+  let sbKlient = null;
+  function supabaseKlient() {
+    if (sbKlient) return sbKlient;
+    const k = window.Grupp && Grupp.konf();
+    if (!k || !window.supabase) return null;
+    sbKlient = window.supabase.createClient(k.url, k.nyckel, { auth: { persistSession: false } });
+    return sbKlient;
+  }
+  function valjLive(seed, n) {
+    const r = slump(hash(seed)), ordning = ['E', 'E', 'C', 'E', 'C', 'A', 'C', 'C', 'A', 'A'];
+    const valda = [], senaste = [];
+    for (let k = 0; k < n; k++) {
+      const niva = ordning[Math.min(k, ordning.length - 1)] || 'A';
+      const ej = q => !valda.includes(q);
+      let kand = fragor.filter(q => ej(q) && q.niva === niva && !senaste.includes(q.avsnitt));
+      if (!kand.length) kand = fragor.filter(q => ej(q) && q.niva === niva);
+      if (!kand.length) kand = fragor.filter(ej);
+      if (!kand.length) break;
+      const v = kand.map(q => VIKT[q.avsnitt] || 3);
+      let t = r() * v.reduce((a, b) => a + b, 0), j = 0;
+      while (t >= v[j] && j < kand.length - 1) { t -= v[j]; j++; }
+      valda.push(kand[j]); senaste.push(kand[j].avsnitt); if (senaste.length > 3) senaste.shift();
+    }
+    return valda;
+  }
+
+  function liveLamna() {
+    if (live && live.kanal) { try { live.kanal.unsubscribe(); } catch (e) { /* inget */ } }
+    clearTimeout(live && live.timer);
+    live = null;
+  }
+  function visaLobby() {
+    const g = Grupp.las();
+    const sb = supabaseKlient();
+    if (!g || !sb) { alertRuta('Uppskjutning kräver en grupp och fungerar bara på spelets webbadress.'); return; }
+    stoppaTimer(); pass = null; Scen.visaMatare(false); Scen.satHojd(0);
+    liveLamna();
+    live = { kod: g.kod, jag: g.spelareId, namn: g.namn, narvaro: {}, fas: 'lobby', deltagare: [], svar: {}, tankar: {}, ljusar: {}, runda: -1 };
+    const kanal = sb.channel('live-' + g.kod, { config: { broadcast: { self: true }, presence: { key: g.spelareId } } });
+    live.kanal = kanal;
+    kanal.on('presence', { event: 'sync' }, () => { if (!live) return; live.narvaro = {}; Object.entries(kanal.presenceState()).forEach(([id, l]) => { live.narvaro[id] = (l[0] && l[0].namn) || '?'; }); if (live.fas === 'lobby') ritaLobby(); })
+      .on('broadcast', { event: 'msg' }, ({ payload }) => liveMeddelande(payload))
+      .subscribe(st => { if (st === 'SUBSCRIBED') kanal.track({ namn: g.namn, t: Date.now() }); else if (st === 'CHANNEL_ERROR' || st === 'TIMED_OUT') { const el = document.getElementById('lobbyfel'); if (el) el.textContent = 'Kunde inte ansluta till live-servern. Försök igen.'; } });
+    ritaLobby();
+  }
+  function ritaLobby() {
+    if (!live) return;
+    const namn = Object.entries(live.narvaro);
+    app().innerHTML = `<div class="overrad">Uppskjutning · ${esc(Grupp.las().gruppnamn)}</div>
+      <h2 style="margin-top:2px">Startrampen</h2>
+      <p class="dimmad">Alla som är här när du trycker Starta får samma frågor samtidigt. Den som missar en fråga, eller ger upp, tappar en bränsletank. Tre tankar var. Sist kvar i omloppsbana vinner.</p>
+      <div class="kort"><b>På rampen just nu (${namn.length})</b>
+        <ul class="lobby">${namn.map(([id, n]) => `<li>${Scen.raket(14, false)} ${esc(n)}${id === live.jag ? ' <span class="dimmad">(du)</span>' : ''}</li>`).join('') || '<li class="dimmad">Ansluter…</li>'}</ul></div>
+      <button class="primar lyft" id="livestart" ${namn.length < 1 ? 'disabled' : ''}>Starta uppskjutning<span>${namn.length < 2 ? 'Vänta på kompisarna, eller testa ensam' : namn.length + ' raketer på rampen'}</span></button>
+      <div class="besked fel" id="lobbyfel"></div>
+      <button id="lobbytillbaka">Tillbaka</button>`;
+    document.getElementById('lobbytillbaka').onclick = () => { liveLamna(); visaGrupp(); };
+    document.getElementById('livestart').onclick = () => {
+      const deltagare = Object.keys(live.narvaro).sort();
+      const namnMap = Object.fromEntries(Object.entries(live.narvaro));
+      const seed = 'live-' + Date.now() + '-' + Math.random();
+      live.kanal.send({ type: 'broadcast', event: 'msg', payload: { typ: 'start', seed, deltagare, namn: namnMap, fran: live.jag } });
+    };
+  }
+  function liveMeddelande(m) {
+    if (!live || !m) return;
+    if (m.typ === 'start') {
+      if (live.fas !== 'lobby' || !m.deltagare.includes(live.jag)) return;
+      live.fas = 'spel'; live.deltagare = m.deltagare; live.namn = m.namn;
+      m.deltagare.forEach(id => { live.tankar[id] = TANKAR; live.ljusar[id] = 0; });
+      const lista = valjLive(m.seed, LIVE_MAX);
+      pass = { typ: 'live', datum: idag(), fragor: lista, svar: [], index: 0 };
+      liveNedrakning(3);
+    } else if (m.typ === 'svar') {
+      if (!live.deltagare.includes(m.id)) return;
+      (live.svar[m.runda] = live.svar[m.runda] || {})[m.id] = m;
+      if (m.runda === live.runda) { liveKollaRunda(); if (live.vantar) liveVanta(); }
+    }
+  }
+  function liveNedrakning(n) {
+    if (!live) return;
+    app().innerHTML = Scen.band(0, true) + `<div class="nivabesked"><div class="namn">${n > 0 ? n : 'Lyft!'}</div><div class="poang">${live.deltagare.map(id => esc(live.namn[id] || '?')).join(' · ')}</div></div>`;
+    if (n > 0) setTimeout(() => liveNedrakning(n - 1), 900); else setTimeout(() => liveNyRunda(0), 700);
+  }
+  const levande = () => live.deltagare.filter(id => live.tankar[id] > 0);
+  function liveNyRunda(k) {
+    if (!live) return;
+    live.runda = k; live.vantar = false; live.rundaKlar = false;
+    pass.index = k;
+    const q = pass.fragor[k];
+    if (!q) return liveSlut();
+    const tid = tidFor(q, k);
+    live.deadline = Date.now() + (tid + 4) * 1000;
+    clearTimeout(live.timer);
+    live.timer = setTimeout(() => liveAvslutaRunda(), (tid + 4) * 1000);
+    if (live.tankar[live.jag] > 0) nastaFraga();
+    else { live.vantar = true; liveVanta(); }
+  }
+  function liveRapportera(svar) {
+    if (!live) return;
+    live.vantar = false;
+    if (svar.godkand) live.ljusarJag = (live.ljusarJag || 0) + svar.poang * 10;
+    live.kanal.send({ type: 'broadcast', event: 'msg', payload: { typ: 'svar', runda: live.runda, id: live.jag, ok: !!svar.godkand, niva: svar.niva || null, poang: svar.poang || 0 } });
+  }
+  function liveStatusrad() {
+    return `<div class="livestatus">${live.deltagare.map(id => `<span class="${live.tankar[id] > 0 ? '' : 'ute'}${id === live.jag ? ' jag' : ''}">${esc(live.namn[id] || '?')} <i>${'▮'.repeat(Math.max(0, live.tankar[id]))}${'▯'.repeat(TANKAR - Math.max(0, live.tankar[id]))}</i></span>`).join('')}</div>`;
+  }
+  function liveVanta() {
+    if (!live || live.rundaKlar) return;
+    if (live.runda < 0) return;
+    live.vantar = true;
+    const r = live.svar[live.runda] || {};
+    const alla = levande();
+    app().innerHTML = Scen.band(live.ljusarJag || 0, false) + liveStatusrad() + `<div class="kort"><b>Runda ${live.runda + 1}: väntar på de andra</b>
+      <ul class="lobby">${alla.map(id => { const s = r[id]; return `<li>${s ? (s.ok ? Scen.ikon(s.niva, 18) : '<span class="tmiss">×</span>') : '<span class="dimmad">…</span>'} ${esc(live.namn[id] || '?')}</li>`; }).join('')}</ul>
+      <div class="dimmad liten" id="livetid"></div></div>`;
+    const t = document.getElementById('livetid');
+    const tick = () => { const el = document.getElementById('livetid'); if (!el || !live) return; el.textContent = 'Rundan slutar senast om ' + Math.max(0, Math.ceil((live.deadline - Date.now()) / 1000)) + ' s.'; setTimeout(tick, 500); };
+    if (t) tick();
+    liveKollaRunda();
+  }
+  function liveKollaRunda() {
+    if (!live || live.rundaKlar) return;
+    const r = live.svar[live.runda] || {};
+    if (levande().every(id => r[id])) liveAvslutaRunda();
+  }
+  function liveAvslutaRunda() {
+    if (!live || live.rundaKlar) return;
+    live.rundaKlar = true; clearTimeout(live.timer);
+    stoppaTimer();
+    const r = live.svar[live.runda] || {};
+    const fore = levande();
+    fore.forEach(id => { const s = r[id]; if (s && s.ok) live.ljusar[id] += (s.poang || 0) * 10; else live.tankar[id]--; });
+    const kvar = levande();
+    const slut = (fore.length > 1 && kvar.length <= 1) || kvar.length === 0 || live.runda + 1 >= pass.fragor.length;
+    const vanta = Math.max(0, (live.beskedTill || 0) - Date.now());
+    setTimeout(() => liveVisaRunda(r, fore, slut), vanta);
+  }
+  function liveVisaRunda(r, fore, slut) {
+    if (!live) return;
+    app().innerHTML = Scen.band(live.ljusarJag || 0, false) + liveStatusrad() + `<div class="kort"><b>Runda ${live.runda + 1}</b>
+      <ul class="lobby">${fore.map(id => { const s = r[id]; return `<li>${s && s.ok ? Scen.ikon(s.niva, 18) + ' <span class="' + nivaKlass(s.niva) + '">' + esc(s.niva) + '</span>' : '<span class="tmiss">×</span> <span class="n-miss">tappade en tank</span>'} · ${esc(live.namn[id] || '?')}${live.tankar[id] <= 0 ? ' <b class="n-miss">ute!</b>' : ''}</li>`; }).join('')}</ul></div>`;
+    setTimeout(() => slut ? liveSlut() : liveNyRunda(live.runda + 1), PAUS_MS);
+  }
+  function liveSlut() {
+    if (!live) return;
+    stoppaTimer();
+    const ordning = live.deltagare.slice().sort((a, b) => (live.tankar[b] > 0) - (live.tankar[a] > 0) || live.tankar[b] - live.tankar[a] || live.ljusar[b] - live.ljusar[a]);
+    const vinnare = ordning[0];
+    live.fas = 'slut';
+    app().innerHTML = `<div class="overrad">Uppskjutning</div>
+      <div class="totalt">${esc(live.namn[vinnare] || '?')} <span>vann!</span></div>
+      <div class="kort"><ol class="topplista">${ordning.map((id, k) => `<li class="${id === live.jag ? 'jag' : ''}"><span class="plats">${k + 1}</span><span class="tnamn">${esc(live.namn[id] || '?')}</span><span class="dimmad liten">${'▮'.repeat(Math.max(0, live.tankar[id]))}${'▯'.repeat(TANKAR - Math.max(0, live.tankar[id]))}</span><b>${tusen(live.ljusar[id])}</b></li>`).join('')}</ol></div>
+      <div class="rad"><button class="primar" id="igenlive">Ny uppskjutning</button><button id="tillgrupp">Till gruppen</button></div>`;
+    document.getElementById('igenlive').onclick = visaLobby;
+    document.getElementById('tillgrupp').onclick = () => { liveLamna(); visaGrupp(); };
+    pass = null;
+  }
 
   // ---------- Formelblad ----------
   function byggFormelblad(filter) {

@@ -122,5 +122,32 @@
     </svg>`;
   }
 
-  window.Scen = { satHojd, raket, ikon, visaMatare, flyttaRaket, resultatgraf, FARG, MAX };
+  // ---------- Bandet med raketen i mitten ----------
+  // Himlen glider nedåt medan raketen står kvar i mitten; 1 ljusår = 0,6 px.
+  const PX = 0.6;
+  function nastaMilsten(h) { return MILSTOLPAR.find(([v]) => v > h); }
+  function band(h, stor) {
+    const nm = nastaMilsten(h);
+    return `<div class="band${stor ? ' stor' : ''}" id="band" style="--y:${(h * PX).toFixed(0)}px">
+      <div class="band-stjarnor"></div><div class="band-stjarnor2"></div>
+      <div class="band-moln" style="opacity:${Math.max(0, 1 - h / 600)}"></div>
+      <div class="band-mil" id="bandmil"></div>
+      <div class="band-raket" id="bandraket">${raket(stor ? 44 : 34, false)}</div>
+      <div class="band-hojd"><b id="bandtal">${h.toLocaleString('sv-SE')}</b> ljusår${nm ? `<span> · ${(nm[0] - h).toLocaleString('sv-SE')} kvar till ${nm[1]}</span>` : ''}</div>
+    </div>`;
+  }
+  function lyft(fran, till) {
+    const b = document.getElementById('band'); if (!b) return;
+    const r = document.getElementById('bandraket'), tal = document.getElementById('bandtal'), mil = document.getElementById('bandmil');
+    r.querySelector('.raket').classList.add('brinner');
+    requestAnimationFrame(() => { b.style.setProperty('--y', (till * PX).toFixed(0) + 'px'); });
+    const t0 = performance.now(), T = 1300;
+    const steg = t => { const k = Math.min(1, (t - t0) / T), e = 1 - Math.pow(1 - k, 3); tal.textContent = Math.round(fran + (till - fran) * e).toLocaleString('sv-SE'); if (k < 1) requestAnimationFrame(steg); else r.querySelector('.raket').classList.remove('brinner'); };
+    requestAnimationFrame(steg);
+    const forbi = MILSTOLPAR.filter(([v]) => v > fran && v <= till).pop();
+    if (forbi && mil) { mil.textContent = 'Förbi ' + forbi[1] + '!'; mil.classList.add('syns'); }
+    satHojd(till);
+  }
+
+  window.Scen = { band, lyft, satHojd, raket, ikon, visaMatare, flyttaRaket, resultatgraf, FARG, MAX };
 })();

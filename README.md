@@ -32,10 +32,14 @@ Efter att en frågebank ändrats: kör `node fragor/test.js fragor/<bank>.json`,
 - Allt sparas i webbläsaren (localStorage). Laddar man om mitt i en fråga räknas den som missad.
 - Min statistik: snittpoäng per avsnitt.
 
+## Grupp och Uppskjutning
+
+- Grupp med sexteckenskod, dagens och veckans topplista (Supabase REST, `spel/grupp.js`, schema `verktyg/supabase-schema.sql`, nyckel i `spel/config.js`). Sidan hämtar om var 8:e sekund.
+- Uppskjutning: live i gruppen via Supabase Realtime (broadcast + presence, `spel/vendor/supabase.js`). Lobby, samma frågor samtidigt, tre bränsletankar, sist kvar vinner.
+- Fungerar bara på GitHub Pages, inte i claude.ai-förhandsvisningen.
+
 ## Inte byggt än
 
-- Grupp med sexteckenskod och topplista (planerat torsdag, kräver en liten databas, t.ex. Supabase).
-- Uppskjutning (live i gruppen).
 - Hosting på GitHub Pages (väntar på att GitHub kopplas).
 - Inmatningen är vanlig text med matteknappar, inte MathLive.
 - Om en bank ändras under dagen kan dagens resa bli en annan för den som inte har börjat än.
